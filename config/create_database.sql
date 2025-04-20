@@ -1,0 +1,4 @@
+DROP DATABASE IF EXISTS horizon;
+CREATE DATABASE horizon DEFAULT CHARACTER SET = 'utf8mb4';
+
+USE horizon;
