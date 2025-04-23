@@ -20,10 +20,10 @@
     <input type="text" name="email" placeholder="Veuillez saisir votre adresse e-mail">
     <br/>
     <label for ="password">Mot de passe :</label>
-    <input type="text" name="password" placeholder="Veuillez saisir votre mot de passe">
+    <input type="text" name="pwd" pattern="(?=.*[A-Z])(?=.*[!@#$%^&*(),.?\&quot:{}|<>])" minlength="10" placeholder="Confirmez votre mot de passe">
     <br/>
     <label for ="confirmpwd">Confirmez votre mot de passe :</label>
-    <input type="text" name="confirmpwd" placeholder="Confirmez votre mot de passe">
+    <input type="text" name="confirmpwd" pattern="(?=.*[A-Z])(?=.*[!@#$%^&*(),.?\&quot:{}|<>])" minlength="10" placeholder="Confirmez votre mot de passe">
     <br/>
     <input type="submit" value="M'inscrire" name="Inscription">    
 </form>
