@@ -7,12 +7,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $confirmpwd = $_POST['confirmpwd'] ?? '';
 
     if (empty($password) || empty($confirmpwd)) {
-        echo "<script>alert('Le mot de passe ne peut pas être vide.'); window.history.back();</script>";
+        echo "<script>alert('Le mot de passe ne peut pas être vide.');</script>";
         exit;
     }
 
     if ($password !== $confirmpwd) {
-        echo "<script>alert('Les mots de passe ne correspondent pas.'); window.history.back();</script>";
+        echo "<script>alert('Les mots de passe ne correspondent pas.');</script>";
         exit;
     }
 
