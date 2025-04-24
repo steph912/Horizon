@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../models/user_model.php';
+
 $prenom = $_POST['prénom'];
 $nom = $_POST['nom'];
 $email = $_POST['email'];
@@ -10,6 +12,11 @@ if ($password !== $confirmpwd) {
     exit;
 }
 
-echo "<h1>Inscription réussie !</h1>";
-?>
+$done = createUser($prenom, $nom, $email, $password);
+
+if ($done) {
+    echo "<h1>Inscription réussie !</h1>";
+} else {
+    echo "<h1>Erreur lors de l'inscription.</h1>";
+}
 
