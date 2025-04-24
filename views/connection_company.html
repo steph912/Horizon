@@ -1,0 +1,38 @@
+<!-- Un formulaire de connexion avec les champs Username/email et mot de passe.
+
+Si les identifiants sont valides, l’utilisateur est redirigé vers la gestion de réservation.
+
+Si les identifiants sont invalides, afficher un message d’erreur descriptif.
+
+Afficher un lien vers le formulaire mot de passe oublié.
+
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connection to Company Space</title>
+</head>
+<body>
+    <form action ="../controllers/connection_company.php" method ="POST">
+        <label for ="Name">Company name:</label>
+        <input type="text" name="name" placeholder="Veuillez saisir saisir votre nom d'entreprise ">
+        <br/>
+        <label for ="company">Company SIRET number:</label>
+        <input type="number" name="company" minlength="14" maxlength="14" placeholder="Veuillez saisir votre SIRET" required>
+        <br/>
+        <label for="email">Adresse e-Mail :</label>
+        <input type="email" name="email" placeholder="Veuillez saisir votre adresse e-mail" required>
+        <br/>
+        <label for ="password">Mot de passe :</label>
+        <input type="text" name="pwd" pattern="(?=.*[A-Z])(?=.*[!@#$%^&*(),.?\&quot:{}|&lt;&gt;])" minlength="10" placeholder="Confirmez votre mot de passe">
+        <br/>
+        <label for ="confirmpwd">Confirmez votre mot de passe :</label>
+        <input type="text" name="confirmpwd" pattern="(?=.*[A-Z])(?=.*[!@#$%^&*(),.?\&quot:{}|&lt;&gt;])" minlength="10" placeholder="Confirmez votre mot de passe">
+        <br/>
+        <input type="submit" value="M'inscrire" name="Inscription">    
+    </form>    
+</body>
+</html>
