@@ -1,8 +1,7 @@
 <?php
 //il faut ultérieurement mettre dans .gitignore
-//Laisse vide pour le moment
 
 $db_user = "root"; 
-$db_password = "";
+$db_password = ""; 
 $host = 'localhost';
-$port = '8889';
+$port = ''; //à modifer en fonction votre port
