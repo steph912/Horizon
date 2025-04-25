@@ -16,10 +16,10 @@ if (isset($_POST['company_name'], $_POST['siret'], $_POST['email_company'], $_PO
         header("Location: ../views/page_index_company.php");
         exit;
     } else {
-        header("Location: ../views/connection_company.php?error=1");
+        header("Location: ../views/connection_company.php");
         exit;
     }
 } else {
-    header("Location: ../views/connection_company.php?error=1");
+    header("Location: ../views/connection_company.php");
     exit;
 }
