@@ -1,13 +1,3 @@
-<!-- Un formulaire de connexion avec les champs Username/email et mot de passe.
-
-Si les identifiants sont valides, l’utilisateur est redirigé vers la gestion de réservation.
-
-Si les identifiants sont invalides, afficher un message d’erreur descriptif.
-
-Afficher un lien vers le formulaire mot de passe oublié.
-
--->
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,20 +6,20 @@ Afficher un lien vers le formulaire mot de passe oublié.
     <title>Connection to Company Space</title>
 </head>
 <body>
-    <form action ="../controllers/connection_company.php" method ="POST">
-        <label for ="Name">Company name:</label>
-        <input type="text" name="name" placeholder="Veuillez saisir saisir votre nom d'entreprise ">
+    <form action="../controllers/connection_company.php" method="POST">
+        <label for="company_name">Company name:</label>
+        <input type="text" name="company_name" placeholder="Veuillez saisir votre nom d'entreprise" required>
         <br/>
-        <label for ="company">Company SIRET number:</label>
-        <input type="number" name="company" minlength="14" maxlength="14" placeholder="Veuillez saisir votre SIRET" required>
+        <label for="siret">Company SIRET number:</label>
+        <input type="number" name="siret" minlength="14" maxlength="14" placeholder="Veuillez saisir votre SIRET" required>
         <br/>
-        <label for="email">Adresse e-Mail :</label>
-        <input type="email" name="email" placeholder="Veuillez saisir votre adresse e-mail" required>
+        <label for="email_company">Adresse e-Mail :</label>
+        <input type="email" name="email_company" placeholder="Veuillez saisir votre adresse e-mail" required>
         <br/>
-        <label for ="password">Mot de passe :</label>
-        <input type="text" name="pwd" pattern="(?=.*[A-Z])(?=.*[!@#$%^&*(),.?\&quot:{}|&lt;&gt;])" minlength="10" placeholder="Confirmez votre mot de passe">
+        <label for="password_company">Mot de passe :</label>
+        <input type="password" name="password_company" minlength="10" placeholder="Veuillez saisir votre mot de passe" required>
         <br/>
-        <input type="submit" value="Connecter" name="Connecter">    
-    </form>    
+        <input type="submit" value="Connecter" name="Connecter">
+    </form>
 </body>
 </html>
