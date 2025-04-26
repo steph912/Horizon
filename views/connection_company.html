@@ -6,6 +6,11 @@
     <title>Connection to Company Space</title>
 </head>
 <body>
+    <?php if (isset($_GET['error'])): ?>
+    <script>
+        alert("Erreur de connexion : informations incorrectes. Veuillez réessayer.");
+    </script>
+    <?php endif; ?>
     <form action="../controllers/connection_company.php" method="POST">
         <label for="company_name">Company name:</label>
         <input type="text" name="company_name" placeholder="Veuillez saisir votre nom d'entreprise" required>
@@ -21,5 +26,6 @@
         <br/>
         <input type="submit" value="Connecter" name="Connecter">
     </form>
+    <a href="forgot_password.php">Mot de passe oublié ?</a>
 </body>
 </html>
