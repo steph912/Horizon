@@ -1,3 +1,2 @@
 <?php
-
-require_once __DIR__ . '/views/inscription.html';
+require_once __DIR__ . '/views/inscription.php';
