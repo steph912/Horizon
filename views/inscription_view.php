@@ -17,7 +17,7 @@
     <h1>Inscription</h1>
     
     <?php if(!empty($success)) : ?>
-        <div class="success"><?= $success ?></div>
+        <div class="success"> <?= $success ?></div>
         <a class="link-button" href="/horizon/views/user_connection_view.php">Se connecter</a>
 
     <?php else : ?>    
