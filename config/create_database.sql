@@ -11,6 +11,9 @@ CREATE TABLE companies (
     password_company VARCHAR(255) NOT NULL
 );
 
+INSERT INTO companies (company_name, siret, email_company, password_company)
+VALUES ('TestCompany', '12345678901234', 'test@test.com', 'hashed_password_here');
+
 CREATE TABLE reservations (
     id INT AUTO_INCREMENT PRIMARY KEY,
     company_id INT NOT NULL,
