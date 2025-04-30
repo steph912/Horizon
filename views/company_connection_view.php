@@ -6,12 +6,13 @@
     <title>Connection to Company Space</title>
 </head>
 <body>
-    <?php if (isset($_GET['error'])): ?>
-    <script>
-        alert("Erreur de connexion : informations incorrectes. Veuillez réessayer.");
-    </script>
-    <?php endif; ?>
-    <form action="../controllers/connection_company.php" method="POST">
+    <?php
+    $erreur = $_GET['erreur'] ?? 0;
+    if ($erreur == 1) {
+        echo "<p style ='color:red'>L'email ou le mot de passe est incorrect</p>";
+    }
+    ?>
+    <form action="../controllers/company_connection_controllers.php" method="POST">
         <label for="company_name">Company name:</label>
         <input type="text" name="company_name" placeholder="Veuillez saisir votre nom d'entreprise" required>
         <br/>

@@ -12,4 +12,4 @@ CREATE TABLE companies (
 );
 
 INSERT INTO companies (company_name, siret, email_company, password_company)
-VALUES ('TestCompany', '12345678901234', 'test@test.com', 'hashed_password_here');
+VALUES ('CompanyAngeline', '12345678901234', 'test@test.com', 'P@ssword123');
