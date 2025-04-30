@@ -29,13 +29,13 @@
         <input type="text" name="nom" value="<?= $nom ?? ''?>" placeholder="Veuillez saisir votre nom" required>
         <br/>
         <label for="email">Adresse e-Mail :</label>
-        <input type="text" name="email" value="<?= $email ?? '' ?>" placeholder="Veuillez saisir votre adresse e-mail" required>
+        <input type="mail" name="email" value="<?= $email ?? '' ?>" placeholder="Veuillez saisir votre adresse e-mail" required>
         <br/>
         <label for ="password">Mot de passe :</label>
-        <input type="text" name="password" pattern="(?=.*[A-Z])(?=.*[!@#$%^&*(),.?\&quot:{}|&lt;&gt;])" minlength="10" placeholder="Confirmez votre mot de passe">
+        <input type="password" name="password" pattern="(?=.*[A-Z])(?=.*[!@#$%^&*(),.?\&quot:{}|&lt;&gt;])" minlength="10" placeholder="Confirmez votre mot de passe">
         <br/>
         <label for ="confirmpwd">Confirmez votre mot de passe :</label>
-        <input type="text" name="confirmpwd" pattern="(?=.*[A-Z])(?=.*[!@#$%^&*(),.?\&quot:{}|&lt;&gt;])" minlength="10" placeholder="Confirmez votre mot de passe">
+        <input type="password" name="confirmpwd" pattern="(?=.*[A-Z])(?=.*[!@#$%^&*(),.?\&quot:{}|&lt;&gt;])" minlength="10" placeholder="Confirmez votre mot de passe">
         <br/>
         <input type="submit" value="M'inscrire" name="Inscription">    
 
