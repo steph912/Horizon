@@ -1,6 +1,6 @@
 <?php
-require_once __DIR__ . '/../emv.php';
+require_once __DIR__ . '/../dev.php';
 
 
-    $db = new PDO("mysql:host=$host;port=$port;dbname=$dbname;charset=utf8", $user, $pass);
+    $db = new PDO("mysql:host=localhost;dbname=horizon;", $user, $pass);
 
