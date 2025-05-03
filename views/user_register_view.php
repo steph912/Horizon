@@ -14,7 +14,7 @@
 
 <body>
 <div class="form-container">  
-    <h1>Inscription</h1>
+    <h1>Inscription particulier</h1>
     
     <?php if(!empty($success)) : ?>
         <div class="success"> <?= $success ?></div>

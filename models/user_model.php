@@ -1,12 +1,12 @@
 <?php
 
-require_once __DIR__."/db_connect.php";
+require_once __DIR__."/connection_db.php";
 
 //Add user into db
 function createUser($prenom, $nom, $email, $password){
     global $db;
 
-    $sql = "INSERT INTO `USER` (prenom, nom, email, password)
+    $sql = "INSERT INTO `users` (prenom, nom, email, password)
     VALUES (:prenom, :nom, :email, :password);";
     
     $query = $db->prepare($sql);
