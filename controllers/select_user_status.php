@@ -7,10 +7,11 @@ function select_user_status(){
                 header('Location: views/user_connection_view.php');
                 exit();
             } elseif ($_POST['type'] == 'entreprise') {
-                header('Location: views/entreprise_connection_view.php');
+                header('Location: views/company_connection_view.php');
                 exit();
             } 
         }
     }
     require_once __DIR__ . '/../views/user_status.php';
 }
+?>
