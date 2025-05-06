@@ -16,7 +16,8 @@
     $query->execute(array(":email" => $email,":password" => $password ));
 
     if ($query-> rowcount() >0) {
-        echo "Redirige vers la page home";
+        header("Location: ../views/accueil_view.php");
+        exit;
     } else {
         header("Location: ../views/connection.php?erreur=1");
     }
