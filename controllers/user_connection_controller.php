@@ -1,4 +1,6 @@
-<?php 
+<?php
+
+
 
     
     // Je récupère les données du POST 
@@ -8,7 +10,7 @@
 
 
     // J'ouvre une connexion via la BBD
-    require_once __DIR__.'/connection_db.php';
+    require_once __DIR__.'/../models/connection_db_model.php';
 
     
     $sql = "SELECT * FROM users WHERE email = :email AND password = :password";
@@ -18,10 +20,9 @@
     if ($query-> rowcount() >0) {
         echo "Redirige vers la page home";
     } else {
-        header("Location: ../views/connection.php?erreur=1");
+        header("Location: ../views/user_connection_view.php");
     }
     
-
 
 
 ?>
