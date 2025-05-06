@@ -2,25 +2,25 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>Horizon Acceuil</title>
+  <title>Horizon accueil</title>
   <link rel="stylesheet" href="./public/css/style.css">
 </head>
 <body>
-  <section class="acceuil-section">
+  <section class="accueil-section">
       <div class="bg-container">
-        <img src="./public/images/Horizon_acceuil_part1_img.png" alt="fond gauche" class="bg-part">
-        <img src="./public/images/Horizon_acceuil_part2_img.png" alt="fond centre" class="bg-part">
-        <img src="./public/images/Horizon_acceuil_part3_img.png" alt="fond droite" class="bg-part">
+        <img src="./public/images/Horizon_accueil_part1_img.png" alt="fond gauche" class="bg-part">
+        <img src="./public/images/Horizon_accueil_part2_img.png" alt="fond centre" class="bg-part">
+        <img src="./public/images/Horizon_accueil_part3_img.png" alt="fond droite" class="bg-part">
       </div>
       
-    <div class="acceuil-wrapper">
-      <div class="acceuil-logo-container">
-        <img src="./public/images/horizon_logo_blanc.png" alt="Logo Horizon" class="acceuil-logo">
+    <div class="accueil-wrapper">
+      <div class="accueil-logo-container">
+        <img src="./public/images/horizon_logo_blanc.png" alt="Logo Horizon" class="accueil-logo">
       </div>
   
-      <div class="acceuil-content">
+      <div class="accueil-content">
         <p>On vous emmène où vous le voulez, vraiment</p>
-        <div class="acceuil-buttons">
+        <div class="accueil-buttons">
           <a href="#">Découvrez-nous</a>
           <a href="#">Partez avec nous</a>
         </div>
@@ -154,7 +154,7 @@
       <div class="map-info">
         <h2>Horizon Ivry-sur-Seine</h2>
         <p>21 Rue Gustave Eiffel, 94200 Ivry-sur-Seine</p>
-        <p><strong>Tel :</strong> 07 69 43 94</p>
+        <p><strong>Tel :</strong> 07 69 97 43 94</p>
         <p><strong>Horaires :</strong><br>Lundi à Vendredi : 09:00 - 18:00<br>Week-end : Fermé</p>
       </div>
       <div class="map-frame">

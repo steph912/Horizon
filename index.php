@@ -1,7 +1,7 @@
 <?php
-require_once './controllers/acceuil_controller.php';
+require_once './controllers/accueil_controller.php';
 
-$controller = new AcceuilController();
+$controller = new accueilController();
 $controller->index();
 
 //require_once __DIR__ . '/views/user_register_view.php';
