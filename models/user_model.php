@@ -21,12 +21,23 @@ function createUser($prenom, $nom, $email, $password){
 
 // Check if user email and password are correct
 
-function checkUser($email, $password){
+
+function checkUser($email, $password) {
     global $db;
 
-    $sql = "SELECT * FROM users WHERE email = :email AND password = :password";
+    $sql = "SELECT * FROM users WHERE email = :email";
     $query = $db->prepare($sql);
-    $query->execute(array(":email" => $email, ":password" => $password));
+    $query->execute([':email' => $email]);
 
+    //Resultat de ma requete 
+    //Stock dans le tableau 
 
-};
+    $user = $query->fetch(PDO::FETCH_ASSOC);
+
+    
+    if ($user && password_verify($password, $user['password'])) {
+        return $user; 
+    }else {
+        return false; 
+    }
+}
