@@ -17,3 +17,16 @@ function createUser($prenom, $nom, $email, $password){
         ':password' => password_hash($password, PASSWORD_DEFAULT)
     ));
 };
+
+
+// Check if user email and password are correct
+
+function checkUser($email, $password){
+    global $db;
+
+    $sql = "SELECT * FROM users WHERE email = :email AND password = :password";
+    $query = $db->prepare($sql);
+    $query->execute(array(":email" => $email, ":password" => $password));
+
+
+};

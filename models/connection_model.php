@@ -10,11 +10,12 @@
     // J'ouvre une connexion via la BBD
     require_once __DIR__.'/connection_db.php';
 
-    
-    $sql = "SELECT * FROM users WHERE email = :email AND password = :password";
-    $query = $db->prepare($sql);
-    $query->execute(array(":email" => $email,":password" => $password ));
+    require_once __DIR__.'/user_model.php';
 
+    $query = checkUser($email, $password);
+
+    $_SESSION['id'] = $query['id'];
+    
     if ($query-> rowcount() >0) {
         echo "Redirige vers la page home";
     } else {
