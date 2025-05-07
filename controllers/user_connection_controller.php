@@ -7,7 +7,7 @@
     $password = $_POST['password'];
 
     // J'ouvre une connexion via la BBD
-    require_once __DIR__.'/../models/connection_db.php';
+    require_once __DIR__.'/../models/connection_db_model.php';
     
     require_once __DIR__.'/../models/user_model.php';
 
@@ -16,7 +16,7 @@
     if ($user){
         session_start();
         $_SESSION['user_id'] = $user;
-        header("Location: ../views/accueil_view.php");
+        header("Location: ../views/home_view.php");
     } else{
         $error = "Le mot de passe ou l'email est incorrect !";
         require_once __DIR__.'/../views/user_connection_view.php';
