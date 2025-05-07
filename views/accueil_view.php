@@ -1,0 +1,176 @@
+   <?php
+  session_start();
+
+  if (!isset($_SESSION['user_id'])) {
+      header('Location: ../views/user_connection_view.php');
+      exit;
+  }
+  ?>
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Horizon accueil</title>
+  <link rel="stylesheet" href="../public/css/style.css">
+</head>
+<body>
+  <?php include './header.php'; ?>
+  <section class="accueil-section">
+      <div class="bg-container">
+        <img src="../public/images/Horizon_accueil_part1_img.png" alt="fond gauche" class="bg-part">
+        <img src="../public/images/Horizon_accueil_part2_img.png" alt="fond centre" class="bg-part">
+        <img src="../public/images/Horizon_accueil_part3_img.png" alt="fond droite" class="bg-part">
+      </div>
+      
+    <div class="accueil-wrapper">
+      <div class="accueil-logo-container">
+        <img src="../public/images/Horizon_logo_blanc.png" alt="Logo Horizon" class="accueil-logo">
+      </div>
+  
+      <div class="accueil-content">
+        <p>On vous emmène où vous le voulez, vraiment</p>
+        <div class="accueil-buttons">
+          <a href="#">Découvrez-nous</a>
+          <a href="#">Partez avec nous</a>
+        </div>
+      </div>
+    </div>
+  </section>  
+
+  <section class="info-trip-section">
+    <h2>Concrètement, que se passe-t-il pendant un voyage Horizon ?</h2>
+    <div class="info-trip-cards">
+      <div class="info-card">
+        <h3><span>QUOI ?</span><br>Tout ce dont tu as besoin</h3>
+        <p>Tu peux réserver un simple vol, une activité précise, ou bien combiner hôtel, excursions, transferts… tout est personnalisable. Et si tu préfères tout avoir sans te prendre la tête, Horizon te propose aussi des circuits tout inclus, organisés par nos experts</p>
+        <div class="image-wrapper">
+          <img src="../public/images/trip1.jpg" alt="Communauté">
+        </div>
+      </div>
+      <div class="info-card">
+        <h3><span>COMMENT ?</span><br>C’est toi qui décides</h3>
+        <p>Ou explore nos circuits clé en main, pensés pour différents profils de voyageurs. Tu réserves en quelques clics et tu n’as plus qu’à faire ta valise. Dans tous les cas, tu restes maître de ton voyage.</p>
+        <div class="image-wrapper">
+          <img src="../public/images/trip2.jpg" alt="Voyages infinis">
+        </div>
+      </div>
+      <div class="info-card">
+        <h3><span>POURQUOI ?</span><br>Un voyage à ton image</h3>
+        <p>Tu mérites plus qu’un simple billet d’avion. Avec Horizon, tu choisis un voyage qui correspond à tes envies, ton rythme et ton style.</p>
+        <div class="image-wrapper">
+          <img src="../public/images/trip3.jpg" alt="Flexibilité">
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="testimonials-section">
+    <h2>Nos Offres</h2>
+    <p class="testimonials-subtitle">Les mieux notés chez nous</p>
+    <div class="testimonials-grid">
+      <div class="commentary-box">
+        <p class="testimonial-text">“Yoopieeeeee”</p>
+        <div class="testimonial-author">
+          <img src="../public/images/user1.jpg" alt="user1">
+          <div>
+            <strong>Angeline Nguyen</strong>
+            <p>Description</p>
+          </div>
+        </div>
+      </div>
+  
+      <div class="commentary-box">
+        <p class="testimonial-text">“MORDEKAISERRRRRRRRRRRRRR!!!!!!”</p>
+        <div class="testimonial-author">
+          <img src="../public/images/user2.jpg" alt="user2">
+          <div>
+            <strong>Dung Bui</strong>
+            <p>Description</p>
+          </div>
+        </div>
+      </div>
+  
+      <div class="commentary-box">
+        <p class="testimonial-text">“Rurawwwrrrr”</p>
+        <div class="testimonial-author">
+          <img src="../public/images/user3.jpg" alt="user3">
+          <div>
+            <strong>Stéphane An</strong>
+            <p>Description</p>
+          </div>
+        </div>
+      </div>
+  
+      <div class="commentary-box">
+        <p class="testimonial-text">“C'est réel ça”</p>
+        <div class="testimonial-author">
+          <img src="../public/images/user4.jpg" alt="user4">
+          <div>
+            <strong>Eriquee</strong>
+            <p>Description</p>
+          </div>
+        </div>
+      </div>
+  
+      <div class="commentary-box">
+        <p class="testimonial-text">“Que la Force soit avec vous!”</p>
+        <div class="testimonial-author">
+          <img src="../public/images/user5.jpg" alt="user5">
+          <div>
+            <strong>Quentilien</strong>
+            <p>Description</p>
+          </div>
+        </div>
+      </div>
+  
+      <div class="commentary-box">
+        <p class="testimonial-text">“Well Well Well”</p>
+        <div class="testimonial-author">
+          <img src="../public/images/user6.jpg" alt="user6">
+          <div>
+            <strong>Jennifer Lawrence</strong>
+            <p>Description</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="commentary-box">
+        <p class="testimonial-text">“Quoiquoube”</p>
+        <div class="testimonial-author">
+          <img src="../public/images/user6.jpg" alt="user6">
+          <div>
+            <strong>Eric</strong>
+            <p>Description</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="commentary-box">
+        <p class="testimonial-text">“La best team”</p>
+        <div class="testimonial-author">
+          <img src="../public/images/user6.jpg" alt="user6">
+          <div>
+            <strong>Bertrandezzzz</strong>
+            <p>Description</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="map-section">
+    <div class="map-container">
+      <div class="map-info">
+        <h2>Horizon Ivry-sur-Seine</h2>
+        <p>21 Rue Gustave Eiffel, 94200 Ivry-sur-Seine</p>
+        <p><strong>Tel :</strong> 07 69 97 43 94</p>
+        <p><strong>Horaires :</strong><br>Lundi à Vendredi : 09:00 - 18:00<br>Week-end : Fermé</p>
+      </div>
+      <div class="map-frame">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5254.585826803706!2d2.3758578759589652!3d48.81447240379677!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47e673cccf5cb859%3A0x10ff8b28c767ad3f!2sESIEA!5e0!3m2!1sfr!2sfr!4v1746444741260!5m2!1sfr!2sfr" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>  
+</body>
+</html>

@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once __DIR__ . '../company_connection_model.php';
+require_once __DIR__ . '/../models/company_connection_model.php';
 
 ?>
 

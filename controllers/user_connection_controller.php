@@ -12,8 +12,8 @@
    
     if ($user){
         session_start();
-        $_SESSION['user'] = $user;
-        header('location: ../views/home_view.php');
+        $_SESSION['user_id'] = $user;
+        header("Location: ../views/accueil_view.php");
     } else{
         $error = "Le mot de passe ou l'email est incorrect !";
         require_once __DIR__.'/../views/user_connection_view.php';
