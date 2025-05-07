@@ -7,7 +7,7 @@ function createUser($prenom, $nom, $email, $password)
 {
     global $db;
 
-    $sql = "INSERT INTO `users` (prenom, nom, email, password)
+    $sql = "INSERT INTO users (prenom, nom, email, password)
     VALUES (:prenom, :nom, :email, :password);";
 
     $query = $db->prepare($sql);

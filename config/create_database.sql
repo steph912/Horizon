@@ -16,6 +16,7 @@ VALUES ('CompanyAngeline', '12345678901234', 'test@test.com', 'P@ssword123');
 
 
 CREATE TABLE users (
+CREATE TABLE users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     prenom VARCHAR(50) NOT NULL,
     nom VARCHAR(50) NOT NULL,
