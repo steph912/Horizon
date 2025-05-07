@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="../public/css/style.css">
 </head>
 <body>
+  <?php include './header.php'; ?>
   <section class="accueil-section">
       <div class="bg-container">
         <img src="../public/images/Horizon_accueil_part1_img.png" alt="fond gauche" class="bg-part">
