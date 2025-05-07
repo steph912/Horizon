@@ -17,29 +17,28 @@ function createUser($prenom, $nom, $email, $password)
         ':email' => $email,
         ':password' => password_hash($password, PASSWORD_DEFAULT)
     ));
-}
-;
+};
 
 
-// Requete pour connecter l'utilisateur particulier
-function checkUser($email, $password)
-{
+// Check if user email and password are correct
+
+
+function checkUser($email, $password) {
     global $db;
-    $sql = "SELECT * FROM users WHERE email_company = :email AND password_company = :password";
-    $query = $db->prepare($sql);
-    $query->execute(array(":email" => $email, ":password" => $password,));
-    return $query;
-}
-;
 
-
-//Requete pour connecter utilisateur entreprise
-function checkCompany($email, $password)
-{
-    global $db;
-    $sql = "SELECT * FROM companies WHERE email_company = :email AND password_company = :password";
+    $sql = "SELECT * FROM users WHERE email = :email";
     $query = $db->prepare($sql);
-    $query->execute(array(":email" => $email, ":password" => $password));
-    return $query->fetch();
+    $query->execute([':email' => $email]);
+
+    //Resultat de ma requete 
+    //Stock dans le tableau 
+
+    $user = $query->fetch(PDO::FETCH_ASSOC);
+
+    
+    if ($user && password_verify($password, $user['password'])) {
+        return $user; 
+    }else {
+        return false; 
+    }
 }
-;

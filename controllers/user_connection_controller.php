@@ -1,6 +1,5 @@
+
 <?php
-
-
 
     
     // Je récupère les données du POST 
@@ -10,19 +9,22 @@
 
 
     // J'ouvre une connexion via la BBD
-    require_once __DIR__.'/../models/connection_db_model.php';
+    require_once __DIR__.'/../models/connection_db.php';
 
-    
-    $sql = "SELECT * FROM users WHERE email = :email AND password = :password";
-    $query = $db->prepare($sql);
-    $query->execute(array(":email" => $email,":password" => $password ));
+    require_once __DIR__.'/../models/user_model.php';
 
-    if ($query-> rowcount() >0) {
-        echo "Redirige vers la page home";
-    } else {
-        header("Location: ../views/user_connection_view.php");
+    $user = checkUser($email, $password);
+
+   
+    if ($user){
+        session_start();
+        $_SESSION['user'] = $user;
+        header('location: ../views/home_view.php');
+    } else{
+        $error = "Le mot de passe ou l'email est incorrect !";
+        require_once __DIR__.'/../views/user_connection_view.php';
     }
-    
+
 
 
 ?>
