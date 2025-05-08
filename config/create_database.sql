@@ -15,8 +15,7 @@ INSERT INTO companies (company_name, siret, email_company, password_company)
 VALUES ('CompanyAngeline', '12345678901234', 'test@test.com', 'P@ssword123');
 
 
-CREATE TABLE users (
-CREATE TABLE users (
+CREATE TABLE USER (
     id INT AUTO_INCREMENT PRIMARY KEY,
     prenom VARCHAR(50) NOT NULL,
     nom VARCHAR(50) NOT NULL,
@@ -24,6 +23,11 @@ CREATE TABLE users (
     password VARCHAR(255) NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS users(
+    id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL
+)
 
 
 
@@ -54,20 +58,16 @@ CREATE TABLE flight (
     city_arrive_id INT NOT NULL,
     flight_company_id INT NOT NULL,
     flight_availability BOOLEAN NOT NULL,
-    flight_capacity INT,
-    flight_price INT
+    flight_capacity INT
 );
 
 CREATE TABLE hotel (
     hotel_id INT PRIMARY KEY,
     hotel_name VARCHAR(255) NOT NULL,
     hotel_availability BOOLEAN NOT NULL,
-    hotel_capacity INT NOT NULL,
     city_id INT NOT NULL,
-    hotel_description VARCHAR(500), 
-    hotel_price INT NOT NULL
+    hotel_description VARCHAR(500)
 );
-
 
 CREATE TABLE activities (
     activity_id INT PRIMARY KEY,
@@ -77,13 +77,6 @@ CREATE TABLE activities (
     activity_description VARCHAR(500),
     activity_capacity INT,
     activity_start_time DATETIME,
-    activity_end_time DATETIME, 
-    activity_price INT,   
-    theme_id INT NOT NULL
-);
-
-CREATE TABLE themes (
-    theme_id INT PRIMARY KEY,
-    theme_name VARCHAR(255) NOT NULL
+    activity_end_time DATETIME
 );
 
