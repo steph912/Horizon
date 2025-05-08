@@ -1,12 +1,3 @@
-   <?php
-  session_start();
-
-  if (!isset($_SESSION['user_id'])) {
-      header('Location: ../views/user_connection_view.php');
-      exit;
-  }
-  ?>
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -15,7 +6,7 @@
   <link rel="stylesheet" href="../public/css/style.css">
 </head>
 <body>
-  <?php include './header.php'; ?>
+  <?php require_once __DIR__.'/header.php'; ?>
   <section class="accueil-section">
       <div class="bg-container">
         <img src="../public/images/Horizon_accueil_part1_img.png" alt="fond gauche" class="bg-part">
