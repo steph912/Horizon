@@ -1,26 +1,28 @@
 <header>
 
-
-    <nav>
     <div class="logo">
     </div>
+
+    <nav>
+
         <ul> 
-            <li><a href="#hotels">Hôtels</a></li>
+            <li><a href="www.google.fr">Hôtels</a></li>
             <li><a href="#vols">Vols</a></li>
+            <li><a href="#vols">Circuits</a></li>
             <li><a href="#activité">Activités</a></li>
             <li><a href="#custom">Créer ton voyage</a></li>
-        </ul>
+       
         <?php if (isset($_SESSION['user'])): ?>
-            <div class="dropdown">
-                <button class="dropbtn">Bonjour <?=$_SESSION['user']['nom'] ?></button>
-                <div class="dropdown-content">
-                    <a href="google.fr">Profil</a>
-                    <a href="#">Réservations</a>
-                    <a href="#">Déconnexion</a>
-                </div>
-            </div>
+            <li class="has-menu">
+                <a>Bonjour <?=$_SESSION['user']['nom'] ?></a>
+                    <ul class="menu">
+                        <li><a href="logout.php">Réservations</a></li>
+                        <li><a href="logout.php">Déconnexion</a></li>
+                    </ul>
+            </li>
         <?php else: ?>
-            <a href="login.php" class="login-btn">Se connecter</a>
+            <a href="login.php" class="login">Se connecter</a>
         <?php endif; ?>
+        </ul>
     </nav>
 </header>

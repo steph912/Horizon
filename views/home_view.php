@@ -7,6 +7,7 @@
 </head>
 <body>
   <?php require_once __DIR__.'/header.php'; ?>
+  
   <section class="accueil-section">
       <div class="bg-container">
         <img src="../public/images/Horizon_accueil_part1_img.png" alt="fond gauche" class="bg-part">
