@@ -16,12 +16,12 @@
             <li class="has-menu">
                 <a>Bonjour <?=$_SESSION['user']['nom'] ?></a>
                     <ul class="menu">
-                        <li><a href="logout.php">Réservations</a></li>
-                        <li><a href="logout.php">Déconnexion</a></li>
+                        <li><a href="my_booking.php">Réservations</a></li>
+                        <li><a href="./log_out_controller.php">Déconnexion</a></li>
                     </ul>
             </li>
         <?php else: ?>
-            <a href="login.php" class="login">Se connecter</a>
+            <a href="../index.php" class="login">Se connecter</a>
         <?php endif; ?>
         </ul>
     </nav>
