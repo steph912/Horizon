@@ -42,3 +42,16 @@ function checkUser($email, $password) {
         return false; 
     }
 }
+
+function checkCompany($email, $password) {
+    global $db;
+
+    $sql = "SELECT * FROM companies WHERE email_company = ? AND password_company = ?";
+    $query = $db->prepare($sql);
+    $query->execute([$email, $password]);
+
+    if ($query->rowCount() > 0) {
+        return $query->fetch(PDO::FETCH_ASSOC);
+    }
+    return false;
+}

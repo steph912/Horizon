@@ -1,19 +1,24 @@
 <?php
 session_start();
-require_once __DIR__ . '/../models/company_connection_model.php';
-
+if (!isset($_SESSION['company_name'])) {
+    header("Location: ./company_connection_view.php");
+    exit;
+}
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Company Accueil Page</title>
+    <title>Page Entreprise - Réservations</title>
 </head>
 <body>
-    <a class="button" href="../views/company_add_offer_view.php">Poster une offre</a>
-    <a class="button" href="../views/company_offer_status_view.php">Statut des offres</a>
-    <a class="button" href="../views/company_reservations_view.php">Suivi des réservations utilisateurs</a>
+    <h1>Bienvenue <?= htmlspecialchars($_SESSION['company_name']) ?> !</h1>
+    <h2>Page de gestion des offres</h2>
+    <div class="button-container">
+        <a href="./company_add_offer_view.php"><button class="btn">Ajouter une offre</button></a>
+        <a href="./company_offer_status_view.php"><button class="btn">Statut des offres</button></a>
+        <a href="./company_reservations_view.php"><button class="btn">Suivi des réservations</button></a>
+    </div>
 </body>
 </html>

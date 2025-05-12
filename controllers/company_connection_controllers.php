@@ -10,13 +10,12 @@ require_once __DIR__.'/../models/user_model.php';
 $company = checkCompany($email, $password);
 
 
-if ($query->rowCount() > 0) {
+if ($company) {
     session_start();
-    $_SESSION['name'] = $company['name'] ;  
+    $_SESSION['company_name'] = $company['company_name'] ;  
     header("Location: ../views/company_index_view.php");
 } else {
     $error = "Les données saisient sont incorrectes...";
     header("Location: ../views/company_connection_view.php");
 }
 ?>
-
