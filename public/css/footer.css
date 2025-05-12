@@ -3,13 +3,15 @@
 footer {
   display: flex;
   justify-content: space-evenly;
-
+  height: 15vh;
+  width: 100%;
+  padding: 0;
 }
 
 footer > section {
   display:flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: space-evenly;
   text-align: start;
 }
 

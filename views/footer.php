@@ -13,7 +13,7 @@
 
     <section>
         <h2>Design by</h2>
-        <a href="https://github.com">AN Stephan</a>
+        <a href="https://github.com">AN Stephane</a>
         <a href="https://github.com">BUI Hong Dung</a>
         <a href="https://github.com/xRainStars">HUANG Eric</a>
         <a href="https://github.com">NGUYEN Angéline</a>
