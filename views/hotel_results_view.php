@@ -12,7 +12,7 @@
     <ul>
         <?php foreach ($results as $hotel): ?>
         <li><a href="hotel_detail_controller.php?id=<?= $hotel['hotel_id'] ?>">
-                    <?= $hotel['hotel_name'] ?> - <?= $hotel['hotel_price'] ?>€
+                    <?= $hotel['hotel_name'] ?> - <?= $hotel['hotel_price'] ?>€ - <?= $hotel['hotel_category'] ?>
             </a>
         </li>
         <?php endforeach; ?>

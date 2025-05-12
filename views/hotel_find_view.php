@@ -17,8 +17,8 @@
             <?php endforeach; ?>
         </datalist>
 
-        <!-- suggesting cities while user typing in 'place', handled by getAllCities -->
         <input list="city-list" name="place" placeholder="Ville">
+        <!-- suggesting cities while user typing in 'place', handled by getAllCities -->
         <datalist id="city-list">
             <?php foreach ($cities as $city): ?>
                 <option value="<?= $city['city_name'] ?>">
