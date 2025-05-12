@@ -10,7 +10,7 @@ header {
 
 
 .logo {
-  width: 15%;
+  width: 15vw;
   background-image: url('../images/Horizon_logo_noir.png');
   background-size: contain;
   background-position: center;
