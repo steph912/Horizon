@@ -31,18 +31,18 @@ CREATE TABLE IF NOT EXISTS users(
 
 
 
-CREATE TABLE country (
-  country_id INT NOT NULL AUTO_INCREMENT,
-  country_iso_code VARCHAR(10) DEFAULT NULL,
-  country_name VARCHAR(200) DEFAULT NULL,
-  CONSTRAINT pk_country PRIMARY KEY (country_id)
-);
-
 CREATE TABLE city (
     city_id INT PRIMARY KEY,
     city_name VARCHAR(255) NOT NULL,
     country_id INT NOT NULL,
     FOREIGN KEY (country_id) REFERENCES country(country_id)
+);
+
+CREATE TABLE country (
+  country_id INT NOT NULL AUTO_INCREMENT,
+  country_iso_code VARCHAR(10) DEFAULT NULL,
+  country_name VARCHAR(200) DEFAULT NULL,
+  CONSTRAINT pk_country PRIMARY KEY (country_id)
 );
 
 CREATE TABLE flight_company (
@@ -65,8 +65,11 @@ CREATE TABLE hotel (
     hotel_id INT PRIMARY KEY,
     hotel_name VARCHAR(255) NOT NULL,
     hotel_availability BOOLEAN NOT NULL,
-    city_id INT NOT NULL,
-    hotel_description VARCHAR(500)
+    hotel_type VARCHAR(255) NOT NULL,
+    hotel_capacity BOOLEAN NOT NULL,
+    hotel_category VARCHAR(255) NOT NULL,
+    hotel_description VARCHAR(500),
+    city_id INT NOT NULL
 );
 
 CREATE TABLE activities (
@@ -80,3 +83,12 @@ CREATE TABLE activities (
     activity_end_time DATETIME
 );
 
+CREATE TABLE activities_theme (
+    activity_id INT PRIMARY KEY,
+    theme_id VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE theme (
+    theme_id INT PRIMARY KEY,
+    theme_name VARCHAR(255) NOT NULL
+);
