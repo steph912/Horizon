@@ -3,14 +3,14 @@
 header {
   display: flex;
   justify-content: space-between;
-  width: 100%;
-  height: 10%;
+  width: 100vw;
+  height: 15vh;
 }
 
 
 
 .logo {
-  width: 15%;
+  width: 15vw;
   background-image: url('../images/Horizon_logo_noir.png');
   background-size: contain;
   background-position: center;
