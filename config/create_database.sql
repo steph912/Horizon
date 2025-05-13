@@ -11,24 +11,13 @@ CREATE TABLE companies (
     password_company VARCHAR(255) NOT NULL
 );
 
-INSERT INTO companies (company_name, siret, email_company, password_company)
-VALUES ('CompanyAngeline', '12345678901234', 'test@test.com', 'P@ssword123');
-
-
-CREATE TABLE USER (
+CREATE TABLE IF NOT EXISTS users(
     id INT AUTO_INCREMENT PRIMARY KEY,
     prenom VARCHAR(50) NOT NULL,
     nom VARCHAR(50) NOT NULL,
     email VARCHAR(100) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL
 );
-
-CREATE TABLE IF NOT EXISTS users(
-    id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    email VARCHAR(255) NOT NULL UNIQUE,
-    password VARCHAR(255) NOT NULL
-)
-
 
 
 CREATE TABLE country (
@@ -65,8 +54,12 @@ CREATE TABLE hotel (
     hotel_id INT PRIMARY KEY,
     hotel_name VARCHAR(255) NOT NULL,
     hotel_availability BOOLEAN NOT NULL,
-    city_id INT NOT NULL,
-    hotel_description VARCHAR(500)
+    hotel_type VARCHAR(255) NOT NULL,
+    hotel_capacity BOOLEAN NOT NULL,
+    hotel_category VARCHAR(255) NOT NULL,
+    hotel_description VARCHAR(500),
+    hotel_price INT NOT NULL,
+    city_id INT NOT NULL
 );
 
 CREATE TABLE activities (
@@ -80,3 +73,12 @@ CREATE TABLE activities (
     activity_end_time DATETIME
 );
 
+CREATE TABLE activities_theme (
+    activity_id INT PRIMARY KEY,
+    theme_id VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE theme (
+    theme_id INT PRIMARY KEY,
+    theme_name VARCHAR(255) NOT NULL
+);

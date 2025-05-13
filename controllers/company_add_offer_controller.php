@@ -6,19 +6,21 @@ $action = $_GET['action'];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && $action === 'submit') {
     $type = $_POST['type'];
-
-    if ($type === 'flight') {
-        insertFlight($pdo, $_POST);
-        $message = "Vol ajouté.";
-    } elseif ($type === 'hotel') {
-        insertHotel($pdo, $_POST);
-        $message = "Hôtel ajouté.";
-    } elseif ($type === 'activity') {
-        insertActivity($pdo, $_POST);
-        $message = "Activité ajoutée.";
-    } else {
-        $message = "Type inconnu.";
+    switch ($type) {
+        case 'flight':
+            insertFlight($pdo, $_POST);
+            $message = "Vol ajouté.";
+            break;
+        case 'hotel':
+            insertHotel($pdo, $_POST);
+            $message = "Hôtel ajouté.";
+            break;
+        case 'activity':
+            insertActivity($pdo, $_POST);
+            $message = "Activité ajoutée.";
+            break;
+        default:
+            $message = "Type d’offre inconnu.";
     }
 }
-
 $cities = getCities($pdo);
