@@ -6,4 +6,3 @@ VALUES
 (3, 'Hotel Tokyo', TRUE, 'Auberge de jeunesse', TRUE, '4 étoiles', 'A business hotel in Tokyo', 150, 7),
 (4, 'Hotel Sydney', TRUE, 'Appartement', TRUE, '5 étoiles', 'A resort hotel in Sydney', 300, 17),
 (5, 'Hotel New York', TRUE, 'Maison', TRUE, '4 étoiles', 'A boutique hotel in New York', 250, 1);
-

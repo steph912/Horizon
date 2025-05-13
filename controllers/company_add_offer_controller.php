@@ -1,26 +1,28 @@
 <?php
-require_once '../dev.php';
+require_once '../models/connection_db_model.php';
 require_once '../models/company_add_offer_model.php';
 
-$action = $_GET['action'];
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $type = $_POST['type'] ?? null;
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && $action === 'submit') {
-    $type = $_POST['type'];
-    switch ($type) {
-        case 'flight':
-            insertFlight($pdo, $_POST);
-            $message = "Vol ajouté.";
-            break;
-        case 'hotel':
-            insertHotel($pdo, $_POST);
-            $message = "Hôtel ajouté.";
-            break;
-        case 'activity':
-            insertActivity($pdo, $_POST);
-            $message = "Activité ajoutée.";
-            break;
-        default:
-            $message = "Type d’offre inconnu.";
+    try {
+        switch ($type) {
+            case 'flight':
+                insertFlight($db, $_POST);
+                break;
+            case 'hotel':
+                insertHotel($db, $_POST);
+                break;
+            case 'activity':
+                insertActivity($db, $_POST);
+                break;
+            default:
+                throw new Exception("Type d’offre non reconnu.");
+        }
+
+        header("Location: ../views/company_add_offer_view.php?success=1");
+    } catch (Exception $e) {
+        header("Location: ../views/company_add_offer_view.php?error=" . urlencode($e->getMessage()));
     }
+    exit;
 }
-$cities = getCities($pdo);
