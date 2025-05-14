@@ -13,6 +13,9 @@ extract(getFormData($db));
 <body>
 
 <?php
+if (isset($_GET['success']) && $_GET['success'] == 1) {
+    echo '<p style="color:green;">Offre ajoutée avec succès !</p>';
+}
 if (isset($_GET['error'])) {
   if ($_GET['error'] === 'flight') {
       echo '<p style="color:red;">Cette offre de vol existe déjà.</p>';

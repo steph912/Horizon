@@ -3,4 +3,4 @@ $host = 'localhost';
 $dbname = 'horizon';
 $user = 'root';
 $pass = '';
-$port = '3306';
+$port = '4306';
