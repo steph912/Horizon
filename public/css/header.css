@@ -1,0 +1,94 @@
+/* HEADER */
+
+header {
+  display: flex;
+  justify-content: space-between;
+  width: 100vw;
+  height: 15vh;
+}
+
+
+
+.logo {
+  width: 15vw;
+  background-image: url('../images/Horizon_logo_noir.png');
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+
+nav {
+  width: 85vw;
+  height: 100%;
+  display: flex;
+
+}
+
+nav ul {
+  height: 100%;
+  list-style: none;
+  width: 100%;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  margin: 0;
+}
+
+nav>ul>li>a {
+  text-decoration: none;
+  color: #273755;
+  height: 100%;
+  width: 100%;
+}
+
+
+/* MENU DEROULANT */
+.has-menu {
+  position: relative;
+}
+
+.has-menu .menu {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: white;
+  padding: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+}
+
+.has-menu:hover .menu {
+  display: block;
+}
+
+.menu li {
+  white-space: nowrap;
+}
+
+.menu a {
+  color: black;
+  text-decoration: none;
+  display: block;
+  padding: 5px 10px;
+}
+
+.menu a:hover {
+  background-color: red;
+}
+
+a.login{
+  text-decoration: none;
+  color:black;
+  border: 1px #c8c4c3 solid;
+  padding : 1vw;
+  border-radius: 7%;
+  background-color: white;
+
+}
+
+a.login:hover{
+  background-color: #E7721E;
+  transition: 1s;
+}

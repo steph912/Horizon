@@ -1,0 +1,21 @@
+/* FOOTER */
+
+footer {
+  display: flex;
+  justify-content: space-evenly;
+  height: fit-content;
+  padding-bottom: 2vh;
+}
+
+footer > section {
+  display:flex;
+  flex-direction: column;
+  text-align: start;
+}
+
+footer > section > a {
+  text-decoration: none;
+  color: #273755;
+  margin-bottom: 10px;
+}
+
