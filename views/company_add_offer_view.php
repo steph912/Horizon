@@ -1,31 +1,9 @@
 <?php
 require_once '../models/connection_db_model.php';
 require_once '../models/company_add_offer_model.php';
-
-$countries = getCountries($db);
-$flightCompanies = getFlightCompanies($db);
-$hotels = getHotels($db);
-
-// Vol
-$vol_country_id = $_POST['vol_country_id'] ?? null;
-$city_depart_id = $_POST['city_depart_id'] ?? null;
-$arrival_country_id = $_POST['arrival_country_id'] ?? null;
-$city_arrive_id = $_POST['city_arrive_id'] ?? null;
-$flight_company_name = $_POST['flight_company_name'] ?? null;
-$flight_depart_time = $_POST['flight_depart_time'] ?? null;
-$flight_arrive_time = $_POST['flight_arrive_time'] ?? null;
-$flight_capacity = $_POST['flight_capacity'] ?? null;
-$vol_cities = $vol_country_id ? getCitiesByCountry($db, $vol_country_id) : [];
-$arrival_cities = $arrival_country_id ? getCitiesByCountry($db, $arrival_country_id) : [];
-
-// Hôtel
-$hotel_country_id = $_POST['hotel_country_id'] ?? null;
-$hotel_cities = $hotel_country_id ? getCitiesByCountry($db, $hotel_country_id) : [];
-
-// Activité
-$activity_country_id = $_POST['activity_country_id'] ?? null;
-$activity_cities = $activity_country_id ? getCitiesByCountry($db, $activity_country_id) : [];
+extract(getFormData($db));
 ?>
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
