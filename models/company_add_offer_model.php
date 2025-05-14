@@ -96,3 +96,51 @@ function insertActivity($db, $data) {
         $data['activity_end_time']
     ]);
 }
+
+// FLIGHT - vérifie si un vol identique existe
+function flightOfferExists($db, $data) {
+    $stmt = $db->prepare("
+        SELECT 1 FROM flight
+        WHERE flight_company_id = ?
+        AND city_depart_id = ?
+        AND city_arrive_id = ?
+        AND flight_depart_time = ?
+    ");
+    $stmt->execute([
+        getOrCreateFlightCompanyId($db, $data['flight_company_name']),
+        $data['city_depart_id'],
+        $data['city_arrive_id'],
+        $data['flight_depart_time']
+    ]);
+    return $stmt->fetch() !== false;
+}
+
+// HOTEL - vérifie si un hôtel du même nom existe dans la même ville
+function hotelOfferExists($db, $data) {
+    $stmt = $db->prepare("
+        SELECT 1 FROM hotel
+        WHERE hotel_name = ?
+        AND city_id = ?
+    ");
+    $stmt->execute([
+        $data['hotel_name'],
+        $data['city_id']
+    ]);
+    return $stmt->fetch() !== false;
+}
+
+// ACTIVITY - vérifie si une activité du même nom existe dans la même ville
+function activityOfferExists($db, $data) {
+    $stmt = $db->prepare("
+        SELECT 1 FROM activities
+        WHERE activity_name = ?
+        AND city_id = ?
+        AND activity_start_time = ?
+    ");
+    $stmt->execute([
+        $data['activity_name'],
+        $data['city_id'],
+        $data['activity_start_time']
+    ]);
+    return $stmt->fetch() !== false;
+}

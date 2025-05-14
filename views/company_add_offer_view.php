@@ -34,11 +34,21 @@ $activity_cities = $activity_country_id ? getCitiesByCountry($db, $activity_coun
 </head>
 <body>
 
-<?php if (isset($_GET['success']) && $_GET['success'] == 1): ?>
-  <div class="success-message">
-    Offre ajoutée avec succès !
-  </div>
-<?php endif; ?>
+<?php
+if (isset($_GET['success'])) {
+    echo '<p style="color:green;">Offre ajoutée avec succès.</p>';
+}
+
+if (isset($_GET['error'])) {
+    if ($_GET['error'] === 'flight') {
+        echo '<p style="color:red;">Cette offre de vol existe déjà.</p>';
+    } elseif ($_GET['error'] === 'hotel') {
+        echo '<p style="color:red;">Cette offre d’hôtel existe déjà.</p>';
+    } elseif ($_GET['error'] === 'activity') {
+        echo '<p style="color:red;">Cette offre d’activité existe déjà.</p>';
+    }
+}
+?>
 
 <h1>Poster une offre</h1>
 
