@@ -66,17 +66,15 @@ function insertHotel($db, $data) {
     $stmt = $db->prepare("INSERT INTO hotel (
         hotel_name, hotel_availability, hotel_type, hotel_capacity,
         hotel_category, hotel_description, hotel_price, city_id
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
+    ) VALUES (?, 1, ?, 1, ?, ?, ?, ?)");
 
     $stmt->execute([
         $data['hotel_name'],
-        1,
         $data['hotel_type'],
-        1,
         $data['hotel_category'] . ' étoiles',
         $data['hotel_description'],
         (float)$data['hotel_price'],
-        $data['city_id']    
+        $data['city_id']
     ]);
 }
 
