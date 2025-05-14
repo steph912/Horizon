@@ -35,18 +35,18 @@ $activity_cities = $activity_country_id ? getCitiesByCountry($db, $activity_coun
 <body>
 
 <?php
-if (isset($_GET['success'])) {
-    echo '<p style="color:green;">Offre ajoutée avec succès.</p>';
-}
-
 if (isset($_GET['error'])) {
-    if ($_GET['error'] === 'flight') {
-        echo '<p style="color:red;">Cette offre de vol existe déjà.</p>';
-    } elseif ($_GET['error'] === 'hotel') {
-        echo '<p style="color:red;">Cette offre d’hôtel existe déjà.</p>';
-    } elseif ($_GET['error'] === 'activity') {
-        echo '<p style="color:red;">Cette offre d’activité existe déjà.</p>';
-    }
+  if ($_GET['error'] === 'flight') {
+      echo '<p style="color:red;">Cette offre de vol existe déjà.</p>';
+  } elseif ($_GET['error'] === 'flight_time') {
+      echo '<p style="color:red;">La date d\'arrivée ne peut pas être avant la date de départ.</p>';
+  } elseif ($_GET['error'] === 'hotel') {
+      echo '<p style="color:red;">Cette offre d’hôtel existe déjà.</p>';
+  } elseif ($_GET['error'] === 'activity') {
+      echo '<p style="color:red;">Cette offre d’activité existe déjà.</p>';
+  } elseif ($_GET['error'] === 'activity_time') {
+      echo '<p style="color:red;">La date de fin de l’activité ne peut pas être avant la date de début.</p>';
+  }
 }
 ?>
 

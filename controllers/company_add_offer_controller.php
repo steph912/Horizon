@@ -7,11 +7,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     try {
         switch ($type) {
+
             case 'flight':
+                $depart = $_POST['flight_depart_time'];
+                $arrive = $_POST['flight_arrive_time'];
+
+                if ($arrive < $depart) {
+                    header("Location: ../views/company_add_offer_view.php?error=flight_time");
+                    exit;
+                }
+
                 if (flightOfferExists($db, $_POST)) {
                     header("Location: ../views/company_add_offer_view.php?error=flight");
                     exit;
                 }
+
                 insertFlight($db, $_POST);
                 break;
 
@@ -24,10 +34,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 break;
 
             case 'activity':
+                $start = $_POST['activity_start_time'];
+                $end = $_POST['activity_end_time'];
+
+                if ($end < $start) {
+                    header("Location: ../views/company_add_offer_view.php?error=activity_time");
+                    exit;
+                }
+
                 if (activityOfferExists($db, $_POST)) {
                     header("Location: ../views/company_add_offer_view.php?error=activity");
                     exit;
                 }
+
                 insertActivity($db, $_POST);
                 break;
 
