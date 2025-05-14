@@ -18,11 +18,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 break;
             default:
                 throw new Exception("Type d’offre non reconnu.");
-        }
-
+        }    
         header("Location: ../views/company_add_offer_view.php?success=1");
     } catch (Exception $e) {
-        header("Location: ../views/company_add_offer_view.php?error=" . urlencode($e->getMessage()));
-    }
-    exit;
+        echo 'Erreur : ' . $e->getMessage();
+        exit;
+    }    
 }

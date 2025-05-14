@@ -26,12 +26,21 @@ function getFlightCompanies($db) {
     return $stmt->fetchAll();
 }
 
-function getFlightCompanyId($db, $name) {
-    $stmt = $db->prepare("SELECT flight_company_id FROM flight_company WHERE flight_company_name = ?");
+function getOrCreateFlightCompanyId($db, $name) {
+    $name = trim($name);
+    $stmt = $db->prepare("SELECT flight_company_id FROM flight_company WHERE LOWER(TRIM(flight_company_name)) = LOWER(TRIM(?))");
     $stmt->execute([$name]);
     $row = $stmt->fetch();
-    return $row ? $row['flight_company_id'] : null;
+
+    if ($row) {
+        return $row['flight_company_id'];
+    }
+    $insert = $db->prepare("INSERT INTO flight_company (flight_company_name) VALUES (?)");
+    $insert->execute([$name]);
+
+    return $db->lastInsertId();
 }
+
 
 // INSERTION: FLIGHT
 function insertFlight($db, $data) {
@@ -46,7 +55,7 @@ function insertFlight($db, $data) {
         $data['flight_arrive_time'],
         $data['city_depart_id'],
         $data['city_arrive_id'],
-        getFlightCompanyId($db, $data['flight_company_name']),
+        getOrCreateFlightCompanyId($db, $data['flight_company_name']), 
         1,
         (int)$data['flight_capacity']
     ]);
@@ -56,7 +65,7 @@ function insertFlight($db, $data) {
 function insertHotel($db, $data) {
     $stmt = $db->prepare("INSERT INTO hotel (
         hotel_name, hotel_availability, hotel_type, hotel_capacity,
-        hotel_category, hotel_rating, hotel_description, hotel_price, city_id
+        hotel_category, hotel_description, hotel_price, city_id
     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
 
     $stmt->execute([
@@ -65,10 +74,9 @@ function insertHotel($db, $data) {
         $data['hotel_type'],
         1,
         $data['hotel_category'] . ' étoiles',
-        (int)$data['hotel_category'],
         $data['hotel_description'],
         (float)$data['hotel_price'],
-        $data['city_id']
+        $data['city_id']    
     ]);
 }
 
