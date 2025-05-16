@@ -19,7 +19,7 @@ function getAllHotels() {
     return $query->fetchAll();
 }
 
-function searchHotels($keyword, $place, $sort){
+function searchHotels($keyword, $place, $sort, $checkin, $checkout, $guests){
     global $db;
     $sql = "SELECT hotel.*
             FROM hotel
@@ -29,12 +29,6 @@ function searchHotels($keyword, $place, $sort){
 
     // une liste vide pour stocker les queries en fonction de filtres
     $params = [];
-
-    //code using mysqli_real_escape_string 
-    // if (!empty($keyword)){
-    //     $keyword_val = mysqli_real_escape_string($db, '%' . $keyword . '%');
-    //     $sql .= "AND hotel.hotel_name LIKE '$keyword_val' OR hotel.hotel_description LIKE '$keyword_val' ";
-    // }
 
     if (!empty($keyword)) {
         $sql .= " AND (hotel.hotel_name LIKE :keyword OR hotel.hotel_description LIKE :keyword)";
@@ -46,11 +40,35 @@ function searchHotels($keyword, $place, $sort){
         $params[':place'] = '%' . $place . '%'; 
     }
 
+    if (!empty($checkin) && !empty($checkout)) {
+        $sql .= "
+            AND hotel.hotel_id IN (
+                SELECT room.hotel_id
+                FROM room
+                LEFT JOIN (
+                    SELECT roombook.room_id, COUNT(*) as booked_rooms
+                    FROM roombook
+                    JOIN booking ON roombook.booking_id = booking.booking_id
+                    WHERE NOT (
+                        booking.checkout_date <= :checkin OR booking.checkin_date >= :checkout
+                    )
+                    GROUP BY roombook.room_id
+                ) AS booked ON booked.room_id = room.room_id
+                GROUP BY room.hotel_id
+                HAVING SUM((room.total_room - IFNULL(booked.booked_rooms, 0)) * room.room_occupancy) >= :guests
+            )
+        ";
+        
+        $params[':checkin'] = $checkin;
+        $params[':checkout'] = $checkout;
+        $params[':guests'] = $guests;
+    }
+
     //ORDER BY
     $sorts = [
         'prix_asc'   => 'hotel.hotel_price ASC',
         'prix_desc'  => 'hotel.hotel_price DESC',
-        'étoiles'    => 'hotel.hotel_category DESC',
+        'étoiles'    => 'hotel.hotel_rating DESC',
     ];
 
     if (isset($sorts[$sort])) {
@@ -76,4 +94,57 @@ function getHotelById($id){
     //using fetch not fetchAll to avoid creating unnecessary array of rows 
     //-> only one row needed in this situation
     return $query->fetch();
+}
+
+
+function getAvailableRooms($hotel_id, $checkin, $checkout) {
+    global $db;
+
+    $query = "
+        SELECT 
+            room.room_id,
+            room.hotel_id,
+            room.room_name,
+            room.room_description,
+            room.room_price,
+            room.room_occupancy,
+            room.total_room,
+            (room.total_room - IFNULL(booked.count, 0)) AS available_rooms
+        FROM room 
+        LEFT JOIN ( 
+            SELECT roombook.room_id, COUNT(roombook.room_id) AS count
+            FROM roombook 
+            INNER JOIN booking booking ON roombook.booking_id = booking.booking_id
+            WHERE NOT (
+                booking.checkout_date <= :checkinDate 
+                OR 
+                booking.checkin_date >= :checkoutDate
+            )
+            GROUP BY roombook.room_id
+        ) 
+            AS booked ON room.room_id = booked.room_id
+        WHERE room.hotel_id = :hotelId
+        HAVING available_rooms > 0
+    ";
+
+    $query = $db->prepare($query);
+    $query->bindParam(':hotelId', $hotel_id, PDO::PARAM_INT);
+    $query->bindParam(':checkinDate', $checkin);
+    $query->bindParam(':checkoutDate', $checkout);
+    $query->execute();
+
+    return $query->fetchAll(PDO::FETCH_ASSOC);
+}
+
+function getAllRoomsById(){
+    global $db;
+    $query = $db->prepare("SELECT * FROM room");
+    $query->execute();
+    $rooms = $query->fetchAll(PDO::FETCH_ASSOC);
+
+    $roomMap = [];
+    foreach ($rooms as $room) {
+        $roomMap[$room['room_id']] = $room;
+    }
+    return $roomMap;
 }
