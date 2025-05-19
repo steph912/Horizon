@@ -93,7 +93,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     // Step 4 : Récupère et sauvegarde les activités sélectionnées
     if ($step === 'activity') {
-        $_SESSION['current_destination']['activities'] = $_POST['activities'];
+        foreach ($_POST['activities'] as $index => $activities) {
+            $_SESSION['current_destination']['sejours'][$index]['activities'] = $activities;
+        }
         header('Location: ?step=summary'); exit;
     }
 }
@@ -290,20 +292,20 @@ $currentIndex = array_search($step, $steps);
             <br>
             <select name="hotels[<?= $index ?>][hebergement_type]"
                 <?= !empty($_POST['hotels'][$index]['aucun']) ? 'disabled' : 'required' ?>>
-                <option value="Auberge">Auberge</option>
-                <option value="Auberge de jeunesse">Auberge de jeunesse</option>
-                <option value="Hotel">Hotel</option>
-                <option value="Appartement">Appartement</option>
-                <option value="Maison">Maison</option>
+                <option value="Auberge de jeunesse">Auberge de jeunesse</option> <!-- Chambres privées, dortoirs -->
+                <option value="Location de vacances">Location de vacances</option> <!-- Appartements, studios, maisons, cottages, village vacances, gîtes -->
+                <option value="Hôtels">Hôtels</option> <!-- Appart'hôtels, motels -->
+                <option value="Camping">Camping</option> <!-- Mobilhomes, chalets, maisons, tentes -->
+                <option value="Hébergements insolites">Hébergements insolites</option> <!-- Manoirs, Tours ou Bateaux -->
             </select>
             <select name="hotels[<?= $index ?>][etoiles]"
                 <?= !empty($_POST['hotels'][$index]['aucun']) ? 'disabled' : 'required' ?>>
-                <option value="1">Aucune étoile</option>
-                <option value="2">1 étoile</option>
-                <option value="3">2 étoiles</option>
-                <option value="4">3 étoiles</option>
-                <option value="5">4 étoiles</option>
-                <option value="6">5 étoiles</option>
+                <option value="Aucune">Aucune étoile</option>
+                <option value="1">1 étoile</option>
+                <option value="2">2 étoiles</option>
+                <option value="3">3 étoiles</option>
+                <option value="4">4 étoiles</option>
+                <option value="5">5 étoiles</option>
             </select>
             <input type="number" name="hotels[<?= $index ?>][nb_chambres]" min="1" placeholder="Nombre de chambres"
                 <?= !empty($_POST['hotels'][$index]['aucun']) ? 'disabled' : 'required' ?>>
@@ -317,14 +319,29 @@ $currentIndex = array_search($step, $steps);
 
 <!-- Formulaire des activités -->
 <?php elseif ($step === 'activity'): ?>
-<h2>Étape 4 : Choisissez le thème de vos activités</h2>
+<h2>Étape 4 : Choisissez les activités pour chaque étape</h2>
 <form method="post">
-    <label> <input type="checkbox" name="activities[]" value="Culture"> Culture</label><br>
-    <label> <input type="checkbox" name="activities[]" value="Aventure"> Aventure</label><br>
-    <label> <input type="checkbox" name="activities[]" value="Gastronomie"> Gastronomie</label><br>
-    <label> <input type="checkbox" name="activities[]" value="Nature"> Nature</label><br>
-    <label> <input type="checkbox" name="activities[]" value="Détente"> Détente</label><br>
-    <label> <input type="checkbox" name="activities[]" value="Sport"> Sport</label><br>
+    <?php
+    $sejours = $_SESSION['current_destination']['sejours'];
+    // On ne propose pas la dernière (ville de retour)
+    for ($index = 0; $index < count($sejours) - 1; $index++):
+        $sejour = $sejours[$index];
+    ?>
+        <fieldset>
+            <legend><?= ($sejour['ville']) ?> (du <?= ($sejour['date_arrivee']) ?> au <?= ($sejour['date_depart']) ?>)</legend>
+            <label><input type="checkbox" name="activities[<?= $index ?>][]" value="Culture"
+                <?= (isset($_POST['activities'][$index]) && in_array('Culture', $_POST['activities'][$index])) ? 'checked' : '' ?>> Culture</label><br> <!-- Visite guidée, Atelier d’artisanat, Spectacle et Visite de musées -->
+            <label><input type="checkbox" name="activities[<?= $index ?>][]" value="Aventure"
+                <?= (isset($_POST['activities'][$index]) && in_array('Aventure', $_POST['activities'][$index])) ? 'checked' : '' ?>> Aventure</label><br> <!-- Randonnée, Plongée-->
+            <label><input type="checkbox" name="activities[<?= $index ?>][]" value="Gastronomie"
+                <?= (isset($_POST['activities'][$index]) && in_array('Gastronomie', $_POST['activities'][$index])) ? 'checked' : '' ?>> Gastronomie</label><br> <!-- Dégustation de vin, Gastronomie raffinée, gastronomie + {Nom du pays} -->
+            <label><input type="checkbox" name="activities[<?= $index ?>][]" value="Détente"
+                <?= (isset($_POST['activities'][$index]) && in_array('Détente', $_POST['activities'][$index])) ? 'checked' : '' ?>> Détente</label><br> <!-- Spa, sauna, piscine, croisière, méditation et Yoga -->
+            <label><input type="checkbox" name="activities[<?= $index ?>][]" value="Sport"
+                <?= (isset($_POST['activities'][$index]) && in_array('Sport', $_POST['activities'][$index])) ? 'checked' : '' ?>> Sport</label><br> <!-- Surf, Ski, VTT et Escalades -->
+        </fieldset>
+        <br>
+    <?php endfor; ?>
     <button type="submit">Suivant</button>
 </form>
 
@@ -351,41 +368,43 @@ $days = $date1->diff($date2)->days;
         </ul>
         <strong>Ville de retour :</strong> <?= ($_SESSION['current_destination']['ville_retour']) ?> le <?= ($_SESSION['current_destination']['date_retour']); ?> (<?php echo $days; ?> jour<?php echo $days > 1 ? 's' : ''; ?>)<br>
         <br>
-        <strong>Hébergements :</strong>
+        <strong>Hébergements et activités :</strong>
         <ul>
             <?php
             $sejours = $_SESSION['current_destination']['sejours'];
-            // On affiche la destination principale
+            // On affiche tous les séjours sauf le dernier (ville de retour)
             for ($index = 0; $index < count($sejours) - 1; $index++):
                 $sejour = $sejours[$index];
             ?>
+            <br>
                 <li>
                     <strong>Ville :</strong> <?= ($sejour['ville']) ?><br>
                     <strong>Du</strong> <?= ($sejour['date_arrivee']) ?> <strong>au</strong> <?= ($sejour['date_depart']) ?><br>
-                    <?php if (!empty($sejour['hotels'])): ?>
+                    <?php if (!empty($sejour['hotels'])): ?> 
                         <?php foreach ($sejour['hotels'] as $hotel): ?>
                             <?php if (!empty($hotel['aucun'])): ?>
                                 Aucun hôtel
                             <?php else: ?>
                                 Type : <?= ($hotel['hebergement_type']) ?> (<?= ($hotel['etoiles']) ?> étoiles)<br>
-                                Nombre de chambres : <?= ($hotel['nb_chambres']) ?><br>
+                                Nombre de chambres : <?= ($hotel['nb_chambres']) ?>
                             <?php endif; ?>
                         <?php endforeach; ?>
                     <?php else: ?>
                         Aucun hôtel
                     <?php endif; ?>
+                    <br>
+                    <strong>Activités :</strong>
+                    <ul>
+                        <?php if (!empty($sejour['activities'])): ?>
+                            <?php foreach ($sejour['activities'] as $activity): ?>
+                                <li><?= ($activity) ?></li>
+                            <?php endforeach; ?>
+                        <?php else: ?>
+                            <li>Aucune activité</li>
+                        <?php endif; ?>
+                    </ul>
                 </li>
             <?php endfor; ?>
-        </ul><br>
-        <strong>Activités :</strong>
-        <ul>
-            <?php if (!empty($_SESSION['current_destination']['activities'])): ?>
-                <?php foreach ($_SESSION['current_destination']['activities'] as $activity): ?>
-                    <li><?= ($activity) ?></li>
-                <?php endforeach; ?>
-            <?php else: ?>
-                <li>Aucune activité</li>
-            <?php endif; ?>
         </ul>
     </li>
 </ul>
