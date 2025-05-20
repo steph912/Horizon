@@ -19,6 +19,20 @@ function getAllHotels() {
     return $query->fetchAll();
 }
 
+//get le nombre de chambres réservées (roombook) pour chaque room_id
+function getRoombookingSubquery(){
+    return " 
+    SELECT roombook.room_id, COUNT(*) AS count
+    FROM roombook
+    JOIN booking ON roombook.booking_id = booking.booking_id
+    WHERE NOT (
+    booking.checkout_date <= :checkinDate
+    OR booking.checkin_date >= :checkoutDate
+    )
+    GROUP BY roombook.room_id 
+    ";
+}
+
 function searchHotels($keyword, $place, $sort, $checkin, $checkout, $guests){
     global $db;
     $sql = "SELECT hotel.*
@@ -37,30 +51,26 @@ function searchHotels($keyword, $place, $sort, $checkin, $checkout, $guests){
 
     if (!empty($place)) {
         $sql .= " AND city.city_name LIKE :place";
-        $params[':place'] = '%' . $place . '%'; 
+        $params[':place'] = $place . '%'; 
     }
 
     if (!empty($checkin) && !empty($checkout)) {
+        $getbookingSubquery = getRoombookingSubquery();
+
         $sql .= "
             AND hotel.hotel_id IN (
                 SELECT room.hotel_id
                 FROM room
                 LEFT JOIN (
-                    SELECT roombook.room_id, COUNT(*) as booked_rooms
-                    FROM roombook
-                    JOIN booking ON roombook.booking_id = booking.booking_id
-                    WHERE NOT (
-                        booking.checkout_date <= :checkin OR booking.checkin_date >= :checkout
-                    )
-                    GROUP BY roombook.room_id
+                    $getbookingSubquery
                 ) AS booked ON booked.room_id = room.room_id
                 GROUP BY room.hotel_id
-                HAVING SUM((room.total_room - IFNULL(booked.booked_rooms, 0)) * room.room_occupancy) >= :guests
+                HAVING SUM((room.total_room - IFNULL(booked.count, 0)) * room.room_occupancy) >= :guests
             )
         ";
         
-        $params[':checkin'] = $checkin;
-        $params[':checkout'] = $checkout;
+        $params[':checkinDate'] = $checkin;
+        $params[':checkoutDate'] = $checkout;
         $params[':guests'] = $guests;
     }
 
@@ -99,30 +109,20 @@ function getHotelById($id){
 
 function getAvailableRooms($hotel_id, $checkin, $checkout) {
     global $db;
+    
+    $getbookingSubquery = getRoombookingSubquery();
 
+    //récupérer les données de chambres disponibles pour un hôtel selectionné
     $query = "
-        SELECT 
-            room.room_id,
-            room.hotel_id,
-            room.room_name,
-            room.room_description,
-            room.room_price,
-            room.room_occupancy,
-            room.total_room,
+        SELECT room.room_id, room.hotel_id, room.room_name, room.room_description, room.room_price, room.room_occupancy, room.total_room,
             (room.total_room - IFNULL(booked.count, 0)) AS available_rooms
+            # -> envoie book.count if exists, sinon treat count as 0
+
         FROM room 
         LEFT JOIN ( 
-            SELECT roombook.room_id, COUNT(roombook.room_id) AS count
-            FROM roombook 
-            INNER JOIN booking booking ON roombook.booking_id = booking.booking_id
-            WHERE NOT (
-                booking.checkout_date <= :checkinDate 
-                OR 
-                booking.checkin_date >= :checkoutDate
-            )
-            GROUP BY roombook.room_id
-        ) 
-            AS booked ON room.room_id = booked.room_id
+            # sous-requête -> compte les bookings par chambre en gardant aussi les chambres sans booking
+            $getbookingSubquery
+        ) AS booked ON room.room_id = booked.room_id
         WHERE room.hotel_id = :hotelId
         HAVING available_rooms > 0
     ";
@@ -136,15 +136,27 @@ function getAvailableRooms($hotel_id, $checkin, $checkout) {
     return $query->fetchAll(PDO::FETCH_ASSOC);
 }
 
-function getAllRoomsById(){
+function getAllRooms(){
     global $db;
     $query = $db->prepare("SELECT * FROM room");
     $query->execute();
     $rooms = $query->fetchAll(PDO::FETCH_ASSOC);
+    // example of output : 
+    // [
+    //     [ 'room_id' => 1, 'room_name' => 'Family', ... ],
+    //     [ 'room_id' => 2, 'room_name' => 'Standard', ... ],
+    // ]
 
     $roomMap = [];
     foreach ($rooms as $room) {
         $roomMap[$room['room_id']] = $room;
     }
+    // example of output : 
+    // [
+    //     1 => [ 'room_id' => 1, 'room_name' => 'Family', ... ],
+    //     2 => [ 'room_id' => 2, 'room_name' => 'Standard', ... ],
+    // ]
+    
     return $roomMap;
 }
+
