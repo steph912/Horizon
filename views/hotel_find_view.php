@@ -69,7 +69,7 @@
                 return false;
             }
 
-            if (adults == 0) {
+            if (guests == 0) {
                 alert("choisissez le nombre de voyageurs.");
                 return false;
             }
