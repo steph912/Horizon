@@ -8,4 +8,6 @@
 //routeway pour lancer la recherche d'hôtel
 require_once __DIR__ . '/controllers/hotel_find_controller.php';
 
-?>
+//lancer la gestion de la réservation/check availability de l'hotel
+// require_once __DIR__ . '/controllers/hotel_book_controller.php';
+
