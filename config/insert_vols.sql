@@ -1,87 +1,191 @@
--- Insert data into flight_company
-INSERT INTO flight_company (flight_company_id, flight_company_name)
-VALUES
-(1, 'Air France'),
-(2, 'Lufthansa'),
-(3, 'Delta Airlines'),
-(4, 'Japan Airlines'),
-(5, 'Qantas'),
-(6, 'Air India'),
-(7, 'Emirates'),
-(8, 'British Airways'),
-(9, 'American Airlines'),
-(10, 'China Southern Airlines');
+DROP DATABASE IF EXISTS horizon;
+CREATE DATABASE horizon DEFAULT CHARACTER SET = 'utf8mb4';
 
--- Insert data into flight
-INSERT INTO flight (flight_id, flight_depart_time, flight_arrive_time, city_depart_id, city_arrive_id, flight_company_id, flight_availability, flight_capacity)
-VALUES
-(1, '2025-05-12 08:00:00', '2025-05-12 10:30:00', 1, 2, 1, 120, 150), -- Paris -> Londres
-(2, '2025-05-12 14:00:00', '2025-05-12 16:30:00', 1, 3, 2, 100, 150), -- Paris -> Amsterdam
-(3, '2025-05-13 07:00:00', '2025-05-13 09:30:00', 2, 4, 3, 80, 130), -- Londres -> Berlin
-(4, '2025-05-13 11:00:00', '2025-05-13 13:00:00', 3, 5, 4, 90, 140), -- Amsterdam -> Rome
-(5, '2025-05-14 09:00:00', '2025-05-14 11:30:00', 4, 6, 5, 110, 160), -- Berlin -> Madrid
-(6, '2025-05-14 15:00:00', '2025-05-14 17:30:00', 5, 7, 6, 75, 130), -- Rome -> Dubai
-(7, '2025-05-15 08:30:00', '2025-05-15 11:00:00', 6, 8, 7, 95, 150), -- Madrid -> Doha
-(8, '2025-05-15 14:30:00', '2025-05-15 17:00:00', 7, 9, 8, 105, 160), -- Dubai -> Istanbul
-(9, '2025-05-16 07:30:00', '2025-05-16 10:00:00', 8, 10, 9, 110, 140), -- Doha -> Singapore
-(10, '2025-05-16 12:00:00', '2025-05-16 14:30:00', 9, 1, 10, 100, 150), -- Istanbul -> Paris
-(11, '2025-06-01 09:00:00', '2025-06-01 11:30:00', 2, 3, 1, 120, 150), -- Londres -> Amsterdam
-(12, '2025-06-01 16:00:00', '2025-06-01 18:30:00', 4, 6, 2, 90, 130), -- Berlin -> Madrid
-(13, '2025-06-02 07:30:00', '2025-06-02 10:00:00', 6, 5, 3, 100, 150), -- Madrid -> Rome
-(14, '2025-06-02 14:00:00', '2025-06-02 16:30:00', 3, 7, 4, 110, 160), -- Amsterdam -> Dubai
-(15, '2025-06-03 08:30:00', '2025-06-03 11:00:00', 1, 4, 5, 85, 130), -- Paris -> Berlin
-(16, '2025-06-03 13:30:00', '2025-06-03 16:00:00', 7, 8, 6, 120, 150), -- Dubai -> Doha
-(17, '2025-06-04 09:30:00', '2025-06-04 12:00:00', 5, 10, 7, 95, 140), -- Rome -> Singapore
-(18, '2025-06-04 15:00:00', '2025-06-04 17:30:00', 8, 9, 8, 105, 150), -- Doha -> Istanbul
-(19, '2025-06-05 07:00:00', '2025-06-05 09:30:00', 9, 6, 9, 110, 140), -- Istanbul -> Madrid
-(20, '2025-06-05 11:00:00', '2025-06-05 13:30:00', 10, 7, 10, 100, 150), -- Singapore -> Dubai
-(21, '2025-07-01 08:00:00', '2025-07-01 10:30:00', 3, 2, 1, 120, 150), -- Amsterdam -> Londres
-(22, '2025-07-01 14:30:00', '2025-07-01 17:00:00', 4, 5, 2, 100, 150), -- Berlin -> Rome
-(23, '2025-07-02 07:00:00', '2025-07-02 09:30:00', 5, 3, 3, 90, 130), -- Rome -> Amsterdam
-(24, '2025-07-02 10:00:00', '2025-07-02 12:30:00', 2, 6, 4, 110, 150), -- Londres -> Madrid
-(25, '2025-07-03 09:30:00', '2025-07-03 12:00:00', 6, 4, 5, 95, 140), -- Madrid -> Berlin
-(26, '2025-07-03 14:30:00', '2025-07-03 17:00:00', 7, 8, 6, 105, 160), -- Dubai -> Doha
-(27, '2025-07-04 08:00:00', '2025-07-04 10:30:00', 1, 9, 7, 110, 150), -- Paris -> Istanbul
-(28, '2025-07-04 11:30:00', '2025-07-04 14:00:00', 8, 10, 8, 120, 160), -- Doha -> Singapore
-(29, '2025-07-05 15:00:00', '2025-07-05 17:30:00', 9, 6, 9, 100, 130), -- Istanbul -> Madrid
-(30, '2025-07-05 17:30:00', '2025-07-05 20:00:00', 10, 7, 10, 90, 140), -- Singapore -> Dubai
-(31, '2025-05-17 07:00:00', '2025-05-17 09:30:00', 3, 4, 1, 120, 160), -- Amsterdam -> Berlin
-(32, '2025-05-17 13:00:00', '2025-05-17 15:30:00', 2, 5, 2, 100, 150), -- Londres -> Rome
-(33, '2025-05-18 08:30:00', '2025-05-18 11:00:00', 4, 7, 3, 110, 140), -- Berlin -> Dubai
-(34, '2025-05-18 14:00:00', '2025-05-18 16:30:00', 1, 8, 4, 95, 130), -- Paris -> Doha
-(35, '2025-05-19 09:30:00', '2025-05-19 12:00:00', 5, 9, 5, 120, 150), -- Rome -> Istanbul
-(36, '2025-05-19 16:30:00', '2025-05-19 19:00:00', 6, 2, 6, 100, 140), -- Madrid -> Londres
-(37, '2025-05-20 07:00:00', '2025-05-20 09:30:00', 7, 3, 7, 110, 160), -- Dubai -> Amsterdam
-(38, '2025-05-20 14:00:00', '2025-05-20 16:30:00', 8, 10, 8, 100, 150), -- Doha -> Singapore
-(39, '2025-05-21 10:00:00', '2025-05-21 12:30:00', 9, 6, 9, 120, 150), -- Istanbul -> Madrid
-(40, '2025-05-21 13:00:00', '2025-05-21 15:30:00', 1, 4, 10, 95, 140), -- Paris -> Berlin
-(41, '2025-06-06 07:30:00', '2025-06-06 10:00:00', 2, 3, 1, 115, 155), -- Londres -> Amsterdam
-(42, '2025-06-06 12:00:00', '2025-06-06 14:30:00', 4, 5, 2, 100, 140), -- Berlin -> Rome
-(43, '2025-06-07 08:00:00', '2025-06-07 10:30:00', 6, 1, 3, 120, 150), -- Madrid -> Paris
-(44, '2025-06-07 14:30:00', '2025-06-07 17:00:00', 5, 7, 4, 105, 150), -- Rome -> Dubai
-(45, '2025-06-08 06:30:00', '2025-06-08 09:00:00', 1, 9, 5, 120, 160), -- Paris -> Istanbul
-(46, '2025-06-08 13:00:00', '2025-06-08 15:30:00', 3, 6, 6, 95, 140), -- Amsterdam -> Madrid
-(47, '2025-06-09 07:00:00', '2025-06-09 09:30:00', 7, 10, 7, 110, 150), -- Dubai -> Singapore
-(48, '2025-06-09 12:00:00', '2025-06-09 14:30:00', 8, 2, 8, 105, 140), -- Doha -> Londres
-(49, '2025-06-10 08:30:00', '2025-06-10 11:00:00', 9, 4, 9, 100, 150), -- Istanbul -> Berlin
-(50, '2025-06-10 15:00:00', '2025-06-10 17:30:00', 10, 5, 10, 120, 160), -- Singapore -> Rome
-(51, '2025-07-06 08:00:00', '2025-07-06 10:30:00', 3, 7, 1, 110, 150), -- Amsterdam -> Dubai
-(52, '2025-07-06 13:00:00', '2025-07-06 15:30:00', 2, 4, 2, 120, 160), -- Londres -> Berlin
-(53, '2025-07-07 09:00:00', '2025-07-07 11:30:00', 5, 1, 3, 95, 140), -- Rome -> Paris
-(54, '2025-07-07 16:30:00', '2025-07-07 19:00:00', 7, 9, 4, 110, 150), -- Dubai -> Istanbul
-(55, '2025-07-08 07:30:00', '2025-07-08 10:00:00', 6, 8, 5, 100, 130), -- Madrid -> Doha
-(56, '2025-07-08 13:00:00', '2025-07-08 15:30:00', 4, 10, 6, 120, 160), -- Berlin -> Singapore
-(57, '2025-07-09 09:30:00', '2025-07-09 12:00:00', 8, 5, 7, 95, 140), -- Doha -> Rome
-(58, '2025-07-09 15:00:00', '2025-07-09 17:30:00', 3, 2, 8, 110, 150), -- Amsterdam -> Londres
-(59, '2025-07-10 08:30:00', '2025-07-10 11:00:00', 1, 4, 9, 120, 150), -- Paris -> Berlin
-(60, '2025-07-10 14:00:00', '2025-07-10 16:30:00', 10, 6, 10, 105, 140), -- Singapore -> Madrid
-(61, '2025-08-01 07:30:00', '2025-08-01 10:00:00', 4, 5, 1, 100, 140), -- Berlin -> Rome
-(62, '2025-08-01 13:00:00', '2025-08-01 15:30:00', 3, 7, 2, 110, 150), -- Amsterdam -> Dubai
-(63, '2025-08-02 08:00:00', '2025-08-02 10:30:00', 2, 9, 3, 120, 160), -- Londres -> Istanbul
-(64, '2025-08-02 14:30:00', '2025-08-02 17:00:00', 5, 1, 4, 100, 130), -- Rome -> Paris
-(65, '2025-08-03 07:00:00', '2025-08-03 09:30:00', 6, 8, 5, 110, 150), -- Madrid -> Doha
-(66, '2025-08-03 15:00:00', '2025-08-03 17:30:00', 7, 10, 6, 95, 140), -- Dubai -> Singapore
-(67, '2025-08-04 08:30:00', '2025-08-04 11:00:00', 1, 2, 7, 120, 150), -- Paris -> Londres
-(68, '2025-08-04 14:00:00', '2025-08-04 16:30:00', 3, 4, 8, 105, 130), -- Amsterdam -> Berlin
-(69, '2025-08-05 09:30:00', '2025-08-05 12:00:00', 10, 6, 9, 100, 140), -- Singapore -> Madrid
-(70, '2025-08-05 16:30:00', '2025-08-05 19:00:00', 8, 7, 10, 110, 150); -- Doha -> Dubai
+USE horizon;
+
+CREATE TABLE country (
+  country_id INT NOT NULL AUTO_INCREMENT,
+  country_iso_code VARCHAR(10) DEFAULT NULL,
+  country_name VARCHAR(200) NOT NULL,
+  CONSTRAINT pk_country PRIMARY KEY (country_id)
+);
+
+CREATE TABLE city (
+    city_id INT PRIMARY KEY,
+    city_name VARCHAR(255) NOT NULL,
+    country_id INT NOT NULL,
+    FOREIGN KEY (country_id) REFERENCES country(country_id)
+);
+
+CREATE TABLE flight_company (
+    flight_company_id INT PRIMARY KEY,
+    flight_company_name VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE timezone (
+    timezone_id INT PRIMARY KEY AUTO_INCREMENT,
+    timezone_name VARCHAR(50) NOT NULL UNIQUE -- 'Europe/Paris', 'America/New_York'
+);
+
+
+CREATE TABLE airport (
+    airport_id INT AUTO_INCREMENT PRIMARY KEY,
+    airport_name VARCHAR(255) NOT NULL,
+    city_id INT NOT NULL,
+    iata_code CHAR(3) NOT NULL UNIQUE, 
+    timezone_id INT NOT NULL,
+    FOREIGN KEY (timezone_id) REFERENCES timezone(timezone_id),
+    FOREIGN KEY (city_id) REFERENCES city(city_id)
+);
+CREATE TABLE flight (
+    flight_id INT PRIMARY KEY,
+    flight_depart_time DATETIME NOT NULL,
+    flight_arrive_time DATETIME NOT NULL,
+    airport_depart_id INT NOT NULL,
+    airport_arrive_id INT NOT NULL,
+    flight_company_id INT NOT NULL,
+    flight_availability BOOLEAN NOT NULL,
+    flight_capacity INT,
+
+    FOREIGN KEY (airport_depart_id) REFERENCES airport(airport_id),
+    FOREIGN KEY (airport_arrive_id) REFERENCES airport(airport_id),
+    FOREIGN KEY (flight_company_id) REFERENCES flight_company(flight_company_id)
+);
+
+
+-- Table country
+INSERT INTO country (country_iso_code, country_name) VALUES
+('FR', 'France'),
+('US', 'United States'),
+('DE', 'Germany'),
+('IT', 'Italy'),
+('ES', 'Spain'),
+('GB', 'United Kingdom'),
+('CN', 'China'),
+('JP', 'Japan'),
+('BR', 'Brazil'),
+('RU', 'Russia'),
+('CA', 'Canada'),
+('AU', 'Australia'),
+('IN', 'India'),
+('MX', 'Mexico'),
+('ZA', 'South Africa'),
+('AR', 'Argentina'),
+('SE', 'Sweden'),
+('NO', 'Norway'),
+('KR', 'South Korea'),
+('AE', 'United Arab Emirates');
+
+-- Table city (id à remplir manuellement car pas AUTO_INCREMENT)
+INSERT INTO city (city_id, city_name, country_id) VALUES
+(1, 'Paris', 1),
+(2, 'New York', 2),
+(3, 'Berlin', 3),
+(4, 'Rome', 4),
+(5, 'Madrid', 5),
+(6, 'London', 6),
+(7, 'Beijing', 7),
+(8, 'Tokyo', 8),
+(9, 'São Paulo', 9),
+(10, 'Moscow', 10),
+(11, 'Toronto', 11),
+(12, 'Sydney', 12),
+(13, 'Mumbai', 13),
+(14, 'Mexico City', 14),
+(15, 'Cape Town', 15),
+(16, 'Buenos Aires', 16),
+(17, 'Stockholm', 17),
+(18, 'Oslo', 18),
+(19, 'Seoul', 19),
+(20, 'Dubai', 20);
+
+-- Table flight_company
+INSERT INTO flight_company (flight_company_id, flight_company_name) VALUES
+(1, 'Air France'),
+(2, 'Delta Airlines'),
+(3, 'Lufthansa'),
+(4, 'Alitalia'),
+(5, 'Iberia'),
+(6, 'British Airways'),
+(7, 'Air China'),
+(8, 'Japan Airlines'),
+(9, 'LATAM Airlines'),
+(10, 'Aeroflot'),
+(11, 'Air Canada'),
+(12, 'Qantas'),
+(13, 'Air India'),
+(14, 'Aeromexico'),
+(15, 'South African Airways'),
+(16, 'Aerolineas Argentinas'),
+(17, 'SAS'),
+(18, 'Norwegian Air Shuttle'),
+(19, 'Korean Air'),
+(20, 'Emirates');
+
+-- Table timezone
+INSERT INTO timezone (timezone_name) VALUES
+('Europe/Paris'),
+('America/New_York'),
+('Europe/Berlin'),
+('Europe/Rome'),
+('Europe/Madrid'),
+('Europe/London'),
+('Asia/Shanghai'),
+('Asia/Tokyo'),
+('America/Sao_Paulo'),
+('Europe/Moscow'),
+('America/Toronto'),
+('Australia/Sydney'),
+('Asia/Kolkata'),
+('America/Mexico_City'),
+('Africa/Johannesburg'),
+('America/Argentina/Buenos_Aires'),
+('Europe/Stockholm'),
+('Europe/Oslo'),
+('Asia/Seoul'),
+('Asia/Dubai');
+
+-- Table airport (airport_id AUTO_INCREMENT, donc on peut juste insérer)
+INSERT INTO airport (airport_name, city_id, iata_code, timezone_id) VALUES
+('Charles de Gaulle Airport', 1, 'CDG', 1),
+('John F. Kennedy International Airport', 2, 'JFK', 2),
+('Berlin Tegel Airport', 3, 'TXL', 3),
+('Leonardo da Vinci–Fiumicino Airport', 4, 'FCO', 4),
+('Adolfo Suárez Madrid–Barajas Airport', 5, 'MAD', 5),
+('Heathrow Airport', 6, 'LHR', 6),
+('Beijing Capital International Airport', 7, 'PEK', 7),
+('Tokyo Haneda Airport', 8, 'HND', 8),
+('São Paulo/Guarulhos International Airport', 9, 'GRU', 9),
+('Sheremetyevo International Airport', 10, 'SVO', 10),
+('Toronto Pearson International Airport', 11, 'YYZ', 11),
+('Sydney Kingsford Smith Airport', 12, 'SYD', 12),
+('Chhatrapati Shivaji Maharaj International Airport', 13, 'BOM', 13),
+('Mexico City International Airport', 14, 'MEX', 14),
+('Cape Town International Airport', 15, 'CPT', 15),
+('Ministro Pistarini International Airport', 16, 'EZE', 16),
+('Stockholm Arlanda Airport', 17, 'ARN', 17),
+('Oslo Gardermoen Airport', 18, 'OSL', 18),
+('Incheon International Airport', 19, 'ICN', 19),
+('Dubai International Airport', 20, 'DXB', 20);
+
+INSERT INTO flight (flight_id, flight_depart_time, flight_arrive_time, airport_depart_id, airport_arrive_id, flight_company_id, flight_availability, flight_capacity) VALUES
+(1,  '2025-06-01 08:00:00', '2025-06-01 11:00:00',  1,  2,  1, TRUE, 180), -- Paris (CDG) → New York (JFK)
+(2,  '2025-06-02 09:00:00', '2025-06-02 12:30:00',  2,  1,  2, TRUE, 220), -- New York (JFK) → Paris (CDG)
+(3,  '2025-06-03 14:00:00', '2025-06-03 16:00:00',  3,  4,  3, FALSE,150), -- Berlin (TXL) → Rome (FCO)
+(4,  '2025-06-04 07:00:00', '2025-06-04 09:30:00',  4,  5,  4, TRUE, 160), -- Rome (FCO) → Madrid (MAD)
+(5,  '2025-06-05 10:00:00', '2025-06-05 12:45:00',  5,  6,  5, TRUE, 170), -- Madrid (MAD) → London (LHR)
+(6,  '2025-06-06 13:00:00', '2025-06-06 15:00:00',  6,  7,  6, TRUE, 200), -- London (LHR) → Beijing (PEK)
+(7,  '2025-06-07 15:00:00', '2025-06-07 20:00:00',  7,  8,  7, TRUE, 190), -- Beijing (PEK) → Tokyo (HND)
+(8,  '2025-06-08 17:00:00', '2025-06-08 20:00:00',  8,  9,  8, FALSE,180), -- Tokyo (HND) → São Paulo (GRU)
+(9,  '2025-06-09 06:30:00', '2025-06-09 10:30:00',  9, 10,  9, TRUE, 230), -- São Paulo (GRU) → Moscow (SVO)
+(10, '2025-06-10 11:00:00', '2025-06-10 15:00:00', 10, 11, 10, TRUE, 210), -- Moscow (SVO) → Toronto (YYZ)
+(11, '2025-06-11 08:00:00', '2025-06-11 11:30:00', 11, 12, 11, TRUE, 200), -- Toronto (YYZ) → Sydney (SYD)
+(12, '2025-06-12 12:00:00', '2025-06-12 17:00:00', 12, 13, 12, TRUE, 180), -- Sydney (SYD) → Mumbai (BOM)
+(13, '2025-06-13 09:00:00', '2025-06-13 14:30:00', 13, 14, 13, FALSE,170), -- Mumbai (BOM) → Mexico City (MEX)
+(14, '2025-06-14 10:00:00', '2025-06-14 15:00:00', 14, 15, 14, TRUE, 160), -- Mexico City (MEX) → Cape Town (CPT)
+(15, '2025-06-15 07:30:00', '2025-06-15 12:00:00', 15, 16, 15, TRUE, 190), -- Cape Town (CPT) → Buenos Aires (EZE)
+(16, '2025-06-16 06:00:00', '2025-06-16 10:00:00', 16, 17, 16, TRUE, 200), -- Buenos Aires (EZE) → Stockholm (ARN)
+(17, '2025-06-17 13:00:00', '2025-06-17 15:00:00', 17, 18, 17, TRUE, 170), -- Stockholm (ARN) → Oslo (OSL)
+(18, '2025-06-18 14:00:00', '2025-06-18 16:30:00', 18, 19, 18, FALSE,180), -- Oslo (OSL) → Seoul (ICN)
+(19, '2025-06-19 12:00:00', '2025-06-19 16:00:00', 19, 20, 19, TRUE, 210), -- Seoul (ICN) → Dubai (DXB)
+(20, '2025-06-20 09:00:00', '2025-06-20 13:30:00', 20,  1, 20, TRUE, 220); -- Dubai (DXB) → Paris (CDG)
