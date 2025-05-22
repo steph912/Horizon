@@ -112,17 +112,14 @@ function toggleRetourDate() {
                 return false;
             }
         }
-
         if (!airportDepart) {
             alert("Veuillez indiquer la ville de départ");
             return false;
         }
-
         if (!airportArrive) {
             alert("Veuillez indiquer la ville d'arrivée");
             return false;
         }
-
         if (guests === "0") {
             alert("Veuillez sélectionner au moins un voyageur");
             return false;
