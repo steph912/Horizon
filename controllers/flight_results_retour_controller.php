@@ -2,7 +2,6 @@
 require_once __DIR__ . '/../models/flight_model.php';
 session_start();
 
-// Check if session has retour data
 if (!isset($_SESSION['retour']) || !isset($_GET['aller_flight_id'])) {
     die("Session expirée ou requête invalide.");
 }
@@ -18,5 +17,5 @@ $guests = $retourData['guests'];
 
 $retourFlights = search_flights($departID, $arriveID, $dateRetour, $sort);
 
-require_once __DIR__ . '/../views/flight_results_return_view.php';
+require_once __DIR__ . '/../views/flight_results_retour_view.php';
 
