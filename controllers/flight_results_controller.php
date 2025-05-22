@@ -4,8 +4,8 @@ session_start();
 
 $type = $_GET['type_flight'] ?? '1';
 
-$departRaw = $_GET['airport_depart'] ?? '';
-$arriveRaw = $_GET['airport_arrive'] ?? '';
+$departInput = $_GET['airport_depart'] ?? '';
+$arriveInput = $_GET['airport_arrive'] ?? '';
 
 $dateAller = $_GET['date_aller'] ?? '';
 $dateRetour = $_GET['date_retour'] ?? '';
@@ -18,17 +18,15 @@ function extract_iata($input) {
     return $matches[1] ?? null;
 }
 
-$departIATA = extract_iata($departRaw);
-$arriveIATA = extract_iata($arriveRaw);
+$departIATA = extract_iata($departInput);
+$arriveIATA = extract_iata($arriveInput);
 
-// Validate input
 if (!$departIATA || !$arriveIATA || !$dateAller || $guests <= 0) {
     die("Paramètres invalides.");
 }
 
-// Get airport IDs
-$departID = get_airport_id_by_iata($departIATA);
-$arriveID = get_airport_id_by_iata($arriveIATA);
+$departID = getAirportIDbyIATA($departIATA);
+$arriveID = getAirportIDbyIATA($arriveIATA);
 
 if (!$departID || !$arriveID) {
     die("Aéroports non trouvés");
