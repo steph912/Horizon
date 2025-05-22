@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ . "/connection_db_model.php";
+require_once __DIR__ . "/connection_db.php";
 
 //Add user into db
 function createUser($prenom, $nom, $email, $password)
