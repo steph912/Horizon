@@ -16,7 +16,7 @@ function getAllAirports(){
     return $query->fetchAll();
 }
 
-function get_airport_id_by_iata($iata_code) {
+function getAirportIDbyIATA($iata_code) {
     global $db;
     $sql = "SELECT airport_id FROM airport WHERE iata_code = :iata";
     $query = $db->prepare($sql);
@@ -29,27 +29,29 @@ function search_flights($depart_id, $arrive_id, $date, $sort = '') {
     global $db;
 
     $sql = "
-        SELECT f.*, 
-               a1.airport_name AS depart_name,
-               a2.airport_name AS arrive_name,
-               fc.flight_company_name
-        FROM flight f
-        JOIN airport a1 ON f.airport_depart_id = a1.airport_id
-        JOIN airport a2 ON f.airport_arrive_id = a2.airport_id
-        JOIN flight_company fc ON f.flight_company_id = fc.flight_company_id
-        WHERE f.airport_depart_id = :depart_id
-          AND f.airport_arrive_id = :arrive_id
-          AND DATE(f.flight_depart_time) = :flight_date
-          AND f.flight_availability = 1
+        SELECT flight.*, 
+               a1.iata_code AS depart_iata, c1.city_name AS depart_city,
+               a2.iata_code AS arrive_iata, c2.city_name AS arrive_city,
+               flight_company.flight_company_name
+        FROM flight
+
+        JOIN airport a1 ON flight.airport_depart_id = a1.airport_id
+        JOIN airport a2 ON flight.airport_arrive_id = a2.airport_id
+        JOIN city c1 ON c1.city_id = a1.city_id
+        JOIN city c2 ON c2.city_id = a2.city_id
+        JOIN flight_company ON flight.flight_company_id = flight_company.flight_company_id
+
+        WHERE flight.airport_depart_id = :depart_id
+          AND flight.airport_arrive_id = :arrive_id
+          AND DATE(flight.flight_depart_time) = :flight_date
+          AND flight.flight_availability = 1
     ";
 
     if ($sort === 'prix_asc') {
         $sql .= " ORDER BY f.flight_price ASC";
     } elseif ($sort === 'prix_desc') {
         $sql .= " ORDER BY f.flight_price DESC";
-    } elseif ($sort === 'étoiles') {
-        $sql .= " ORDER BY fc.flight_company_name ASC"; // placeholder for future rating support
-    }
+    } 
 
     $query = $db->prepare($sql);
     $query->execute([
