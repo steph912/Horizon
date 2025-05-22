@@ -46,11 +46,23 @@ CREATE TABLE flight (
     flight_company_id INT NOT NULL,
     flight_availability BOOLEAN NOT NULL,
     flight_capacity INT,
+    flight_price INT,
 
     FOREIGN KEY (airport_depart_id) REFERENCES airport(airport_id),
     FOREIGN KEY (airport_arrive_id) REFERENCES airport(airport_id),
     FOREIGN KEY (flight_company_id) REFERENCES flight_company(flight_company_id)
 );
+
+create TABLE flight_booking (
+    booking_id INT AUTO_INCREMENT PRIMARY KEY,
+    flight_id INT NOT NULL,
+    -- passenger_name VARCHAR(255) NOT NULL,
+    -- passenger_email VARCHAR(255),
+    guests_count INT NOT NULL DEFAULT 1, -- includes the main passenger
+    booking_date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (flight_id) REFERENCES flight(flight_id)
+)
 
 
 -- Table country
@@ -124,68 +136,75 @@ INSERT INTO flight_company (flight_company_id, flight_company_name) VALUES
 
 -- Table timezone
 INSERT INTO timezone (timezone_name) VALUES
-('Europe/Paris'),
 ('America/New_York'),
+('America/Los_Angeles'),
+('America/Toronto'),
+('America/Vancouver'),
+('Europe/Paris'),
 ('Europe/Berlin'),
-('Europe/Rome'),
-('Europe/Madrid'),
-('Europe/London'),
-('Asia/Shanghai'),
 ('Asia/Tokyo'),
 ('America/Sao_Paulo'),
-('Europe/Moscow'),
-('America/Toronto'),
-('Australia/Sydney'),
 ('Asia/Kolkata'),
-('America/Mexico_City'),
-('Africa/Johannesburg'),
-('America/Argentina/Buenos_Aires'),
-('Europe/Stockholm'),
-('Europe/Oslo'),
-('Asia/Seoul'),
-('Asia/Dubai');
+('Australia/Sydney');
+
 
 -- Table airport (airport_id AUTO_INCREMENT, donc on peut juste insérer)
 INSERT INTO airport (airport_name, city_id, iata_code, timezone_id) VALUES
-('Charles de Gaulle Airport', 1, 'CDG', 1),
-('John F. Kennedy International Airport', 2, 'JFK', 2),
-('Berlin Tegel Airport', 3, 'TXL', 3),
-('Leonardo da Vinci–Fiumicino Airport', 4, 'FCO', 4),
-('Adolfo Suárez Madrid–Barajas Airport', 5, 'MAD', 5),
-('Heathrow Airport', 6, 'LHR', 6),
-('Beijing Capital International Airport', 7, 'PEK', 7),
-('Tokyo Haneda Airport', 8, 'HND', 8),
-('São Paulo/Guarulhos International Airport', 9, 'GRU', 9),
-('Sheremetyevo International Airport', 10, 'SVO', 10),
-('Toronto Pearson International Airport', 11, 'YYZ', 11),
-('Sydney Kingsford Smith Airport', 12, 'SYD', 12),
-('Chhatrapati Shivaji Maharaj International Airport', 13, 'BOM', 13),
-('Mexico City International Airport', 14, 'MEX', 14),
-('Cape Town International Airport', 15, 'CPT', 15),
-('Ministro Pistarini International Airport', 16, 'EZE', 16),
-('Stockholm Arlanda Airport', 17, 'ARN', 17),
-('Oslo Gardermoen Airport', 18, 'OSL', 18),
-('Incheon International Airport', 19, 'ICN', 19),
-('Dubai International Airport', 20, 'DXB', 20);
+('John F. Kennedy International Airport', 1, 'JFK', 1),
+('LaGuardia Airport', 1, 'LGA', 1),
+('LAX International Airport', 2, 'LAX', 2),
+('Toronto Pearson Airport', 3, 'YYZ', 3),
+('Billy Bishop Toronto City Airport', 3, 'YTZ', 3),
+('Vancouver International Airport', 4, 'YVR', 4),
+('Charles de Gaulle Airport', 5, 'CDG', 5),
+('Orly Airport', 5, 'ORY', 5),
+('Berlin Brandenburg Airport', 6, 'BER', 6),
+('Tokyo Haneda Airport', 7, 'HND', 7),
+('Tokyo Narita Airport', 7, 'NRT', 7),
+('Guarulhos International Airport', 8, 'GRU', 8),
+('Chhatrapati Shivaji Airport', 9, 'BOM', 9),
+('Kingsford Smith Airport', 10, 'SYD', 10),
+('San Francisco International Airport', 13, 'SFO', 2);
 
-INSERT INTO flight (flight_id, flight_depart_time, flight_arrive_time, airport_depart_id, airport_arrive_id, flight_company_id, flight_availability, flight_capacity) VALUES
-(1,  '2025-06-01 08:00:00', '2025-06-01 11:00:00',  1,  2,  1, TRUE, 180), -- Paris (CDG) → New York (JFK)
-(2,  '2025-06-02 09:00:00', '2025-06-02 12:30:00',  2,  1,  2, TRUE, 220), -- New York (JFK) → Paris (CDG)
-(3,  '2025-06-03 14:00:00', '2025-06-03 16:00:00',  3,  4,  3, FALSE,150), -- Berlin (TXL) → Rome (FCO)
-(4,  '2025-06-04 07:00:00', '2025-06-04 09:30:00',  4,  5,  4, TRUE, 160), -- Rome (FCO) → Madrid (MAD)
-(5,  '2025-06-05 10:00:00', '2025-06-05 12:45:00',  5,  6,  5, TRUE, 170), -- Madrid (MAD) → London (LHR)
-(6,  '2025-06-06 13:00:00', '2025-06-06 15:00:00',  6,  7,  6, TRUE, 200), -- London (LHR) → Beijing (PEK)
-(7,  '2025-06-07 15:00:00', '2025-06-07 20:00:00',  7,  8,  7, TRUE, 190), -- Beijing (PEK) → Tokyo (HND)
-(8,  '2025-06-08 17:00:00', '2025-06-08 20:00:00',  8,  9,  8, FALSE,180), -- Tokyo (HND) → São Paulo (GRU)
-(9,  '2025-06-09 06:30:00', '2025-06-09 10:30:00',  9, 10,  9, TRUE, 230), -- São Paulo (GRU) → Moscow (SVO)
-(10, '2025-06-10 11:00:00', '2025-06-10 15:00:00', 10, 11, 10, TRUE, 210), -- Moscow (SVO) → Toronto (YYZ)
-(11, '2025-06-11 08:00:00', '2025-06-11 11:30:00', 11, 12, 11, TRUE, 200), -- Toronto (YYZ) → Sydney (SYD)
-(12, '2025-06-12 12:00:00', '2025-06-12 17:00:00', 12, 13, 12, TRUE, 180), -- Sydney (SYD) → Mumbai (BOM)
-(13, '2025-06-13 09:00:00', '2025-06-13 14:30:00', 13, 14, 13, FALSE,170), -- Mumbai (BOM) → Mexico City (MEX)
-(14, '2025-06-14 10:00:00', '2025-06-14 15:00:00', 14, 15, 14, TRUE, 160), -- Mexico City (MEX) → Cape Town (CPT)
-(15, '2025-06-15 07:30:00', '2025-06-15 12:00:00', 15, 16, 15, TRUE, 190), -- Cape Town (CPT) → Buenos Aires (EZE)
-(16, '2025-06-16 06:00:00', '2025-06-16 10:00:00', 16, 17, 16, TRUE, 200), -- Buenos Aires (EZE) → Stockholm (ARN)
-(17, '2025-06-17 13:00:00', '2025-06-17 15:00:00', 17, 18, 17, TRUE, 170), -- Stockholm (ARN) → Oslo (OSL)
-(18, '2025-06-18 14:00:00', '2025-06-18 16:30:00', 18, 19, 18, FALSE,180), -- Oslo (OSL) → Seoul (ICN)
-(19, '2025-06-19 12:00:00', '2025-06-19 16:00:00', 19, 20, 19, TRUE, 210), -- Seoul (ICN) → Dubai (DXB)
-(20, '2025-06-20 09:00:00', '2025-06-20 13:30:00', 20,  1, 20, TRUE, 220); -- Dubai (DXB) → Paris (CDG)
+
+INSERT INTO flight (flight_id, flight_depart_time, flight_arrive_time, airport_depart_id, airport_arrive_id, flight_company_id, flight_availability, flight_capacity, flight_price) VALUES
+(1, '2025-06-01 08:00:00', '2025-06-01 16:00:00', 1, 4, 1, TRUE, 180, 350),
+(2, '2025-06-01 10:00:00', '2025-06-01 14:00:00', 3, 6, 2, TRUE, 160, 280),
+(3, '2025-06-01 09:00:00', '2025-06-01 13:30:00', 7, 9, 3, TRUE, 200, 400),
+(4, '2025-06-02 06:30:00', '2025-06-02 10:00:00', 8, 13, 6, FALSE, 150, 320),
+(5, '2025-06-03 13:00:00', '2025-06-03 18:00:00', 10, 11, 5, TRUE, 250, 500),
+(6, '2025-06-04 17:00:00', '2025-06-04 20:00:00', 12, 7, 10, TRUE, 300, 600),
+(7, '2025-06-05 11:00:00', '2025-06-05 15:00:00', 14, 2, 2, FALSE, 140, 220),
+(8, '2025-06-06 19:00:00', '2025-06-07 05:00:00', 5, 1, 3, TRUE, 180, 450),
+(9, '2025-06-07 08:00:00', '2025-06-07 13:00:00', 6, 15, 4, TRUE, 170, 300),
+(10, '2025-06-07 14:00:00', '2025-06-07 16:00:00', 2, 13, 1, TRUE, 200, 330),
+(11, '2025-06-08 09:30:00', '2025-06-08 17:00:00', 9, 11, 4, TRUE, 180, 470),
+(12, '2025-06-08 21:00:00', '2025-06-09 05:00:00', 13, 14, 7, TRUE, 150, 280),
+(13, '2025-06-09 15:00:00', '2025-06-09 22:00:00', 11, 10, 5, TRUE, 220, 410),
+(14, '2025-06-10 12:00:00', '2025-06-10 17:30:00', 4, 8, 2, TRUE, 170, 360),
+(15, '2025-06-11 07:00:00', '2025-06-11 10:00:00', 15, 12, 10, TRUE, 140, 310);
+
+INSERT INTO flight (flight_id, flight_depart_time, flight_arrive_time, airport_depart_id, airport_arrive_id, flight_company_id, flight_availability, flight_capacity, flight_price) VALUES
+(16, '2025-06-03 08:00:00', '2025-06-03 16:00:00', 4, 1, 1, TRUE, 180, 350);
+
+INSERT INTO flight (flight_id, flight_depart_time, flight_arrive_time, airport_depart_id, airport_arrive_id, flight_company_id, flight_availability, flight_capacity, flight_price) VALUES
+(17, '2025-06-03 09:00:00', '2025-06-03 20:00:00', 4, 1, 1, TRUE, 180, 350);
+INSERT INTO flight (flight_id, flight_depart_time, flight_arrive_time, airport_depart_id, airport_arrive_id, flight_company_id, flight_availability, flight_capacity, flight_price) VALUES
+(18, '2025-06-01 09:00:00', '2025-06-03 20:00:00', 1, 4, 1, TRUE, 180, 350),
+(19, '2025-06-01 19:00:00', '2025-06-03 20:00:00', 1, 4, 1, TRUE, 180, 350),
+(20, '2025-06-03 06:00:00', '2025-06-03 12:00:00', 4, 1, 1, TRUE, 180, 350);
+INSERT INTO flight (flight_id, flight_depart_time, flight_arrive_time, airport_depart_id, airport_arrive_id, flight_company_id, flight_availability, flight_capacity, flight_price) VALUES
+(21, '2025-06-01 09:00:00', '2025-06-01 20:00:00', 1, 4, 1, TRUE, 180, 350),
+(22, '2025-06-01 19:00:00', '2025-06-01 20:00:00', 1, 4, 1, TRUE, 180, 350);
+
+INSERT INTO flight_booking (flight_id, guests_count, booking_date) VALUES
+(1, 2, '2025-05-01 10:00:00'),
+(2, 1, '2025-05-02 11:00:00'),
+(3, 3, '2025-05-03 12:00:00'),
+(4, 2, '2025-05-04 13:00:00'),
+(5, 1, '2025-05-05 14:00:00'),
+(6, 4, '2025-05-06 15:00:00'),
+(7, 2, '2025-05-07 16:00:00'),
+(8, 3, '2025-05-08 17:00:00'),
+(9, 2, '2025-05-09 18:00:00'),
+(10, 1, '2025-05-10 19:00:00');

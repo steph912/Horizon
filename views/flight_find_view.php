@@ -7,34 +7,36 @@
 <body>
     <h1>Recherche de vols</h1>
 
-    <form action="#" method="GET" onSubmit="return validateForm(this);">
-        <!-- <label for="type_flight">Type de vols</label> -->
+    <form action="controllers/flight_results_controller.php" method="GET" onSubmit="return validateForm(this);">
         <select name="type_flight" id="type_flight" required>
             <option value="1">Aller-Retour</option>
             <option value="2">Aller simple</option>
             <!-- <option value="3">Multidestination</option> -->
         </select>
 
-        <input list="city-list" name="city-depart" placeholder="Ville de départ">
-        <datalist id="city-list">
-            <?php foreach ($cities as $city): ?>
-                <option value="<?= $city['city_name'] ?> - <?= $city['country_name'] ?>">
-            <?php endforeach; ?>
+        <input list="airport-list" name="airport_depart" placeholder="Départ" style="width:400px">
+        <datalist id="airport-list">
+            <?php foreach ($airports as $airport) { ?>
+                <option value="<?= $airport['city_name'] ?>, <?= $airport['airport_name'] ?> 
+                - <?= $airport['iata_code'] ?> | <?= $airport['country_name'] ?>">
+            <?php } ?>
         </datalist>
 
-        <input list="city-list" name="city-arrive" placeholder="Ville d'arrivée">
-        <datalist id="city-list">
-            <?php foreach ($cities as $city): ?>
-                <option value="<?= $city['city_name'] ?> - <?= $city['country_name'] ?>">
-            <?php endforeach; ?>
+        <input list="airport-list" name="airport_arrive" placeholder="Arrivée" style="width:400px">
+        <datalist id="airport-list">
+            <?php foreach ($airports as $airport) { ?>
+                <option value="<?= $airport['city_name'] ?>, <?= $airport['airport_name'] ?> 
+                - <?= $airport['iata_code'] ?> | <?= $airport['country_name'] ?>">
+
+            <?php } ?>
         </datalist>
 
 
-        <label for="depart-date">Départ</label>
-        <input name="depart-date" id="depart-date" type="date" required />
+        <label for="date_aller">Aller</label>
+        <input name="date_aller" id="date_aller" type="date" required />
 
-        <label for="arrive-date" id="arrive-label" >Arrivée</label>
-        <input name="arrive-date" id="arrive-date" type="date" required />
+        <label for="date_retour" id="retour-label">Retour</label>
+        <input name="date_retour" id="date_retour" type="date" required />
 
 
         <label for="guests">Voyageurs</label>
@@ -56,19 +58,17 @@
             <option value="">-- Trier par --</option>
             <option value="prix_asc">Prix croissant</option>
             <option value="prix_desc">Prix décroissant</option>
-            <option value="étoiles">Étoiles</option>
         </select>
 
         <button type="submit">Rechercher</button>
     </form>
 
-    <!-- front-end to verify if number of guest and checkin checkout date are filled/checked -->
     <script>
 
 //bloque l'utilisateur de choisir le passé - on vous emmène où vous le voulez mais pas jusqu'à là quoi
 document.addEventListener("DOMContentLoaded", function() {
-    const startDate = document.getElementById("depart-date");
-    const endDate = document.getElementById("arrive-date");
+    const startDate = document.getElementById("date_aller");
+    const endDate = document.getElementById("date_retour");
 
     const todayStr = new Date().toISOString().split("T")[0];
 
@@ -77,28 +77,28 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 
 //faire disparaitre date d'arrivée si l'utilisateur choisi aller-simple
-function toggleArriveDate() {
+function toggleRetourDate() {
     const flightType = document.getElementById("type_flight").value;
-    const arriveLabel = document.getElementById("arrive-label");
-    const arriveInput = document.getElementById("arrive-date");
+    const retourLabel = document.getElementById("retour-label");
+    const retourInput = document.getElementById("date_retour");
 
     if (flightType === "2") { //aller simple -> non retour
-        arriveLabel.style.display = "none";
-        arriveInput.style.display = "none";
-        arriveInput.removeAttribute("required");
+        retourLabel.style.display = "none";
+        retourInput.style.display = "none";
+        retourInput.removeAttribute("required");
     } else {
-            arriveLabel.style.display = "inline";
-            arriveInput.style.display = "inline";
+            retourLabel.style.display = "inline";
+            retourInput.style.display = "inline";
         }
-    }
-    toggleArriveDate();
-    document.getElementById("type_flight").addEventListener("change", toggleArriveDate);
+    };
+    toggleRetourDate();
+    document.getElementById("type_flight").addEventListener("change", toggleRetourDate);
 
     function validateForm(form) {
-        const departDate = form["depart-date"].value;
-        const arriveDate = form["arrive-date"].value;
-        const cityDepart = form["city-depart"].value.trim();
-        const cityArrive = form["city-arrive"].value.trim();
+        const departDate = form["date_aller"].value;
+        const retourDate = form["date_retour"].value;
+        const airportDepart = form["airport_depart"].value.trim();
+        const airportArrive = form["airport_arrive"].value.trim();
         const guests = form["guests"].value;
 
         if (!departDate) {
@@ -107,18 +107,18 @@ function toggleArriveDate() {
         }
             
         if (form["type_flight"].value === "1") { // Aller-Retour
-            if (!arriveDate) {
+            if (!retourDate) {
                 alert("Veuillez entrer une date de retour");
                 return false;
             }
         }
 
-        if (!cityDepart) {
+        if (!airportDepart) {
             alert("Veuillez indiquer la ville de départ");
             return false;
         }
 
-        if (!cityArrive) {
+        if (!airportArrive) {
             alert("Veuillez indiquer la ville d'arrivée");
             return false;
         }
