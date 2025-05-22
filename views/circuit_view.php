@@ -404,6 +404,43 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 });
+
+// Desactivation les autres activités si "Aucune activité" est cochée dans le résumé
+document.addEventListener('DOMContentLoaded', function() {
+    // Cible uniquement le résumé
+    if (window.location.search.includes('step=summary')) {
+        document.querySelectorAll('fieldset').forEach(function(fieldset) {
+            let checkboxes = fieldset.querySelectorAll('input[type=checkbox][name^="activities"]');
+            let noneBox = Array.from(checkboxes).find(cb => cb.value === "Aucune activité");
+            if (!noneBox) return;
+
+            // Quand on coche/décoche "Aucune activité" ça grise les autres choix
+            noneBox.addEventListener('change', function() {
+                checkboxes.forEach(cb => {
+                    if (cb !== noneBox) {
+                        cb.disabled = noneBox.checked;
+                        if (noneBox.checked) cb.checked = false;
+                    }
+                });
+            });
+
+            // Quand on coche une autre activité, décoche "Aucune activité"
+            checkboxes.forEach(cb => {
+                if (cb === noneBox) return;
+                cb.addEventListener('change', function() {
+                    if (cb.checked) noneBox.checked = false;
+                });
+            });
+
+            // Initialisation à l'ouverture de la page
+            if (noneBox.checked) {
+                checkboxes.forEach(cb => {
+                    if (cb !== noneBox) cb.disabled = true;
+                });
+            }
+        });
+    }
+});
 </script>
 
 <body>
