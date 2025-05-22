@@ -5,9 +5,7 @@
 // require_once __DIR__ . '/controllers/select_user_status.php';
 // select_user_status();
 
-//routeway pour lancer la recherche d'hôtel
+//routeway pour lancer la recherche d'vols
 require_once __DIR__ . '/controllers/flight_find_controller.php';
 
-//lancer la gestion de la réservation/check availability de l'hotel
-// require_once __DIR__ . '/controllers/hotel_book_controller.php';
 
