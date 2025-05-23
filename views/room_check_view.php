@@ -55,7 +55,7 @@
         <div class="sidebar">
             <h3>Your Reservation</h3>
             <hr>
-            <form action="session_destroy.php" method="post">
+            <form action="hotel_find_controller.php" method="post">
                 <p>Check In:<?= $_SESSION['checkin_date'] ?? '' ?></p>
                 <p>Check Out:<?= $_SESSION['checkout_date'] ?? '' ?></p>
                 <p>Voyageurs :<?= $guests ?></p>
