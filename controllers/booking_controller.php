@@ -1,8 +1,28 @@
 <?php
 require_once __DIR__ . '/../models/connection_db.php';
 
+// Suppression d'une réservation
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_booking_id'])) {
+    $bookingId = $_POST['delete_booking_id'];
+
+    try {
+        // Supprimer les liaisons dans roombook
+        $stmt1 = $db->prepare("DELETE FROM roombook WHERE booking_id = ?");
+        $stmt1->execute([$bookingId]);
+
+        // Supprimer la réservation dans booking
+        $stmt2 = $db->prepare("DELETE FROM booking WHERE booking_id = ?");
+        $stmt2->execute([$bookingId]);
+
+        header('Location: ../views/booking_view.php');
+        exit;
+    } catch (PDOException $e) {
+        die("Erreur lors de la suppression : " . $e->getMessage());
+    }
+}
+
+// Ajout d'une réservation
 if (isset($_POST['submit'])) {
-    // Données principales
     $checkin = $_POST['checkin_date'] ?? null;
     $checkout = $_POST['checkout_date'] ?? null;
     $guests = $_POST['guests'] ?? 0;
@@ -32,7 +52,8 @@ if (isset($_POST['submit'])) {
     } catch (PDOException $e) {
         die("Erreur lors de la réservation : " . $e->getMessage());
     }
-} else {
-    header('Location: ../views/room_book_view.php');
-    exit;
 }
+
+// Si aucune action connue
+header('Location: ../views/room_book_view.php');
+exit;
