@@ -643,7 +643,7 @@ VALUES
 (470,'Lusaka',162),
 (471,'Harare',163);
 
-INSERT INTO airport (airport_id, airport_name, iata_code, city_id,) -- timezone_id) 
+INSERT INTO airport (airport_id, airport_name, iata_code, city_id) -- timezone_id) 
 VALUES
 (1, 'Zayed International Airport','AUH', 1),
 (2, 'Dubai International Airport','DXB', 2),
@@ -933,7 +933,7 @@ VALUES
 (286, 'Puerto Vallarta International Airport','PVR',280),
 (287, 'Los Cabos International Airport','SJD',281),
 (288, 'General Felipe Ángeles International Airport','NLU',282),
-(289, 'General Abelardo L. Rodriguez International Airport','TIJ'283,),
+(289, 'General Abelardo L. Rodriguez International Airport','TIJ',283),
 (290, 'Cancún International Airport','CUN',284),
 (291, 'Kuala Lumpur International Airport','KUL',285),
 (292, 'Maputo Airport','MPM',286),
