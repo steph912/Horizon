@@ -59,6 +59,18 @@
 
     <!-- front-end to verify if number of guest and checkin checkout date are filled/checked -->
     <script>
+
+        document.addEventListener("DOMContentLoaded", function() {
+            const startDate = document.getElementById("checkin");
+            const endDate = document.getElementById("checkout");
+
+            const todayStr = new Date().toISOString().split("T")[0];
+
+            startDate.min = todayStr;
+            endDate.min = todayStr;
+        });
+
+
         function validateForm(form) {
             var checkin = form.checkin.value;
             var checkout = form.checkout.value;
@@ -76,6 +88,8 @@
 
             return true;
         }
+
+        
     </script>
 </body>
 </html>
