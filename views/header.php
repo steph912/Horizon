@@ -8,7 +8,7 @@
         <ul> 
             <li><a href="www.google.fr">Hôtels</a></li>
             <li><a href="#vols">Vols</a></li>
-            <li><a href="#vols">Circuits</a></li>
+            <li><a href="#vols">Circuits</a></li> 
             <li><a href="#activité">Activités</a></li>
             <li><a href="#custom">Créer ton voyage</a></li>
        

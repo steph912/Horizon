@@ -1,7 +1,4 @@
 <?php
 //il faut ultérieurement mettre dans .gitignore
-$host = 'localhost';
-$dbname = 'horizon';
-$user = 'root';
-$pass = '';
-$port = '3306';
+$db_user = "root"; 
+$db_password = ""; 

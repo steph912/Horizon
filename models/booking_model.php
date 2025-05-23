@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../models/connection_db_model.php';
+require_once __DIR__ . '/../models/connection_db.php';
 
 try {
     $sql = "SELECT booking.*, GROUP_CONCAT(room.room_name SEPARATOR ', ') AS room_names
