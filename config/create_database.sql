@@ -45,6 +45,14 @@ CREATE TABLE country (
   CONSTRAINT pk_country PRIMARY KEY (country_id)
 );
 
+CREATE TABLE airport (
+    airport_id INT PRIMARY KEY, 
+    airport_name VARCHAR(255) NOT NULL,
+    iata_codeVARCHAR(10) DEFAULT NULL,
+    city_id INT NOT NULL,
+    FOREIGN KEY (city_id) REFERENCES city(city_id)
+);
+
 CREATE TABLE flight_company (
     flight_company_id INT PRIMARY KEY,
     flight_company_name VARCHAR(255) NOT NULL
