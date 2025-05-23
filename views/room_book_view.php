@@ -8,7 +8,7 @@
 
 <h2>Votre Réservation</h2>
 
-<form name="roombook-info" action="addpanier.php" method="post">
+<form name="roombook-info" action="../controllers/booking_controller.php" method="post">
 
     <p>Check-in: <?= $_SESSION['checkin_date'] ?? 'Non spécifié' ?></p>
     <p>Check-out: <?= $_SESSION['checkout_date'] ?? 'Non spécifié' ?></p>
