@@ -6,7 +6,7 @@
     <nav>
 
         <ul> 
-            <li><a href="www.google.fr">Hôtels</a></li>
+            <li><a href="./hotel_find_controller.php">Hôtels</a></li>
             <li><a href="#vols">Vols</a></li>
             <li><a href="#vols">Circuits</a></li> 
             <li><a href="#activité">Activités</a></li>

@@ -7,7 +7,7 @@
     $password = $_POST['password'];
 
     // J'ouvre une connexion via la BBD
-    require_once __DIR__.'/../models/connection_db_model.php';
+    require_once __DIR__.'/../models/connection_db.php';
     
     require_once __DIR__.'/../models/user_model.php';
 

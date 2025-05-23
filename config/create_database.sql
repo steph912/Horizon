@@ -11,6 +11,15 @@ CREATE TABLE companies (
     password_company VARCHAR(255) NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS users(
+    id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    nom VARCHAR(50) NOT NULL,
+    prenom VARCHAR(50) NOT NULL,
+    password VARCHAR(255) NOT NULL
+);
+
+
 INSERT INTO companies (company_name, siret, email_company, password_company)
 VALUES ('CompanyAngeline', '12345678901234', 'test@test.com', 'P@ssword123');
 
@@ -22,8 +31,7 @@ CREATE TABLE IF NOT EXISTS users(
     nom VARCHAR(50) NOT NULL,
     prenom VARCHAR(50) NOT NULL,
     password VARCHAR(255) NOT NULL
-)
-
+);
 
 
 CREATE TABLE country (
@@ -56,13 +64,49 @@ CREATE TABLE flight (
     flight_capacity INT
 );
 
+-- change name hotel_category -> hotel_rating
+-- hotel_price -> not sure if need to delete 
+-- hotel_capacity -> verify with rooms -> make sure can host enough guests
 CREATE TABLE hotel (
-    hotel_id INT PRIMARY KEY,
+    hotel_id INT AUTO_INCREMENT PRIMARY KEY,
     hotel_name VARCHAR(255) NOT NULL,
     hotel_availability BOOLEAN NOT NULL,
-    city_id INT NOT NULL,
-    hotel_description VARCHAR(500)
+    hotel_type VARCHAR(255) NOT NULL,
+    hotel_capacity INT,
+    hotel_rating VARCHAR(255),
+    hotel_description VARCHAR(500),
+    hotel_price INT NOT NULL,
+    city_id INT NOT NULL
 );
+
+CREATE TABLE room (
+   room_id INT AUTO_INCREMENT PRIMARY KEY,
+   hotel_id INT NOT NULL,
+   total_room INT NOT NULL,  
+   room_occupancy INT DEFAULT NULL, 
+   room_name VARCHAR(50) NOT NULL, 
+   room_description VARCHAR(500),
+   room_price INT NOT NULL,
+   FOREIGN KEY (hotel_id) REFERENCES hotel(hotel_id)
+);
+
+CREATE TABLE booking (
+    booking_id INT AUTO_INCREMENT PRIMARY KEY,
+    total_guests INT NOT NULL,
+    checkin_date DATE NOT NULL,
+    checkout_date DATE NOT NULL,
+    total_amount INT NOT NULL
+);
+
+
+CREATE TABLE roombook(
+    roombook_id INT AUTO_INCREMENT PRIMARY KEY,
+    room_id INT NOT NULL, 
+    booking_id INT NOT NULL, 
+    FOREIGN KEY (room_id) REFERENCES room(room_id),
+    FOREIGN KEY (booking_id) REFERENCES booking(booking_id)
+);
+
 
 CREATE TABLE activities (
     activity_id INT PRIMARY KEY,
@@ -75,3 +119,12 @@ CREATE TABLE activities (
     activity_end_time DATETIME
 );
 
+CREATE TABLE activities_theme (
+    activity_id INT PRIMARY KEY,
+    theme_id VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE theme (
+    theme_id INT PRIMARY KEY,
+    theme_name VARCHAR(255) NOT NULL
+);
