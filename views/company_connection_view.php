@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="stylesheet" href="../public/css/company_form.css">
+    <link rel="stylesheet" href="../public/css/header_form.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Connection to Company Space</title>
 </head>
 <body>
+    <div class="form-connection">
     <?php
     $erreur = $_GET['erreur'] ?? 0;
     if ($erreur == 1) {
@@ -28,5 +31,6 @@
         <input type="submit" value="Connecter" name="Connecter">
     </form>
     <a href="forgot_password.php">Mot de passe oublié ?</a>
+    </div>
 </body>
 </html>
