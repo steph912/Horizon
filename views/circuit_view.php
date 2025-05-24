@@ -235,9 +235,11 @@ document.addEventListener("DOMContentLoaded", function() {
     const endDate = document.getElementById("date_retour");
     function updateMinRetour() {
         if (startDate.value) {
+            // Calcule la date minimum de retour (lendemain du départ)
             let minRetour = new Date(startDate.value);
             minRetour.setDate(minRetour.getDate() + 1);
             endDate.min = minRetour.toISOString().split('T')[0];
+            // Si la date de retour choisie est trop tôt, la corrige
             if (endDate.value < endDate.min) {
                 endDate.value = endDate.min;
             }
@@ -246,10 +248,10 @@ document.addEventListener("DOMContentLoaded", function() {
         }
     }
     startDate.addEventListener("change", updateMinRetour);
-    updateMinRetour();
+    updateMinRetour(); // Initialisation au chargement
 });
 
-// Appuies sur : aucun hotel = désactive le choix pour cette destination
+// Désactive les choix d'hôtel si "Aucun hôtel" est coché
 document.addEventListener('DOMContentLoaded', function() {
     document.querySelectorAll('input[type=checkbox][name^="hotels"]').forEach(function(checkbox) {
         checkbox.addEventListener('change', function() {
@@ -257,17 +259,20 @@ document.addEventListener('DOMContentLoaded', function() {
             const selects = fieldset.querySelectorAll('select');
             const number = fieldset.querySelector('input[type=number]');
             if (this.checked) {
+                // Si "Aucun hôtel" coché, désactive les autres champs
                 selects.forEach(s => { s.disabled = true; s.required = false; });
                 if (number) { number.disabled = true; number.required = false; }
             } else {
+                // Sinon, réactive les champs
                 selects.forEach(s => { s.disabled = false; s.required = true; });
                 if (number) { number.disabled = false; number.required = true; }
             }
         });
-        checkbox.dispatchEvent(new Event('change'));
+        checkbox.dispatchEvent(new Event('change')); // Applique l'état au chargement
     });
 });
 
+// Génère les étapes de la timeline (affichage du parcours)
 function getTimelineSteps() {
     // Si on est à l'étape 1 (nom du circuit), on ne montre rien
     if (window.location.search.includes('step=name')) return [];
@@ -279,11 +284,12 @@ function getTimelineSteps() {
     let intermediaires = [];
     let interInputs = document.querySelectorAll('input[name^="destinations_intermediaires"]');
     if (interInputs.length > 0) {
-        // On prend les villes
+        // On prend les villes saisies dans le formulaire
         document.querySelectorAll('input[name^="destinations_intermediaires"][name$="[ville]"]').forEach(input => {
             if (input.value) intermediaires.push(input.value);
         });
     } else {
+        // Sinon, on prend celles de la session PHP (pour le résumé)
         <?php if (isset($_SESSION['current_destination']['destinations_intermediaires'])): ?>
         <?php foreach ($_SESSION['current_destination']['destinations_intermediaires'] as $d): ?>
             intermediaires.push("<?= addslashes($d['ville']) ?>");
@@ -301,15 +307,16 @@ function getTimelineSteps() {
     return steps;
 }
 
+// Affiche la timeline graphique du circuit
 function renderTimeline() {
     let steps = getTimelineSteps();
     let timeline = document.getElementById('timeline');
     timeline.innerHTML = '';
     steps.forEach((step, i) => {
-        // Point
+        // Point de la timeline
         let point = document.createElement('div');
         point.className = 'timeline-point';
-        // Label
+        // Label du point
         let label = document.createElement('div');
         label.className = 'timeline-label';
         label.innerText = step.label;
@@ -321,7 +328,7 @@ function renderTimeline() {
         }
         point.appendChild(label);
         timeline.appendChild(point);
-        // Bar sauf après le dernier point
+        // Barre entre les points (sauf après le dernier)
         if (i < steps.length - 1) {
             let bar = document.createElement('div');
             bar.className = 'timeline-bar';
@@ -330,7 +337,7 @@ function renderTimeline() {
     });
 }
 
-// Rafraîchit la timeline à chaque input sur les champs de ville
+// Rafraîchit la timeline à chaque modification des champs de ville
 document.addEventListener('DOMContentLoaded', function() {
     renderTimeline();
     document.body.addEventListener('input', function(e) {
@@ -340,15 +347,16 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
+// Gestion des activités : désactive les autres si "Aucune activité" est cochée (étape activité)
 document.addEventListener('DOMContentLoaded', function() {
-    // Vérifie qu'on est bien sur l'étape "activity" (sinon ça le fait aussi sur l'hôtel)
+    // Vérifie qu'on est bien sur l'étape "activity"
     if (window.location.search.includes('step=activity')) {
         document.querySelectorAll('fieldset').forEach(function(fieldset) {
             let checkboxes = fieldset.querySelectorAll('input[type=checkbox][name^="activities"]');
             let noneBox = Array.from(checkboxes).find(cb => cb.value === "Aucune activité");
             if (!noneBox) return;
 
-            // Quand on coche/décoche "Aucune activité" ça grise les autres choix
+            // Quand on coche/décoche "Aucune activité", grise les autres
             noneBox.addEventListener('change', function() {
                 checkboxes.forEach(cb => {
                     if (cb !== noneBox) {
@@ -374,7 +382,7 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
 
-        // Validation du form activité
+        // Validation du formulaire activité : au moins une case cochée, et pas de conflit
         let activityForm = document.querySelector('form[method="post"]');
         if (activityForm) {
             activityForm.addEventListener('submit', function(e) {
@@ -405,7 +413,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
-// Desactivation les autres activités si "Aucune activité" est cochée dans le résumé
+// Même logique pour le résumé : désactive les autres activités si "Aucune activité" est cochée
 document.addEventListener('DOMContentLoaded', function() {
     // Cible uniquement le résumé
     if (window.location.search.includes('step=summary')) {
@@ -414,7 +422,7 @@ document.addEventListener('DOMContentLoaded', function() {
             let noneBox = Array.from(checkboxes).find(cb => cb.value === "Aucune activité");
             if (!noneBox) return;
 
-            // Quand on coche/décoche "Aucune activité" ça grise les autres choix
+            // Quand on coche/décoche "Aucune activité", grise les autres
             noneBox.addEventListener('change', function() {
                 checkboxes.forEach(cb => {
                     if (cb !== noneBox) {
@@ -441,6 +449,81 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 });
+
+// Gestion dynamique des champs aéroport selon la ville choisie
+document.addEventListener('DOMContentLoaded', function() {
+    // Pour chaque champ ville, ajoute le champ aéroport associé
+    let villes = [
+        {selector: 'input[name="ville_depart"]', airport: 'airport_depart'},
+        {selector: 'input[name="destination_principale"]', airport: 'airport_principale'},
+        {selector: 'input[name="ville_retour"]', airport: 'airport_retour'}
+    ];
+    villes.forEach(v => {
+        let input = document.querySelector(v.selector);
+        if (input) {
+            input.addEventListener('change', function() {
+                updateAirportField(this, v.airport);
+            });
+            if (input.value) updateAirportField(input, v.airport);
+        }
+    });
+
+    // Pour les destinations intermédiaires
+    document.querySelectorAll('input[name^="destinations_intermediaires"][name$="[ville]"]').forEach(function(input, i) {
+        input.addEventListener('change', function() {
+            updateAirportField(this, `destinations_intermediaires[${i}][airport]`);
+        });
+        if (input.value) updateAirportField(input, `destinations_intermediaires[${i}][airport]`);
+    });
+});
+
+// Fonction qui ajoute ou met à jour le champ aéroport à côté du champ ville
+function updateAirportField(cityInput, airportFieldName) {
+    // Trouve le parent pour ajouter le champ
+    let container = cityInput.parentNode;
+    let old = container.querySelector('.airport-field-label'); // Supprime l'ancien champ aéroport s'il existe
+    if (old) old.remove();
+
+    let cityName = cityInput.value; // Récupère l'ID de la ville à partir du nom
+    let cityId = window.CITIES[cityName];
+    if (!cityId || !window.AIRPORTS_BY_CITY[cityId]) return;
+
+    let airports = window.AIRPORTS_BY_CITY[cityId];
+
+    // Le label qui apparait quand tu choisis une ville
+    let label = document.createElement('span');
+    label.textContent = "Aéroport : ";
+    label.className = 'airport-field-label';
+    label.style.marginLeft = "10px";
+
+    let field;
+    if (airports.length === 1) {
+        // Si une seul aéroport alors affiche un seul imput
+        field = document.createElement('input');
+        field.type = 'text';
+        field.className = 'airport-field';
+        field.name = airportFieldName;
+        field.value = airports[0].airport_name;
+        field.readOnly = true;
+    } else {
+        // Sinon il affiche un menu déroulant avec tous les aéroports possible
+        field = document.createElement('select');
+        field.className = 'airport-field';
+        field.name = airportFieldName;
+        airports.forEach(ap => {
+            let opt = document.createElement('option');
+            opt.value = ap.airport_name;
+            opt.textContent = ap.airport_name;
+            field.appendChild(opt);
+        });
+    }
+    label.appendChild(field);
+    container.appendChild(label);
+}
+
+// Ces deux variables globales contiennent les données aéroports et villes (remplies par PHP)
+window.AIRPORTS_BY_CITY = <?= json_encode($airports) ?>;
+window.CITIES = <?= json_encode(array_column($cities, 'city_id', 'city_name')) ?>;
 </script>
 
 <body>
@@ -472,6 +555,7 @@ $currentIndex = array_search($step, $steps);
         <option value="<?= ($city['city_name']) ?>">
     <?php endforeach; ?>
 </datalist>
+
 <?php endif; ?>
 <!-- Formulaire du nom du circuit -->
 <?php if ($step === 'name'): ?>
