@@ -60,7 +60,7 @@ require_once __DIR__ . '/../models/booking_model.php';
 <body>
 
 <h1>Mes Réservations</h1>
-<a href="./home_view.php" class="home-button">← Retour à l'accueil</a>
+<a href="../controllers/home_controller.php" class="home-button">← Retour à l'accueil</a>
 
 <?php if (!empty($bookings)): ?>
     <?php foreach ($bookings as $booking): ?>
