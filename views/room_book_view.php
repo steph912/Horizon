@@ -48,5 +48,7 @@
     <button name="submit" type="submit">Ajouter au panier</button>
 </form>
 
+<a href="../controllers/home_controller.php">Retour</a>
+
 </body>
 </html>
