@@ -48,7 +48,7 @@ CREATE TABLE country (
 CREATE TABLE airport (
     airport_id INT PRIMARY KEY, 
     airport_name VARCHAR(255) NOT NULL,
-    iata_codeVARCHAR(10) DEFAULT NULL,
+    iata_code VARCHAR(10) DEFAULT NULL,
     city_id INT NOT NULL,
     FOREIGN KEY (city_id) REFERENCES city(city_id)
 );
