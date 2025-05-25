@@ -14,15 +14,6 @@ CREATE TABLE companies (
 INSERT INTO companies (company_name, siret, email_company, password_company)
 VALUES ('CompanyAngeline', '12345678901234', 'test@test.com', 'P@ssword123');
 
-
-CREATE TABLE USER (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    prenom VARCHAR(50) NOT NULL,
-    nom VARCHAR(50) NOT NULL,
-    email VARCHAR(100) NOT NULL UNIQUE,
-    password VARCHAR(255) NOT NULL
-);
-
 CREATE TABLE IF NOT EXISTS users(
     id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     email VARCHAR(255) NOT NULL UNIQUE,
@@ -31,6 +22,13 @@ CREATE TABLE IF NOT EXISTS users(
 
 
 
+CREATE TABLE country (
+  country_id INT NOT NULL AUTO_INCREMENT,
+  country_iso_code VARCHAR(10) DEFAULT NULL,
+  country_name VARCHAR(200) DEFAULT NULL,
+  CONSTRAINT pk_country PRIMARY KEY (country_id)
+);
+
 CREATE TABLE city (
     city_id INT PRIMARY KEY,
     city_name VARCHAR(255) NOT NULL,
@@ -38,11 +36,9 @@ CREATE TABLE city (
     FOREIGN KEY (country_id) REFERENCES country(country_id)
 );
 
-CREATE TABLE country (
-  country_id INT NOT NULL AUTO_INCREMENT,
-  country_iso_code VARCHAR(10) DEFAULT NULL,
-  country_name VARCHAR(200) DEFAULT NULL,
-  CONSTRAINT pk_country PRIMARY KEY (country_id)
+CREATE TABLE flight_company (
+    flight_company_id INT PRIMARY KEY,
+    flight_company_name VARCHAR(255) NOT NULL
 );
 
 CREATE TABLE airport (
@@ -53,11 +49,6 @@ CREATE TABLE airport (
     FOREIGN KEY (city_id) REFERENCES city(city_id)
 );
 
-CREATE TABLE flight_company (
-    flight_company_id INT PRIMARY KEY,
-    flight_company_name VARCHAR(255) NOT NULL
-);
-
 CREATE TABLE flight (
     flight_id INT PRIMARY KEY,
     flight_depart_time DATETIME NOT NULL,
@@ -66,7 +57,10 @@ CREATE TABLE flight (
     city_arrive_id INT NOT NULL,
     flight_company_id INT NOT NULL,
     flight_availability BOOLEAN NOT NULL,
-    flight_capacity INT
+    flight_capacity INT,
+    city_id INT NOT NULL,
+    FOREIGN KEY (city_depart_id) REFERENCES city(city_id),
+    FOREIGN KEY (city_arrive_id) REFERENCES city(city_id)
 );
 
 CREATE TABLE hotel (
@@ -77,26 +71,40 @@ CREATE TABLE hotel (
     hotel_capacity BOOLEAN NOT NULL,
     hotel_category VARCHAR(255) NOT NULL,
     hotel_description VARCHAR(500),
+    hotel_price INT NOT NULL,
     city_id INT NOT NULL
 );
 
-CREATE TABLE activities (
-    activity_id INT PRIMARY KEY,
-    activity_name VARCHAR(255) NOT NULL,
-    city_id INT NOT NULL,
-    activity_availability BOOLEAN NOT NULL,
-    activity_description VARCHAR(500),
-    activity_capacity INT,
-    activity_start_time DATETIME,
-    activity_end_time DATETIME
+CREATE TABLE activity_type (
+    activity_type_id INT PRIMARY KEY AUTO_INCREMENT,
+    type_name VARCHAR(50) NOT NULL  -- 'Free', 'Tour', 'Attraction'
 );
 
-CREATE TABLE activities_theme (
-    activity_id INT PRIMARY KEY,
-    theme_id VARCHAR(255) NOT NULL
+CREATE TABLE activity (
+    activity_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    activity_name VARCHAR(255) NOT NULL,
+    city_id INT NOT NULL,
+    description TEXT,
+    capacity INT DEFAULT NULL,
+    start_time TIME DEFAULT NULL,
+    end_time TIME DEFAULT NULL,
+    is_reservable BOOLEAN NOT NULL,
+    price INT DEFAULT NULL,
+    activity_type_id INT NOT NULL,
+    availability BOOLEAN NOT NULL DEFAULT TRUE,
+    FOREIGN KEY (city_id) REFERENCES city(city_id),
+    FOREIGN KEY (activity_type_id) REFERENCES activity_type(activity_type_id)
 );
 
 CREATE TABLE theme (
-    theme_id INT PRIMARY KEY,
+    theme_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     theme_name VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE activity_theme (
+    activity_id INT NOT NULL,
+    theme_id INT NOT NULL,
+    PRIMARY KEY (activity_id, theme_id),
+    FOREIGN KEY (activity_id) REFERENCES activity(activity_id),
+    FOREIGN KEY (theme_id) REFERENCES theme(theme_id)
 );

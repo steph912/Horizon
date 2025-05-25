@@ -1,5 +1,5 @@
 <?php
-$db = new PDO("mysql:host=localhost;dbname=horizon", $db_user, $db_password);
+$db = new PDO('mysql:host=localhost;dbname=voyage;charset=utf8', 'root', '');
 
 require_once __DIR__.'/../models/circuit_models.php';
 
