@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once __DIR__.'/../models/circuit_models.php';
+require_once __DIR__.'/../models/circuit_model.php';
 
 $pdo = new PDO('mysql:host=localhost;dbname=voyage;charset=utf8mb4', 'root', '');
 
