@@ -58,9 +58,13 @@ CREATE TABLE flight (
     flight_company_id INT NOT NULL,
     flight_availability BOOLEAN NOT NULL,
     flight_capacity INT,
-    city_id INT NOT NULL,
+    flight_price INT NOT NULL,
+    airport_depart_id INT NOT NULL,
+    airport_arrive_id INT NOT NULL,
     FOREIGN KEY (city_depart_id) REFERENCES city(city_id),
-    FOREIGN KEY (city_arrive_id) REFERENCES city(city_id)
+    FOREIGN KEY (city_arrive_id) REFERENCES city(city_id),
+    FOREIGN KEY (airport_depart_id) REFERENCES airport(airport_id),
+    FOREIGN KEY (airport_arrive_id) REFERENCES airport(airport_id)
 );
 
 CREATE TABLE hotel (
@@ -90,10 +94,10 @@ CREATE TABLE activity (
     end_time TIME DEFAULT NULL,
     is_reservable BOOLEAN NOT NULL,
     price INT DEFAULT NULL,
-    activity_type_id INT NOT NULL,
+    theme_id INT NOT NULL,
     availability BOOLEAN NOT NULL DEFAULT TRUE,
     FOREIGN KEY (city_id) REFERENCES city(city_id),
-    FOREIGN KEY (activity_type_id) REFERENCES activity_type(activity_type_id)
+    FOREIGN KEY (theme_id) REFERENCES theme(theme_id)
 );
 
 CREATE TABLE theme (

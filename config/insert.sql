@@ -1142,20 +1142,19 @@ VALUES
 (9, 'American Airlines'),
 (10, 'China Southern Airlines');
 
-INSERT INTO flight (flight_id, flight_depart_time, flight_arrive_time, city_depart_id, city_arrive_id, flight_company_id, flight_availability, flight_capacity)
+INSERT INTO flight (flight_id, flight_depart_time, flight_arrive_time, city_depart_id, city_arrive_id, flight_company_id, flight_availability, flight_capacity,  flight_price, airport_depart_id, airport_arrive_id)
 VALUES
-(1, '2025-05-26 08:00:00', '2025-05-26 10:30:00', 114, 136, 1, 120, 150), -- Paris -> Madrid
-(2, '2025-05-28 14:00:00', '2025-05-28 16:30:00', 136, 213, 2, 100, 150), -- Madrid -> Rome
-(3, '2025-05-31 14:00:00', '2025-05-31 16:30:00', 213, 114, 3, 100, 300); -- Rome -> Paris
+(1, '2025-05-26 08:00:00', '2025-05-26 10:30:00', 147, 136, 1, TRUE, 150, 135, 149, 138), -- Paris CDG -> Madrid Barajas
+(2, '2025-05-28 14:00:00', '2025-05-28 16:30:00', 136, 213, 2, TRUE, 150, 122, 138, 218), -- Madrid Barajas -> Rome Fiumicino
+(3, '2025-05-31 14:00:00', '2025-05-31 16:30:00', 213, 147, 3, TRUE, 300, 99, 218, 149); -- Rome Fiumicino -> Paris CDG
 
--- Insert data into hotel
 INSERT INTO hotel (hotel_id, hotel_name, hotel_availability, hotel_type, hotel_capacity, hotel_category, hotel_description, hotel_price, city_id)
 VALUES
 (1, 'Hotel Rome', TRUE, 'Hôtels', TRUE, '2 étoiles', 'Meilleur Hotel de Rome', 100, 213);
 
-INSERT INTO activity (activity_id, activity_name, city_id, description, capacity, start_time, end_time, is_reservable, price, activity_type_id, availability) 
+INSERT INTO activity (activity_id, activity_name, city_id, description, capacity, start_time, end_time, is_reservable, price, theme_id, availability) 
 VALUES 
-(1, 'Rome Tour', 213, 'Tour de Rome en 9h.', 20, '2025-05-29 09:00:00', '2025-05-29 18:00:00', TRUE, 15, 2, TRUE);
+(1, 'Rome Tour', 213, 'Tour de Rome en 9h.', 20, '2025-05-29 09:00:00', '2025-05-29 18:00:00', TRUE, 15, 1, TRUE);
 
 INSERT INTO activity_type (activity_type_id, type_name)
 VALUES
