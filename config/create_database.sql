@@ -20,8 +20,6 @@ CREATE TABLE IF NOT EXISTS users(
     password VARCHAR(255) NOT NULL
 )
 
-
-
 CREATE TABLE country (
   country_id INT NOT NULL AUTO_INCREMENT,
   country_iso_code VARCHAR(10) DEFAULT NULL,

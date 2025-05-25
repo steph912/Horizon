@@ -520,8 +520,8 @@ function updateAirportField(cityInput, airportFieldName) {
     container.appendChild(label);
 }
 
-// Ces deux variables globales contiennent les données aéroports et villes (remplies par PHP)
-window.AIRPORTS_BY_CITY = <?= json_encode($airports) ?>;
+// Récupère les data airport et city pour les mettre en tableau
+window.AIRPORTS_BY_CITY = <?= json_encode($airports_by_city) ?>;
 window.CITIES = <?= json_encode(array_column($cities, 'city_id', 'city_name')) ?>;
 </script>
 
