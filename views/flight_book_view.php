@@ -37,5 +37,6 @@ $totalPrice = $booking['total_price'];
     <form action="#" method="POST">
         <button type="submit">Confirmer la réservation</button>
     </form>
+<a href="../controllers/home_controller.php">Retour</a>
 </body>
 </html>

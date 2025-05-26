@@ -114,6 +114,8 @@
     <?php } ?>
   </ul>
   <?php } ?>
+<a href="../controllers/home_controller.php">Retour</a>
+
 
 
   <script>
