@@ -1,0 +1,49 @@
+body,
+html {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  width: 100vw;
+  font-family: Arial, sans-serif;
+  
+}
+
+
+
+
+
+.container {
+  
+  display :flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1vw;
+  height: 100%;
+  background-color: #e9e9e9;
+  border-radius: 5%;
+}
+
+
+
+button {
+  text-decoration: none;
+  border: none;
+  width: 15vw;
+  height: 7vh;
+  background-color: #e9e9e9;
+  border-bottom: #c8c4c3 1px solid;
+  cursor: pointer;
+  font-size: 100%;
+}
+
+button:hover {
+  background-color: #c8c4c3;
+  transition: 0.5s;
+}
+

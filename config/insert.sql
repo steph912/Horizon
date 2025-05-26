@@ -1170,5 +1170,12 @@ VALUES
 (4, 'Détente'),
 (5, 'Sport');
 
-INSERT INTO activity_theme (activity_id, theme_id)
-VALUES (1, 1);
+
+-- Insert data into activities_theme
+INSERT INTO activities_theme (activity_id, theme_id)
+VALUES
+(1, 3),
+(2, 4),
+(3, 3),
+(4, 3),
+(5, 4);

@@ -1,21 +1,19 @@
-<?php 
+<?php
+require_once __DIR__ . "/connection_db.php";
 
-// Je récupère les données du POST 
-$email = $_POST['email_company'];  
-$password = $_POST['password_company'];
+function checkCompany($email, $password) {
+    global $db;
 
-// J'ouvre une connexion via la BDD
-require_once __DIR__.'/company_connection_db.php';
+    $sql = "SELECT * FROM companies WHERE email_company = :email";
+    $query = $db->prepare($sql);
+    $query->execute([':email' => $email]);
 
-$sql = "SELECT * FROM companies WHERE email_company = :email AND password_company = :password";
-$query = $db->prepare($sql);
-$query->execute(array(":email" => $email, ":password" => $password));
+    $company = $query->fetch(PDO::FETCH_ASSOC);
 
-if ($query->rowCount() > 0) {
-    echo "page de gestion d'offre";
-    //header("Location: ../views/company_index_view.php");
-} else {
-    header("Location: ../views/company_connection_view.php?erreur=1");
+    // Comparaison directe (pas sécurisée)
+    if ($company && $password === $company['password_company']) {
+        return $company;
+    } else {
+        return false;
+    }
 }
-?>
-
