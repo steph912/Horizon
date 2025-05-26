@@ -31,11 +31,22 @@ $arriveID = getAirportIDbyIATA($arriveIATA);
 if (!$departID || !$arriveID) {
     die("Aéroports non trouvés");
 }
-
 $allerFlights = search_flights($departID, $arriveID, $dateAller, $sort);
 
+
+//HANDLING TIME DISPLAY
+
+$departTZ = getTZByAirportID($departID);
+$arriveTZ = getTZByAirportID($arriveID);
+
+//add local time display fields to each flight
+foreach($allerFlights as &$flight){
+    $flight['local_depart_time'] = convertTZ($flight['flight_depart_time'], $departTZ);
+    $flight['local_arrive_time'] = convertTZ($flight['flight_arrive_time'], $arriveTZ);
+}
+
 if ($type === '1') {
-    // Save state for return search
+    //save state for return search
     $_SESSION['retour'] = [
         'type' => $type,
         'depart_id' => $arriveID,
@@ -45,6 +56,7 @@ if ($type === '1') {
         'guests' => $guests
     ];
 }
+
 
 require_once __DIR__ . '/../views/flight_results_view.php';
 

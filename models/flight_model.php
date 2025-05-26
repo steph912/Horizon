@@ -48,9 +48,9 @@ function search_flights($depart_id, $arrive_id, $date, $sort = '') {
     ";
 
     if ($sort === 'prix_asc') {
-        $sql .= " ORDER BY f.flight_price ASC";
+        $sql .= " ORDER BY flight.flight_price ASC";
     } elseif ($sort === 'prix_desc') {
-        $sql .= " ORDER BY f.flight_price DESC";
+        $sql .= " ORDER BY flight.flight_price DESC";
     } 
 
     $query = $db->prepare($sql);
@@ -61,4 +61,23 @@ function search_flights($depart_id, $arrive_id, $date, $sort = '') {
     ]);
 
     return $query->fetchAll(PDO::FETCH_ASSOC);
+}
+
+//get timezone by airportID
+function getTZByAirportID($airport_id){
+    global $db;
+    $query = $db->prepare("
+    SELECT timezone.timezone_name
+    FROM airport
+    JOIN timezone ON airport.timezone_id = timezone.timezone_id 
+    WHERE airport.airport_id = :airport_id
+    ");
+    $query->execute([':airport_id' => $airport_id]);
+    return $query->fetchColumn();
+}
+
+function convertTZ($utc_datetime, $timezone_name){
+    $utc = new DateTime($utc_datetime, new DateTimeZone('UTC'));
+    $utc->setTimezone(new DateTimeZone($timezone_name));
+    return $utc->format('D, d M Y h:i A');
 }
