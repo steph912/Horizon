@@ -19,7 +19,7 @@ session_start()
                         Bonjour <?= htmlspecialchars($_SESSION['company_name']) ?> ▼
                     </a>
                     <ul class="menu" role="menu" aria-label="Menu utilisateur">
-                        <li role="none"><a role="menuitem" href="log_out_controller.php">Déconnexion</a></li>
+                        <li role="none"><a role="menuitem" href="../controllers/company_log_out_controller.php">Déconnexion</a></li>
                     </ul>
                 </li>
             <?php else: ?>
