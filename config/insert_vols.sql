@@ -23,7 +23,7 @@ CREATE TABLE flight_company (
 );
 
 CREATE TABLE timezone (
-    timezone_id INT PRIMARY KEY AUTO_INCREMENT,
+    timezone_id INT PRIMARY KEY,
     timezone_name VARCHAR(50) NOT NULL UNIQUE -- 'Europe/Paris', 'America/New_York'
 );
 
@@ -135,76 +135,55 @@ INSERT INTO flight_company (flight_company_id, flight_company_name) VALUES
 (20, 'Emirates');
 
 -- Table timezone
-INSERT INTO timezone (timezone_name) VALUES
-('America/New_York'),
-('America/Los_Angeles'),
-('America/Toronto'),
-('America/Vancouver'),
-('Europe/Paris'),
-('Europe/Berlin'),
-('Asia/Tokyo'),
-('America/Sao_Paulo'),
-('Asia/Kolkata'),
-('Australia/Sydney');
+INSERT INTO timezone (timezone_id, timezone_name) VALUES
+(1, 'Europe/Paris'),         -- Paris, France
+(2, 'America/New_York'),     -- New York, USA
+(3, 'Europe/Berlin'),        -- Berlin, Germany
+(4, 'Asia/Tokyo'),           -- Tokyo, Japan
+(5, 'Europe/London');        -- London, UK
+
 
 
 -- Table airport (airport_id AUTO_INCREMENT, donc on peut juste insérer)
 INSERT INTO airport (airport_name, city_id, iata_code, timezone_id) VALUES
-('John F. Kennedy International Airport', 1, 'JFK', 1),
-('LaGuardia Airport', 1, 'LGA', 1),
-('LAX International Airport', 2, 'LAX', 2),
-('Toronto Pearson Airport', 3, 'YYZ', 3),
-('Billy Bishop Toronto City Airport', 3, 'YTZ', 3),
-('Vancouver International Airport', 4, 'YVR', 4),
-('Charles de Gaulle Airport', 5, 'CDG', 5),
-('Orly Airport', 5, 'ORY', 5),
-('Berlin Brandenburg Airport', 6, 'BER', 6),
-('Tokyo Haneda Airport', 7, 'HND', 7),
-('Tokyo Narita Airport', 7, 'NRT', 7),
-('Guarulhos International Airport', 8, 'GRU', 8),
-('Chhatrapati Shivaji Airport', 9, 'BOM', 9),
-('Kingsford Smith Airport', 10, 'SYD', 10),
-('San Francisco International Airport', 13, 'SFO', 2);
+('Charles de Gaulle Airport', 1, 'CDG', 1),
+('John F. Kennedy International Airport', 2, 'JFK', 2),
+('Berlin Brandenburg Airport', 3, 'BER', 3),
+('Haneda Airport', 8, 'HND', 4),
+('Heathrow Airport', 6, 'LHR', 5);
 
+INSERT INTO flight (
+  flight_id, flight_depart_time, flight_arrive_time,
+  airport_depart_id, airport_arrive_id, flight_company_id,
+  flight_availability, flight_capacity, flight_price
+) VALUES
+(1, '2025-06-01 10:00:00', '2025-06-01 18:00:00', 1, 2, 1, TRUE, 250, 750),-- Paris → New York (Air France)
+(2, '2025-06-02 22:00:00', '2025-06-03 07:00:00', 2, 3, 2, TRUE, 220, 680),-- New York → Berlin (Delta)
+(3, '2025-06-04 06:00:00', '2025-06-04 20:00:00', 3, 4, 3, TRUE, 280, 1200),-- Berlin → Tokyo (Lufthansa)
+(4, '2025-06-05 09:00:00', '2025-06-05 18:00:00', 4, 5, 4, TRUE, 200, 1100),-- Tokyo → London (Japan Airlines)
+(5, '2025-06-06 07:00:00', '2025-06-06 09:00:00', 5, 1, 5, TRUE, 180, 300);-- London → Paris (British Airways)
+  
+  -- Add Hanoi city and Vietnam country if not exists
+INSERT INTO country (country_iso_code, country_name) VALUES ('VN', 'Vietnam');
 
-INSERT INTO flight (flight_id, flight_depart_time, flight_arrive_time, airport_depart_id, airport_arrive_id, flight_company_id, flight_availability, flight_capacity, flight_price) VALUES
-(1, '2025-06-01 08:00:00', '2025-06-01 16:00:00', 1, 4, 1, TRUE, 180, 350),
-(2, '2025-06-01 10:00:00', '2025-06-01 14:00:00', 3, 6, 2, TRUE, 160, 280),
-(3, '2025-06-01 09:00:00', '2025-06-01 13:30:00', 7, 9, 3, TRUE, 200, 400),
-(4, '2025-06-02 06:30:00', '2025-06-02 10:00:00', 8, 13, 6, FALSE, 150, 320),
-(5, '2025-06-03 13:00:00', '2025-06-03 18:00:00', 10, 11, 5, TRUE, 250, 500),
-(6, '2025-06-04 17:00:00', '2025-06-04 20:00:00', 12, 7, 10, TRUE, 300, 600),
-(7, '2025-06-05 11:00:00', '2025-06-05 15:00:00', 14, 2, 2, FALSE, 140, 220),
-(8, '2025-06-06 19:00:00', '2025-06-07 05:00:00', 5, 1, 3, TRUE, 180, 450),
-(9, '2025-06-07 08:00:00', '2025-06-07 13:00:00', 6, 15, 4, TRUE, 170, 300),
-(10, '2025-06-07 14:00:00', '2025-06-07 16:00:00', 2, 13, 1, TRUE, 200, 330),
-(11, '2025-06-08 09:30:00', '2025-06-08 17:00:00', 9, 11, 4, TRUE, 180, 470),
-(12, '2025-06-08 21:00:00', '2025-06-09 05:00:00', 13, 14, 7, TRUE, 150, 280),
-(13, '2025-06-09 15:00:00', '2025-06-09 22:00:00', 11, 10, 5, TRUE, 220, 410),
-(14, '2025-06-10 12:00:00', '2025-06-10 17:30:00', 4, 8, 2, TRUE, 170, 360),
-(15, '2025-06-11 07:00:00', '2025-06-11 10:00:00', 15, 12, 10, TRUE, 140, 310);
+INSERT INTO city (city_id, city_name, country_id) VALUES (21, 'Hanoi', (SELECT country_id FROM country WHERE country_iso_code = 'VN'));
 
-INSERT INTO flight (flight_id, flight_depart_time, flight_arrive_time, airport_depart_id, airport_arrive_id, flight_company_id, flight_availability, flight_capacity, flight_price) VALUES
-(16, '2025-06-03 08:00:00', '2025-06-03 16:00:00', 4, 1, 1, TRUE, 180, 350);
+-- Insert timezone for Hanoi (Vietnam uses Asia/Ho_Chi_Minh)
+INSERT INTO timezone (timezone_id, timezone_name) VALUES (6, 'Asia/Ho_Chi_Minh');
 
-INSERT INTO flight (flight_id, flight_depart_time, flight_arrive_time, airport_depart_id, airport_arrive_id, flight_company_id, flight_availability, flight_capacity, flight_price) VALUES
-(17, '2025-06-03 09:00:00', '2025-06-03 20:00:00', 4, 1, 1, TRUE, 180, 350);
-INSERT INTO flight (flight_id, flight_depart_time, flight_arrive_time, airport_depart_id, airport_arrive_id, flight_company_id, flight_availability, flight_capacity, flight_price) VALUES
-(18, '2025-06-01 09:00:00', '2025-06-03 20:00:00', 1, 4, 1, TRUE, 180, 350),
-(19, '2025-06-01 19:00:00', '2025-06-03 20:00:00', 1, 4, 1, TRUE, 180, 350),
-(20, '2025-06-03 06:00:00', '2025-06-03 12:00:00', 4, 1, 1, TRUE, 180, 350);
-INSERT INTO flight (flight_id, flight_depart_time, flight_arrive_time, airport_depart_id, airport_arrive_id, flight_company_id, flight_availability, flight_capacity, flight_price) VALUES
-(21, '2025-06-01 09:00:00', '2025-06-01 20:00:00', 1, 4, 1, TRUE, 180, 350),
-(22, '2025-06-01 19:00:00', '2025-06-01 20:00:00', 1, 4, 1, TRUE, 180, 350);
+-- Insert airports
+INSERT INTO airport (airport_id, airport_name, city_id, iata_code, timezone_id) VALUES 
+(102, 'Noi Bai International Airport', 21, 'HAN', 6); -- Hanoi, timezone_id=6 (Asia/Ho_Chi_Minh)
 
-INSERT INTO flight_booking (flight_id, guests_count, booking_date) VALUES
-(1, 2, '2025-05-01 10:00:00'),
-(2, 1, '2025-05-02 11:00:00'),
-(3, 3, '2025-05-03 12:00:00'),
-(4, 2, '2025-05-04 13:00:00'),
-(5, 1, '2025-05-05 14:00:00'),
-(6, 4, '2025-05-06 15:00:00'),
-(7, 2, '2025-05-07 16:00:00'),
-(8, 3, '2025-05-08 17:00:00'),
-(9, 2, '2025-05-09 18:00:00'),
-(10, 1, '2025-05-10 19:00:00');
+INSERT INTO flight (flight_id, flight_depart_time, flight_arrive_time, airport_depart_id, airport_arrive_id, flight_company_id, flight_availability, flight_capacity, flight_price)
+VALUES (
+  6,
+  '2025-06-01 08:00:00', -- UTC departure time from Paris
+  '2025-06-01 19:00:00', -- UTC arrival time in Hanoi
+  1, -- Paris CDG
+  102, -- Hanoi HAN
+  1, -- Assuming flight_company_id 1 exists
+  TRUE,
+  200,
+  650
+);
