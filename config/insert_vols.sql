@@ -187,3 +187,16 @@ VALUES (
   200,
   650
 );
+
+INSERT INTO flight (flight_id, flight_depart_time, flight_arrive_time, airport_depart_id, airport_arrive_id, flight_company_id, flight_availability, flight_capacity, flight_price)
+VALUES (
+  7,
+  '2025-06-02 08:00:00', 
+  '2025-06-02 19:00:00',
+  2, 
+  1,
+  1, -- Assuming flight_company_id 1 exists
+  TRUE,
+  200,
+  650
+);
