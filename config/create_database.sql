@@ -110,8 +110,13 @@ CREATE TABLE roombook(
 );
 
 
-CREATE TABLE activities (
-    activity_id INT PRIMARY KEY,
+CREATE TABLE activity_type (
+    activity_type_id INT PRIMARY KEY AUTO_INCREMENT,
+    type_name VARCHAR(50) NOT NULL  -- 'Free', 'Tour', 'Attraction'
+);
+
+CREATE TABLE activity (
+    activity_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     activity_name VARCHAR(255) NOT NULL,
     city_id INT NOT NULL,
     description TEXT,
@@ -127,11 +132,14 @@ CREATE TABLE activities (
 );
 
 CREATE TABLE theme (
-    theme_id INT PRIMARY KEY,
+    theme_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     theme_name VARCHAR(255) NOT NULL
 );
 
-CREATE TABLE theme (
-    theme_id INT PRIMARY KEY,
-    theme_name VARCHAR(255) NOT NULL
+CREATE TABLE activity_theme (
+    activity_id INT NOT NULL,
+    theme_id INT NOT NULL,
+    PRIMARY KEY (activity_id, theme_id),
+    FOREIGN KEY (activity_id) REFERENCES activity(activity_id),
+    FOREIGN KEY (theme_id) REFERENCES theme(theme_id)
 );
