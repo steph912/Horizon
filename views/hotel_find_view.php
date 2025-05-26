@@ -3,8 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <title>Recherche d'hôtels</title>
+    <link rel="stylesheet" href="../public/css/home.css">
+  <link rel="stylesheet" href="../public/css/header.css">
+  <link rel="stylesheet" href="../public/css/footer.css">
 </head>
 <body>
+    <?php require_once __DIR__ . '/header.php'; ?>
     <h1>Recherche d'hôtels</h1>
 
     <!-- pathway may need to be modified accordingly -->
@@ -91,5 +95,6 @@
 
         
     </script>
+    <?php require_once __DIR__ . '/footer.php'; ?>
 </body>
 </html>

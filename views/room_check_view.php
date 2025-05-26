@@ -5,6 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="../public/css/home.css">
+  <link rel="stylesheet" href="../public/css/header.css">
+  <link rel="stylesheet" href="../public/css/footer.css">
     <style>
         .container {
             display: flex;
@@ -50,7 +53,7 @@
 </head>
 
 <body>
-
+<?php require_once __DIR__ . '/header.php'; ?>
     <div class="container">
         <div class="sidebar">
             <h3>Your Reservation</h3>
@@ -114,6 +117,7 @@
             document.getElementById('roomselected').classList.remove('hidden');
         }
     </script>
+    <?php require_once __DIR__ . '/footer.php'; ?>
 </body>
 
 </html>

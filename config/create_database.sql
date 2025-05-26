@@ -115,6 +115,11 @@ CREATE TABLE activity_type (
     type_name VARCHAR(50) NOT NULL  -- 'Free', 'Tour', 'Attraction'
 );
 
+CREATE TABLE theme (
+    theme_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    theme_name VARCHAR(255) NOT NULL
+);
+
 CREATE TABLE activity (
     activity_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     activity_name VARCHAR(255) NOT NULL,
@@ -129,11 +134,6 @@ CREATE TABLE activity (
     availability BOOLEAN NOT NULL DEFAULT TRUE,
     FOREIGN KEY (city_id) REFERENCES city(city_id),
     FOREIGN KEY (theme_id) REFERENCES theme(theme_id)
-);
-
-CREATE TABLE theme (
-    theme_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    theme_name VARCHAR(255) NOT NULL
 );
 
 CREATE TABLE activity_theme (
