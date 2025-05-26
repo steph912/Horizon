@@ -19,20 +19,8 @@ CREATE TABLE IF NOT EXISTS users(
     password VARCHAR(255) NOT NULL
 );
 
-
 INSERT INTO companies (company_name, siret, email_company, password_company)
 VALUES ('CompanyAngeline', '12345678901234', 'test@test.com', 'P@ssword123');
-
-
-
-CREATE TABLE IF NOT EXISTS users(
-    id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    email VARCHAR(255) NOT NULL UNIQUE,
-    nom VARCHAR(50) NOT NULL,
-    prenom VARCHAR(50) NOT NULL,
-    password VARCHAR(255) NOT NULL
-);
-
 
 CREATE TABLE country (
   country_id INT NOT NULL AUTO_INCREMENT,
@@ -52,6 +40,13 @@ CREATE TABLE flight_company (
     flight_company_id INT PRIMARY KEY,
     flight_company_name VARCHAR(255) NOT NULL
 );
+CREATE TABLE airport (
+    airport_id INT PRIMARY KEY, 
+    airport_name VARCHAR(255) NOT NULL,
+    iata_code VARCHAR(10) DEFAULT NULL,
+    city_id INT NOT NULL,
+    FOREIGN KEY (city_id) REFERENCES city(city_id)
+);
 
 CREATE TABLE flight (
     flight_id INT PRIMARY KEY,
@@ -61,7 +56,14 @@ CREATE TABLE flight (
     city_arrive_id INT NOT NULL,
     flight_company_id INT NOT NULL,
     flight_availability BOOLEAN NOT NULL,
-    flight_capacity INT
+    flight_capacity INT,
+    flight_price INT NOT NULL,
+    airport_depart_id INT NOT NULL,
+    airport_arrive_id INT NOT NULL,
+    FOREIGN KEY (city_depart_id) REFERENCES city(city_id),
+    FOREIGN KEY (city_arrive_id) REFERENCES city(city_id),
+    FOREIGN KEY (airport_depart_id) REFERENCES airport(airport_id),
+    FOREIGN KEY (airport_arrive_id) REFERENCES airport(airport_id)
 );
 
 -- change name hotel_category -> hotel_rating
@@ -122,6 +124,11 @@ CREATE TABLE activities (
 CREATE TABLE activities_theme (
     activity_id INT PRIMARY KEY,
     theme_id VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE theme (
+    theme_id INT PRIMARY KEY,
+    theme_name VARCHAR(255) NOT NULL
 );
 
 CREATE TABLE theme (
