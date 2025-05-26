@@ -41,29 +41,28 @@ CREATE TABLE flight_company (
     flight_company_id INT PRIMARY KEY,
     flight_company_name VARCHAR(255) NOT NULL
 );
-CREATE TABLE airport (
-    airport_id INT PRIMARY KEY, 
-    airport_name VARCHAR(255) NOT NULL,
-    iata_code VARCHAR(10) DEFAULT NULL,
-    city_id INT NOT NULL,
-    FOREIGN KEY (city_id) REFERENCES city(city_id)
-);
+-- CREATE TABLE airport (
+--     airport_id INT PRIMARY KEY, 
+--     airport_name VARCHAR(255) NOT NULL,
+--     iata_code VARCHAR(10) DEFAULT NULL,
+--     city_id INT NOT NULL,
+--     FOREIGN KEY (city_id) REFERENCES city(city_id)
+-- );
 
 CREATE TABLE timezone (
     timezone_id INT PRIMARY KEY,
     timezone_name VARCHAR(50) NOT NULL UNIQUE -- 'Europe/Paris', 'America/New_York'
 );
 
-
--- CREATE TABLE airport (
---     airport_id INT AUTO_INCREMENT PRIMARY KEY,
---     airport_name VARCHAR(255) NOT NULL,
---     city_id INT NOT NULL,
---     iata_code CHAR(3) NOT NULL UNIQUE, 
---     timezone_id INT NOT NULL,
---     FOREIGN KEY (timezone_id) REFERENCES timezone(timezone_id),
---     FOREIGN KEY (city_id) REFERENCES city(city_id)
--- );
+CREATE TABLE airport (
+    airport_id INT AUTO_INCREMENT PRIMARY KEY,
+    airport_name VARCHAR(255) NOT NULL,
+    city_id INT NOT NULL,
+    iata_code CHAR(3) NOT NULL UNIQUE, 
+    timezone_id INT NOT NULL,
+    FOREIGN KEY (timezone_id) REFERENCES timezone(timezone_id),
+    FOREIGN KEY (city_id) REFERENCES city(city_id)
+);
 CREATE TABLE flight (
     flight_id INT PRIMARY KEY,
     flight_depart_time DATETIME NOT NULL,
@@ -74,10 +73,6 @@ CREATE TABLE flight (
     flight_availability BOOLEAN NOT NULL,
     flight_capacity INT,
     flight_price INT NOT NULL,
-    airport_depart_id INT NOT NULL,
-    airport_arrive_id INT NOT NULL,
-    FOREIGN KEY (city_depart_id) REFERENCES city(city_id),
-    FOREIGN KEY (city_arrive_id) REFERENCES city(city_id),
     FOREIGN KEY (airport_depart_id) REFERENCES airport(airport_id),
     FOREIGN KEY (airport_arrive_id) REFERENCES airport(airport_id)
 );
@@ -87,12 +82,9 @@ CREATE TABLE flight (
 -- hotel_capacity -> verify with rooms -> make sure can host enough guests
 CREATE TABLE hotel (
     hotel_id INT AUTO_INCREMENT PRIMARY KEY,
-    hotel_id INT AUTO_INCREMENT PRIMARY KEY,
     hotel_name VARCHAR(255) NOT NULL,
     hotel_availability BOOLEAN NOT NULL,
     hotel_type VARCHAR(255) NOT NULL,
-    hotel_capacity INT,
-    hotel_rating VARCHAR(255),
     hotel_capacity INT,
     hotel_rating VARCHAR(255),
     hotel_description VARCHAR(500),

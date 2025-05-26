@@ -63,6 +63,9 @@
         <button type="submit">Rechercher</button>
     </form>
 
+<a href="../controllers/home_controller.php">Retour</a>
+
+
     <script>
 
 //bloque l'utilisateur de choisir le passé - on vous emmène où vous le voulez mais pas jusqu'à là quoi

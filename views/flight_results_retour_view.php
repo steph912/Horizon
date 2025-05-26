@@ -84,6 +84,9 @@
         </ul>
     <?php } ?>
 
+<a href="../controllers/home_controller.php">Retour</a>
+
+
      <script>
     function openModal(id) {
       document.getElementById(id).style.display = "block";
