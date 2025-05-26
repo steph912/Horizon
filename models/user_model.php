@@ -1,5 +1,6 @@
 <?php
 
+//connect to BDD
 require_once __DIR__ . "/connection_db_model.php";
 
 //Add user into db

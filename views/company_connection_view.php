@@ -13,14 +13,8 @@
     }
     ?>
     <form action="../controllers/company_connection_controllers.php" method="POST">
-        <label for="company_name">Company name:</label>
-        <input type="text" name="company_name" placeholder="Veuillez saisir votre nom d'entreprise" required>
-        <br/>
         <label for="siret">Company SIRET number:</label>
         <input type="number" name="siret" minlength="14" maxlength="14" placeholder="Veuillez saisir votre SIRET" required>
-        <br/>
-        <label for="email_company">Adresse e-Mail :</label>
-        <input type="email" name="email_company" placeholder="Veuillez saisir votre adresse e-mail" required>
         <br/>
         <label for="password_company">Mot de passe :</label>
         <input type="password" name="password_company" minlength="10" placeholder="Veuillez saisir votre mot de passe" required>
