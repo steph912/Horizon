@@ -110,28 +110,36 @@ CREATE TABLE roombook(
 );
 
 
-CREATE TABLE activities (
-    activity_id INT PRIMARY KEY,
+CREATE TABLE activity_type (
+    activity_type_id INT PRIMARY KEY AUTO_INCREMENT,
+    type_name VARCHAR(50) NOT NULL  -- 'Free', 'Tour', 'Attraction'
+);
+
+CREATE TABLE activity (
+    activity_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     activity_name VARCHAR(255) NOT NULL,
     city_id INT NOT NULL,
-    activity_availability BOOLEAN NOT NULL,
-    activity_description VARCHAR(500),
-    activity_capacity INT,
-    activity_start_time DATETIME,
-    activity_end_time DATETIME
-);
-
-CREATE TABLE activities_theme (
-    activity_id INT PRIMARY KEY,
-    theme_id VARCHAR(255) NOT NULL
-);
-
-CREATE TABLE theme (
-    theme_id INT PRIMARY KEY,
-    theme_name VARCHAR(255) NOT NULL
+    description TEXT,
+    capacity INT DEFAULT NULL,
+    start_time TIME DEFAULT NULL,
+    end_time TIME DEFAULT NULL,
+    is_reservable BOOLEAN NOT NULL,
+    price INT DEFAULT NULL,
+    theme_id INT NOT NULL,
+    availability BOOLEAN NOT NULL DEFAULT TRUE,
+    FOREIGN KEY (city_id) REFERENCES city(city_id),
+    FOREIGN KEY (theme_id) REFERENCES theme(theme_id)
 );
 
 CREATE TABLE theme (
-    theme_id INT PRIMARY KEY,
+    theme_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     theme_name VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE activity_theme (
+    activity_id INT NOT NULL,
+    theme_id INT NOT NULL,
+    PRIMARY KEY (activity_id, theme_id),
+    FOREIGN KEY (activity_id) REFERENCES activity(activity_id),
+    FOREIGN KEY (theme_id) REFERENCES theme(theme_id)
 );

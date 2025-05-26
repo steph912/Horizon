@@ -1,6 +1,8 @@
 <?php
 
-require_once __DIR__.'/../models/circuit_models.php';
+session_start();
+
+require_once __DIR__.'/../models/circuit_model.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['validate_circuit'])) {
     // Mets à jour la session avec les nouvelles valeurs du formulaire
@@ -30,5 +32,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['validate_circuit'])) 
 }
 
 $cities = getAllCities();
+
+// Ajoute cette fonction dans circuit_model.php :
+function getAllAirports() {
+    global $db;
+    $sql = "SELECT * FROM airport";
+    $query = $db->prepare($sql);
+    $query->execute();
+    return $query->fetchAll(PDO::FETCH_ASSOC);
+}
+$airports = getAllAirports();
+
+// Regroupe les aéroports par city_id
+$airports_by_city = [];
+foreach ($airports as $airport) {
+    $city_id = $airport['city_id'];
+    if (!isset($airports_by_city[$city_id])) $airports_by_city[$city_id] = [];
+    $airports_by_city[$city_id][] = $airport;
+}
 
 require_once __DIR__."/../views/circuit_view.php";

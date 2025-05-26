@@ -1,7 +1,6 @@
 <?php
-$db = new PDO("mysql:host=localhost;dbname=horizon", $db_user, $db_password);
 
-require_once __DIR__.'/../models/circuit_models.php';
+require_once __DIR__."/connection_db.php"; // Ajoute cette ligne
 
 function getAllCities(){
     global $db;

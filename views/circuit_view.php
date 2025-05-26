@@ -1,5 +1,4 @@
 <?php
-session_start();
 
 // Redirige vers step=name si aucun paramètre step n'est présent dans l'URL
 if (!isset($_GET['step'])) {
@@ -522,7 +521,7 @@ function updateAirportField(cityInput, airportFieldName) {
 }
 
 // Récupère les data airport et city pour les mettre en tableau
-window.AIRPORTS_BY_CITY = <?= json_encode($airports) ?>;
+window.AIRPORTS_BY_CITY = <?= json_encode($airports_by_city) ?>;
 window.CITIES = <?= json_encode(array_column($cities, 'city_id', 'city_name')) ?>;
 </script>
 
@@ -821,7 +820,17 @@ $currentIndex = array_search($step, $steps);
 <a href="?step=name">Créer un nouveau circuit</a>
 
 <?php elseif ($step === 'offers'): ?>
-<!-- Page d'offres ... -->
+<h2>Voici vos offres de circuit</h2>
+
+<?php if (!empty($offre['vols']) || !empty($offre['hotels']) || !empty($offre['activities'])): ?>
+    <div id="offres-list">
+        <a href="views/circuit_details_view.php">Offre n°1</a>
+    </div>
+<?php else: ?>
+    <p>Aucune offre trouvée pour votre circuit.</p>
+<?php endif; ?>
+<br>
+<a href="?step=summary" class="btn-retour">Retour au résumé</a>
 <?php endif; ?>
 
 </body>
