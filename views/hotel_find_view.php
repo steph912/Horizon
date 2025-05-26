@@ -17,17 +17,17 @@
         <!-- showing a list of hotels for suggestions while user typing preferences -->
          <!-- handled with functions getAllHotels in hotel_model-->
         <datalist id="hotel-list">
-            <?php foreach ($hotels as $hotel): ?>
+            <?php foreach ($hotels as $hotel) { ?>
                 <option value="<?= $hotel['hotel_name'] ?>">
-            <?php endforeach; ?>
+            <?php } ?>
         </datalist>
 
         <input list="city-list" name="place" placeholder="Ville">
         <!-- suggesting cities while user typing in 'place', handled by getAllCities -->
         <datalist id="city-list">
-            <?php foreach ($cities as $city): ?>
+            <?php foreach ($cities as $city) { ?>
                 <option value="<?= $city['city_name'] ?>">
-            <?php endforeach; ?>
+            <?php }  ?>
         </datalist>
 
         <label for="checkin">Check In</label>
