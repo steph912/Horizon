@@ -81,3 +81,36 @@ function convertTZ($utc_datetime, $timezone_name){
     $utc->setTimezone(new DateTimeZone($timezone_name));
     return $utc->format('D, d M Y h:i A');
 }
+
+function getFlightById($flightId){
+    global $db; 
+    $sql = "
+    SELECT 
+            f.flight_id,
+            f.flight_depart_time,
+            f.flight_arrive_time,
+            f.flight_price,
+            f.flight_capacity,
+            f.flight_availability,
+
+            dep.airport_name AS depart_airport_name,
+            arr.airport_name AS arrive_airport_name,
+            fc.flight_company_name
+
+        FROM flight f
+        JOIN airport dep ON f.airport_depart_id = dep.airport_id
+        JOIN airport arr ON f.airport_arrive_id = arr.airport_id
+        JOIN flight_company fc ON f.flight_company_id = fc.flight_company_id
+
+        WHERE f.flight_id = :flight_id
+            ";
+    $query = $db->prepare($sql);
+    $query->execute(['flight_id' => $flightId]);
+    $flight = $query->fetch();
+    return $flight ?: null;
+}
+
+function extract_iata($input) {
+    preg_match('/- (\w{3})/', $input, $matches);
+    return $matches[1] ?? null;
+}

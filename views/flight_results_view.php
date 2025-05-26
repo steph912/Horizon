@@ -48,13 +48,13 @@
   <?php } else { ?>
   <ul>
     <?php foreach ($allerFlights as $flight) { ?>
-    <li> <strong> <?= $flight['flight_company_name'] ?></strong></br>
+    <li> 
+      <strong> <?= $flight['flight_company_name'] ?></strong></br>
       De <strong><?= htmlspecialchars($flight['depart_city']) ?></strong>
       à <strong> <?= htmlspecialchars($flight['arrive_city']) ?> </strong><br>
-      De <?= $flight['depart_iata'] ?> à <?= $flight['arrive_iata'] ?> <br>
 
-      Départ : <?= $flight['local_depart_time'] ?> <br>
-      Arrivée : <?= $flight['local_arrive_time'] ?> <br>
+      Départ : <?= $flight['local_depart_time'] ?> - <?= $flight['depart_iata'] ?>  <br>
+      Arrivée : <?= $flight['local_arrive_time'] ?> - <?= $flight['arrive_iata'] ?>  <br>
       Prix : <?= $flight['flight_price'] ?> €<br>
 
       <!-- si c'est un aller-retour -> rédiger vers la page de choisir un vol de retour -->
@@ -62,6 +62,7 @@
       <form action="flight_results_retour_controller.php" method="GET">
         <input type="hidden" name="aller_flight_id" value="<?= $flight['flight_id'] ?>">
         <button type="submit">Choisir ce vol</button>
+
         <button type="button" onclick="openModal('modal-<?= $flight['flight_id'] ?>')">Détails</button>
 
         <div id="modal-<?= $flight['flight_id'] ?>" class="modal">
@@ -69,14 +70,11 @@
             <span class="close" onclick="closeModal('modal-<?= $flight['flight_id'] ?>')">&times;</span>
             <h2>Détails du vol</h2>
             <p><strong>Compagnie:</strong><?= $flight['flight_company_name'] ?></p>
-            <p><strong>De:</strong>
-              <?= htmlspecialchars($flight['depart_city']) ?> (<?= $flight['depart_iata'] ?>)
-            </p>
-            <p><strong>À:</strong>
-              <?= htmlspecialchars($flight['arrive_city']) ?> (<?= $flight['arrive_iata'] ?>)
-            </p>
-            <p><strong>Départ:</strong> <?= $flight['local_depart_time'] ?></p>
-            <p><strong>Arrivée:</strong> <?= $flight['local_arrive_time'] ?></p>
+            <p>De:<strong><?= htmlspecialchars($flight['depart_city']) ?></strong></p>
+            <p>À:<strong><?= htmlspecialchars($flight['arrive_city']) ?> </strong> </p>
+            <p><strong>Départ à : </strong> <?= $flight['local_depart_time'] ?> - <?= $flight['depart_iata'] ?></p>
+            <p><strong>Arrivée à : </strong><?= $flight['local_arrive_time'] ?> - <?= $flight['arrive_iata'] ?></p>
+            <p><strong>Durée: </strong><?= $flight['flight_duration'] ?></p>
             <p><strong>Prix:</strong><?= $flight['flight_price'] ?> €</p>
           </div>
         </div>
@@ -86,10 +84,14 @@
       <?php } else { ?>
 
       <!-- sinon rédiger directement vers la réservation -->
-      <form action="#" method="POST">
+      <form action="flight_book_controller.php" method="POST">
         <input type="hidden" name="flight_id" value="<?= $flight['flight_id'] ?>">
         <input type="hidden" name="guests" value="<?= $_GET['guests'] ?>">
+         <input type="hidden" name="depart_iata" value="<?= $flight['depart_iata'] ?>">
+        <input type="hidden" name="arrive_iata" value="<?= $flight['arrive_iata'] ?>">
         <button type="submit">Réserver ce vol</button>
+      </form> 
+
         <button type="button" onclick="openModal('modal-<?= $flight['flight_id'] ?>')">Détails</button>
 
         <div id="modal-<?= $flight['flight_id'] ?>" class="modal">
@@ -97,15 +99,16 @@
             <span class="close" onclick="closeModal('modal-<?= $flight['flight_id'] ?>')">&times;</span>
             <h2>Détails du vol</h2>
             <p><strong>Compagnie:</strong><?= $flight['flight_company_name'] ?></p>
-            <p><strong>De:</strong><?= htmlspecialchars($flight['depart_city']) ?> (<?= $flight['depart_iata'] ?>)</p>
-            <p><strong>À:</strong> <?= htmlspecialchars($flight['arrive_city']) ?> (<?= $flight['arrive_iata'] ?>)</p>
-            <p><strong>Départ:</strong> <?= $flight['local_depart_time'] ?></p>
-            <p><strong>Arrivée:</strong><?= $flight['local_arrive_time'] ?></p>
+            <p>De:<strong><?= htmlspecialchars($flight['depart_city']) ?></strong></p>
+            <p>À:<strong><?= htmlspecialchars($flight['arrive_city']) ?> </strong> </p>
+            <p><strong>Départ à : </strong> <?= $flight['local_depart_time'] ?> - <?= $flight['depart_iata'] ?></p>
+            <p><strong>Arrivée à : </strong><?= $flight['local_arrive_time'] ?> - <?= $flight['arrive_iata'] ?></p>
+            <p><strong>Durée: </strong><?= $flight['flight_duration'] ?></p>
             <p><strong>Prix:</strong><?= $flight['flight_price'] ?> €</p>
           </div>
         </div>
 
-      </form>
+      
       <?php } ?>
     </li>
     <?php } ?>
