@@ -8,13 +8,12 @@ $dbName = 'horizon';
 
 try {
     $pdo = new PDO("mysql:host=$host;port=$port;charset=utf8mb4", $db_user, $db_password);
-    // $pdo = new PDO("mysql:host=localhost;dbname=horizon", $db_user, $db_password);
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    
     $pdo->exec("USE `$dbName`");
-    // Prepare insert statement
     $stmt = $pdo->prepare("INSERT INTO timezone (iata_code, timezone_name) VALUES (?, ?)");
 
-    // Open the timezone file
+    //open timezone file
     $file = fopen("timezoneIATA2", "r");
     if (!$file) {
         throw new Exception("Unable to open timezoneIATA2");
