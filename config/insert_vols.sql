@@ -65,51 +65,6 @@ create TABLE flight_booking (
 )
 
 
--- Table country
-INSERT INTO country (country_iso_code, country_name) VALUES
-('FR', 'France'),
-('US', 'United States'),
-('DE', 'Germany'),
-('IT', 'Italy'),
-('ES', 'Spain'),
-('GB', 'United Kingdom'),
-('CN', 'China'),
-('JP', 'Japan'),
-('BR', 'Brazil'),
-('RU', 'Russia'),
-('CA', 'Canada'),
-('AU', 'Australia'),
-('IN', 'India'),
-('MX', 'Mexico'),
-('ZA', 'South Africa'),
-('AR', 'Argentina'),
-('SE', 'Sweden'),
-('NO', 'Norway'),
-('KR', 'South Korea'),
-('AE', 'United Arab Emirates');
-
--- Table city (id à remplir manuellement car pas AUTO_INCREMENT)
-INSERT INTO city (city_id, city_name, country_id) VALUES
-(1, 'Paris', 1),
-(2, 'New York', 2),
-(3, 'Berlin', 3),
-(4, 'Rome', 4),
-(5, 'Madrid', 5),
-(6, 'London', 6),
-(7, 'Beijing', 7),
-(8, 'Tokyo', 8),
-(9, 'São Paulo', 9),
-(10, 'Moscow', 10),
-(11, 'Toronto', 11),
-(12, 'Sydney', 12),
-(13, 'Mumbai', 13),
-(14, 'Mexico City', 14),
-(15, 'Cape Town', 15),
-(16, 'Buenos Aires', 16),
-(17, 'Stockholm', 17),
-(18, 'Oslo', 18),
-(19, 'Seoul', 19),
-(20, 'Dubai', 20);
 
 -- Table flight_company
 INSERT INTO flight_company (flight_company_id, flight_company_name) VALUES
@@ -134,23 +89,6 @@ INSERT INTO flight_company (flight_company_id, flight_company_name) VALUES
 (19, 'Korean Air'),
 (20, 'Emirates');
 
--- Table timezone
-INSERT INTO timezone (timezone_id, timezone_name) VALUES
-(1, 'Europe/Paris'),         -- Paris, France
-(2, 'America/New_York'),     -- New York, USA
-(3, 'Europe/Berlin'),        -- Berlin, Germany
-(4, 'Asia/Tokyo'),           -- Tokyo, Japan
-(5, 'Europe/London');        -- London, UK
-
-
-
--- Table airport (airport_id AUTO_INCREMENT, donc on peut juste insérer)
-INSERT INTO airport (airport_name, city_id, iata_code, timezone_id) VALUES
-('Charles de Gaulle Airport', 1, 'CDG', 1),
-('John F. Kennedy International Airport', 2, 'JFK', 2),
-('Berlin Brandenburg Airport', 3, 'BER', 3),
-('Haneda Airport', 8, 'HND', 4),
-('Heathrow Airport', 6, 'LHR', 5);
 
 INSERT INTO flight (
   flight_id, flight_depart_time, flight_arrive_time,
@@ -165,8 +103,6 @@ INSERT INTO flight (
   
   -- Add Hanoi city and Vietnam country if not exists
 INSERT INTO country (country_iso_code, country_name) VALUES ('VN', 'Vietnam');
-
-INSERT INTO city (city_id, city_name, country_id) VALUES (21, 'Hanoi', (SELECT country_id FROM country WHERE country_iso_code = 'VN'));
 
 -- Insert timezone for Hanoi (Vietnam uses Asia/Ho_Chi_Minh)
 INSERT INTO timezone (timezone_id, timezone_name) VALUES (6, 'Asia/Ho_Chi_Minh');

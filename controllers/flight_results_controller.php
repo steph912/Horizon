@@ -3,13 +3,14 @@ require_once __DIR__ . '/../models/flight_model.php';
 session_start();
 
 $type = $_GET['type_flight'] ?? '1';
+
 //get airport
 $departInput = $_GET['airport_depart'] ?? '';
 $arriveInput = $_GET['airport_arrive'] ?? '';
+
 //get date aller retour
 $dateAller = $_GET['date_aller'] ?? '';
 $dateRetour = $_GET['date_retour'] ?? '';
-//number of guests
 $guests = $_GET['guests'];
 $sort = $_GET['sort'];
 
@@ -20,7 +21,6 @@ $arriveIATA = extract_iata($arriveInput);
 if (!$departIATA || !$arriveIATA || !$dateAller || $guests <= 0) {
     die("Paramètres invalides.");
 }
-
 
 //get airport ID by IATA code
 $departID = getAirportIDbyIATA($departIATA);
@@ -43,9 +43,9 @@ foreach($allerFlights as &$flight){
     $flight['local_depart_time'] = convertTZ($flight['flight_depart_time'], $departTZ);
     $flight['local_arrive_time'] = convertTZ($flight['flight_arrive_time'], $arriveTZ);
 
-    $departUTC = new DateTime($flight['flight_depart_time'], new DateTimeZone('UTC'));
-    $arriveUTC = new DateTime($flight['flight_arrive_time'], new DateTimeZone('UTC'));
-    $interval = $departUTC->diff($arriveUTC);
+    $depart_time = new DateTime($flight['flight_depart_time']); 
+    $arrive_time = new DateTime($flight['flight_arrive_time']);
+    $interval = $depart_time->diff($arrive_time);
 
      //add readable duration like "11h 15m"
     $hours = $interval->h + ($interval->d * 24); // add days if flight is overnight

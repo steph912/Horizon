@@ -11,6 +11,7 @@ $allerFlightId = $_GET['aller_flight_id'];
 
 $departID = $retourData['depart_id'];
 $arriveID = $retourData['arrive_id'];
+
 $dateRetour = $retourData['date_retour'];
 $sort = $retourData['sort'];
 $guests = $retourData['guests'];
@@ -28,11 +29,11 @@ foreach($retourFlights as &$flight){
     $flight['local_depart_time'] = convertTZ($flight['flight_depart_time'], $departTZ);
     $flight['local_arrive_time'] = convertTZ($flight['flight_arrive_time'], $arriveTZ);
 
-    $departUTC = new DateTime($flight['flight_depart_time'], new DateTimeZone('UTC'));
-    $arriveUTC = new DateTime($flight['flight_arrive_time'], new DateTimeZone('UTC'));
-    $interval = $departUTC->diff($arriveUTC);
+    $depart_time = new DateTime($flight['flight_depart_time']); 
+    $arrive_time = new DateTime($flight['flight_arrive_time']);
+    $interval = $depart_time->diff($arrive_time);
 
-     //add readable duration like "11h 15m"
+     //add readable duration 
     $hours = $interval->h + ($interval->d * 24); // add days if flight is overnight
     $minutes = $interval->i;
     $flight['flight_duration'] = sprintf('%dh %02dm', $hours, $minutes);
