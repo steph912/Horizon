@@ -25,7 +25,7 @@ CREATE TABLE flight_company (
 CREATE TABLE timezone (
     timezone_id INT PRIMARY KEY AUTO_INCREMENT,
     iata_code VARCHAR(3) NOT NULL UNIQUE,
-    timezone_name VARCHAR(50) NOT NULL UNIQUE -- 'Europe/Paris', 'America/New_York'
+    timezone_name VARCHAR(50) NOT NULL -- 'Europe/Paris', 'America/New_York'
 );
 
 
@@ -36,7 +36,6 @@ CREATE TABLE airport (
     iata_code CHAR(3) NOT NULL UNIQUE, 
     FOREIGN KEY (city_id) REFERENCES city(city_id)
 );
-
 
 CREATE TABLE flight (
     flight_id INT PRIMARY KEY,
