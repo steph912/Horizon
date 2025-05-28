@@ -19,20 +19,8 @@ CREATE TABLE IF NOT EXISTS users(
     password VARCHAR(255) NOT NULL
 );
 
-
 INSERT INTO companies (company_name, siret, email_company, password_company)
 VALUES ('CompanyAngeline', '12345678901234', 'test@test.com', 'P@ssword123');
-
-
-
-CREATE TABLE IF NOT EXISTS users(
-    id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-    email VARCHAR(255) NOT NULL UNIQUE,
-    nom VARCHAR(50) NOT NULL,
-    prenom VARCHAR(50) NOT NULL,
-    password VARCHAR(255) NOT NULL
-);
-
 
 CREATE TABLE country (
   country_id INT NOT NULL AUTO_INCREMENT,
@@ -48,20 +36,45 @@ CREATE TABLE city (
     FOREIGN KEY (country_id) REFERENCES country(country_id)
 );
 
+
 CREATE TABLE flight_company (
     flight_company_id INT PRIMARY KEY,
     flight_company_name VARCHAR(255) NOT NULL
 );
+-- CREATE TABLE airport (
+--     airport_id INT PRIMARY KEY, 
+--     airport_name VARCHAR(255) NOT NULL,
+--     iata_code VARCHAR(10) DEFAULT NULL,
+--     city_id INT NOT NULL,
+--     FOREIGN KEY (city_id) REFERENCES city(city_id)
+-- );
 
+CREATE TABLE timezone (
+    timezone_id INT PRIMARY KEY,
+    timezone_name VARCHAR(50) NOT NULL UNIQUE -- 'Europe/Paris', 'America/New_York'
+);
+
+CREATE TABLE airport (
+    airport_id INT AUTO_INCREMENT PRIMARY KEY,
+    airport_name VARCHAR(255) NOT NULL,
+    city_id INT NOT NULL,
+    iata_code CHAR(3) NOT NULL UNIQUE, 
+    timezone_id INT NOT NULL,
+    FOREIGN KEY (timezone_id) REFERENCES timezone(timezone_id),
+    FOREIGN KEY (city_id) REFERENCES city(city_id)
+);
 CREATE TABLE flight (
     flight_id INT PRIMARY KEY,
     flight_depart_time DATETIME NOT NULL,
     flight_arrive_time DATETIME NOT NULL,
-    city_depart_id INT NOT NULL,
-    city_arrive_id INT NOT NULL,
+    airport_depart_id INT NOT NULL,
+    airport_arrive_id INT NOT NULL,
     flight_company_id INT NOT NULL,
     flight_availability BOOLEAN NOT NULL,
-    flight_capacity INT
+    flight_capacity INT,
+    flight_price INT NOT NULL,
+    FOREIGN KEY (airport_depart_id) REFERENCES airport(airport_id),
+    FOREIGN KEY (airport_arrive_id) REFERENCES airport(airport_id)
 );
 
 -- change name hotel_category -> hotel_rating
@@ -92,11 +105,15 @@ CREATE TABLE room (
 
 CREATE TABLE booking (
     booking_id INT AUTO_INCREMENT PRIMARY KEY,
-    total_guests INT NOT NULL,
+    user_id INT NOT NULL,
     checkin_date DATE NOT NULL,
     checkout_date DATE NOT NULL,
-    total_amount INT NOT NULL
+    guests INT NOT NULL,
+    total_night INT NOT NULL,
+    total_amount DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id)
 );
+
 
 
 CREATE TABLE roombook(
@@ -108,23 +125,36 @@ CREATE TABLE roombook(
 );
 
 
-CREATE TABLE activities (
-    activity_id INT PRIMARY KEY,
-    activity_name VARCHAR(255) NOT NULL,
-    city_id INT NOT NULL,
-    activity_availability BOOLEAN NOT NULL,
-    activity_description VARCHAR(500),
-    activity_capacity INT,
-    activity_start_time DATETIME,
-    activity_end_time DATETIME
-);
-
-CREATE TABLE activities_theme (
-    activity_id INT PRIMARY KEY,
-    theme_id VARCHAR(255) NOT NULL
+CREATE TABLE activity_type (
+    activity_type_id INT PRIMARY KEY AUTO_INCREMENT,
+    type_name VARCHAR(50) NOT NULL  -- 'Free', 'Tour', 'Attraction'
 );
 
 CREATE TABLE theme (
-    theme_id INT PRIMARY KEY,
+    theme_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     theme_name VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE activity (
+    activity_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    activity_name VARCHAR(255) NOT NULL,
+    city_id INT NOT NULL,
+    description TEXT,
+    capacity INT DEFAULT NULL,
+    start_time TIME DEFAULT NULL,
+    end_time TIME DEFAULT NULL,
+    is_reservable BOOLEAN NOT NULL,
+    price INT DEFAULT NULL,
+    theme_id INT NOT NULL,
+    availability BOOLEAN NOT NULL DEFAULT TRUE,
+    FOREIGN KEY (city_id) REFERENCES city(city_id),
+    FOREIGN KEY (theme_id) REFERENCES theme(theme_id)
+);
+
+CREATE TABLE activity_theme (
+    activity_id INT NOT NULL,
+    theme_id INT NOT NULL,
+    PRIMARY KEY (activity_id, theme_id),
+    FOREIGN KEY (activity_id) REFERENCES activity(activity_id),
+    FOREIGN KEY (theme_id) REFERENCES theme(theme_id)
 );

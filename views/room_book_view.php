@@ -3,9 +3,12 @@
 <head>
     <meta charset="utf-8">
     <title>Résumé de réservation</title>
+    <link rel="stylesheet" href="../public/css/home.css">
+  <link rel="stylesheet" href="../public/css/header.css">
+  <link rel="stylesheet" href="../public/css/footer.css">
 </head>
 <body>
-
+<?php require_once __DIR__ . '/header.php'; ?>
 <h2>Votre Réservation</h2>
 
 <form name="roombook-info" action="../controllers/booking_controller.php" method="post">
@@ -49,6 +52,6 @@
 </form>
 
 <a href="../controllers/home_controller.php">Retour</a>
-
+<?php require_once __DIR__ . '/footer.php'; ?>
 </body>
 </html>

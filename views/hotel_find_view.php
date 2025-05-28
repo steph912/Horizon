@@ -3,8 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <title>Recherche d'hôtels</title>
+    <link rel="stylesheet" href="../public/css/home.css">
+  <link rel="stylesheet" href="../public/css/header.css">
+  <link rel="stylesheet" href="../public/css/footer.css">
 </head>
 <body>
+    <?php require_once __DIR__ . '/header.php'; ?>
     <h1>Recherche d'hôtels</h1>
 
     <!-- pathway may need to be modified accordingly -->
@@ -13,17 +17,17 @@
         <!-- showing a list of hotels for suggestions while user typing preferences -->
          <!-- handled with functions getAllHotels in hotel_model-->
         <datalist id="hotel-list">
-            <?php foreach ($hotels as $hotel): ?>
+            <?php foreach ($hotels as $hotel) { ?>
                 <option value="<?= $hotel['hotel_name'] ?>">
-            <?php endforeach; ?>
+            <?php } ?>
         </datalist>
 
         <input list="city-list" name="place" placeholder="Ville">
         <!-- suggesting cities while user typing in 'place', handled by getAllCities -->
         <datalist id="city-list">
-            <?php foreach ($cities as $city): ?>
+            <?php foreach ($cities as $city) { ?>
                 <option value="<?= $city['city_name'] ?>">
-            <?php endforeach; ?>
+            <?php }  ?>
         </datalist>
 
         <label for="checkin">Check In</label>
@@ -91,5 +95,6 @@
 
         
     </script>
+    <?php require_once __DIR__ . '/footer.php'; ?>
 </body>
 </html>
