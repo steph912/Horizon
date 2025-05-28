@@ -88,38 +88,68 @@ function convertTZ($utc_datetime, $timezone_name){
     return $utc->format('D, d M Y h:i A');
 }
 
-function getFlightById($flightId){
-    global $db; 
+function getFlightById(int $flightId) {
+    global $db;
+
     $sql = "
-    SELECT 
+        SELECT 
             f.flight_id,
             f.flight_depart_time,
             f.flight_arrive_time,
             f.flight_price,
             f.flight_capacity,
             f.flight_availability,
-            t1.timezone
 
             a1.airport_name AS depart_airport_name,
+            a1.iata_code AS depart_iata,
+
             a2.airport_name AS arrive_airport_name,
-            flight_company.flight_company_name
+            a2.iata_code AS arrive_iata,
+
+            t1.timezone_name AS departTZ,
+            t2.timezone_name AS arriveTZ,
+
+            fc.flight_company_name
 
         FROM flight f
         JOIN airport a1 ON f.airport_depart_id = a1.airport_id
         JOIN airport a2 ON f.airport_arrive_id = a2.airport_id
         JOIN timezone t1 ON t1.iata_code = a1.iata_code
         JOIN timezone t2 ON t2.iata_code = a2.iata_code
-        JOIN flight_company ON flight.flight_company_id = flight_company.flight_company_id
+        JOIN flight_company fc ON f.flight_company_id = fc.flight_company_id
 
         WHERE f.flight_id = :flight_id
-            ";
-    $query = $db->prepare($sql);
-    $query->execute(['flight_id' => $flightId]);
-    $flight = $query->fetch();
-    return $flight ?: null;
+        LIMIT 1
+    ";
+
+    $stmt = $db->prepare($sql);
+    $stmt->execute(['flight_id' => $flightId]);
+    $flight = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    return $flight;
 }
+
 
 function extract_iata($input) {
     preg_match('/- (\w{3})/', $input, $matches);
     return $matches[1] ?? null;
+}
+
+
+function flights_withLocalTZ(array $flights, $departTZ, $arriveTZ): array {
+    foreach ($flights as &$flight) {
+        // Local time conversion
+        $flight['local_depart_time'] = convertTZ($flight['flight_depart_time'], $departTZ);
+        $flight['local_arrive_time'] = convertTZ($flight['flight_arrive_time'], $arriveTZ);
+
+        // Duration calculation
+        $depart_time = new DateTime($flight['flight_depart_time']); 
+        $arrive_time = new DateTime($flight['flight_arrive_time']);
+        $interval = $depart_time->diff($arrive_time);
+
+        $hours = $interval->h + ($interval->d * 24);
+        $minutes = $interval->i;
+        $flight['flight_duration'] = sprintf('%dh %02dm', $hours, $minutes);
+    }
+    return $flights;
 }

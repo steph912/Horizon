@@ -27,6 +27,7 @@
             <?php foreach ($airports as $airport) { ?>
                 <option value="<?= $airport['city_name'] ?>, <?= $airport['airport_name'] ?> 
                 - <?= $airport['iata_code'] ?> | <?= $airport['country_name'] ?>">
+
             <?php } ?>
         </datalist>
 
@@ -61,6 +62,9 @@
 
         <button type="submit">Rechercher</button>
     </form>
+
+<a href="../controllers/home_controller.php">Retour</a>
+
 
     <script>
 
