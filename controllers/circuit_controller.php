@@ -4,6 +4,7 @@ session_start();
 
 require_once __DIR__.'/../models/circuit_model.php';
 
+// Traitement du formulaire de validation du circuit (étape résumé)
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['validate_circuit'])) {
     // Mets à jour la session avec les nouvelles valeurs du formulaire
     $_SESSION['circuit_name'] = $_POST['circuit_name'];
@@ -32,15 +33,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['validate_circuit'])) 
 }
 
 $cities = getAllCities();
-
-// Ajoute cette fonction dans circuit_model.php :
-function getAllAirports() {
-    global $db;
-    $sql = "SELECT * FROM airport";
-    $query = $db->prepare($sql);
-    $query->execute();
-    return $query->fetchAll(PDO::FETCH_ASSOC);
-}
 $airports = getAllAirports();
 
 // Regroupe les aéroports par city_id
@@ -49,6 +41,61 @@ foreach ($airports as $airport) {
     $city_id = $airport['city_id'];
     if (!isset($airports_by_city[$city_id])) $airports_by_city[$city_id] = [];
     $airports_by_city[$city_id][] = $airport;
+}
+
+
+// Génération de l'offre à l'étape "offers"
+if (isset($_GET['step']) && $_GET['step'] === 'offers') {
+    $sejours = $_SESSION['current_destination']['sejours'];
+    $offre = [
+        'vols' => [],
+        'hotels' => [],
+        'activities' => []
+    ];
+
+    // Conversion des noms de ville en city_id
+    $ville_depart_id = getCityIdByName($_SESSION['current_destination']['ville_depart'], $cities);
+    $ville_arrivee_id = getCityIdByName($_SESSION['current_destination']['destination_principale'], $cities);
+    $ville_retour_id = getCityIdByName($_SESSION['current_destination']['ville_retour'], $cities);
+
+    // Vols principaux
+    $offre['vols'][] = findFlight($ville_depart_id, $ville_arrivee_id, $_SESSION['current_destination']['date_depart']);
+
+    // Vols intermédiaires et retour
+    if (isset($sejours[1])) {
+        $ville2_id = getCityIdByName($sejours[1]['ville'], $cities);
+        $offre['vols'][] = findFlight($ville_arrivee_id, $ville2_id, $sejours[1]['date_arrivee']);
+        $offre['vols'][] = findFlight($ville2_id, $ville_depart_id, $_SESSION['current_destination']['date_retour']);
+    }
+
+    // Hôtels et activités pour chaque séjour (hors ville de retour)
+    foreach ($sejours as $i => $sejour) {
+        if ($i == count($sejours) - 1) continue; // ignore la ville de retour
+        $city_id = getCityIdByName($sejour['ville'], $cities);
+
+        // Hôtel
+        $hotel = $sejour['hotels'][0] ?? null;
+        if ($hotel && empty($hotel['aucun'])) {
+            $offre['hotels'][] = findHotel($city_id, $hotel['hebergement_type'], $hotel['etoiles']);
+        }
+
+        // Activités
+        if (!empty($sejour['activities'])) {
+            foreach ($sejour['activities'] as $theme_name) {
+                if ($theme_name !== "Aucune activité") {
+                    $theme_id = getThemeIdByName($theme_name);
+                    if ($theme_id) {
+                        $offre['activities'][] = findActivities($city_id, $theme_id);
+                    }
+                }
+            }
+        }
+    }
+
+    $_SESSION['offre_1'] = $offre;
+
+    require_once __DIR__."/../views/circuit_view.php";
+    exit;
 }
 
 require_once __DIR__."/../views/circuit_view.php";
