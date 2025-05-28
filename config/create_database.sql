@@ -23,7 +23,7 @@ CREATE TABLE IF NOT EXISTS users(
 CREATE TABLE country (
   country_id INT NOT NULL AUTO_INCREMENT,
   country_iso_code VARCHAR(10) DEFAULT NULL,
-  country_name VARCHAR(200) DEFAULT NULL,
+  country_name VARCHAR(200) NOT NULL,
   CONSTRAINT pk_country PRIMARY KEY (country_id)
 );
 
@@ -36,19 +36,39 @@ CREATE TABLE city (
 
 CREATE TABLE flight_company (
     flight_company_id INT PRIMARY KEY,
-    flight_company_name VARCHAR(255) NOT NULL
+    flight_company_name VARCHAR(255) NOT NULL UNIQUE
+);
+
+CREATE TABLE timezone (
+    timezone_id INT PRIMARY KEY AUTO_INCREMENT,
+    iata_code VARCHAR(3) NOT NULL UNIQUE,
+    timezone_name VARCHAR(50) NOT NULL -- 'Europe/Paris', 'America/New_York'
+);
+
+CREATE TABLE airport (
+    airport_id INT AUTO_INCREMENT PRIMARY KEY,
+    airport_name VARCHAR(255) NOT NULL,
+    city_id INT NOT NULL,
+    iata_code CHAR(3) NOT NULL UNIQUE, 
+    FOREIGN KEY (city_id) REFERENCES city(city_id)
 );
 
 CREATE TABLE flight (
     flight_id INT PRIMARY KEY,
     flight_depart_time DATETIME NOT NULL,
     flight_arrive_time DATETIME NOT NULL,
-    city_depart_id INT NOT NULL,
-    city_arrive_id INT NOT NULL,
+    airport_depart_id INT NOT NULL,
+    airport_arrive_id INT NOT NULL,
     flight_company_id INT NOT NULL,
     flight_availability BOOLEAN NOT NULL,
-    flight_capacity INT
+    flight_capacity INT,
+    flight_price INT,
+
+    FOREIGN KEY (airport_depart_id) REFERENCES airport(airport_id),
+    FOREIGN KEY (airport_arrive_id) REFERENCES airport(airport_id),
+    FOREIGN KEY (flight_company_id) REFERENCES flight_company(flight_company_id)
 );
+
 
 -- change name hotel_category -> hotel_rating
 -- hotel_price -> not sure if need to delete 
@@ -98,16 +118,14 @@ CREATE TABLE activities (
     activity_id INT PRIMARY KEY,
     activity_name VARCHAR(255) NOT NULL,
     city_id INT NOT NULL,
-    activity_availability BOOLEAN NOT NULL,
+    theme_id INT NOT NULL,
     activity_description VARCHAR(500),
     activity_capacity INT,
-    activity_start_time DATETIME,
-    activity_end_time DATETIME
-);
-
-CREATE TABLE activities_theme (
-    activity_id INT PRIMARY KEY,
-    theme_id VARCHAR(255) NOT NULL
+    start_time DATETIME,
+    end_time DATETIME, 
+    open_days SET('Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'),
+    is_reservable BOOLEAN DEFAULT FALSE,
+    activity_price INT,
 );
 
 CREATE TABLE theme (
