@@ -29,7 +29,7 @@ function findHotel($ville, $type, $etoiles) {
     $sql = "SELECT * FROM hotel 
             WHERE city_id = :ville 
               AND hotel_type = :type 
-              AND hotel_category = :etoiles";
+              AND hotel_rating = :etoiles";
     $query = $db->prepare($sql);
     $query->execute([
         ':ville' => $ville,

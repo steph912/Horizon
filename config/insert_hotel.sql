@@ -1,9 +1,4 @@
 USE horizon;
--- Countries
-INSERT INTO country (country_iso_code, country_name) VALUES
-('US', 'United States'),
-('FR', 'France'),
-('JP', 'Japan');
 
 INSERT INTO hotel (hotel_name, hotel_availability, hotel_type, hotel_capacity, hotel_rating, hotel_description, hotel_price, city_id) VALUES
 ('Skyline Hotel', TRUE, 'Luxury', 20, '4-star', 'Modern hotel in New York', 300, 413),

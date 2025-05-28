@@ -75,6 +75,10 @@ CREATE TABLE flight (
     flight_availability BOOLEAN NOT NULL,
     flight_capacity INT,
     flight_price INT NOT NULL,
+    city_depart_id INT NOT NULL,
+    city_arrive_id INT NOT NULL,
+    FOREIGN KEY (city_depart_id) REFERENCES city(city_id),
+    FOREIGN KEY (city_arrive_id) REFERENCES city(city_id),
     FOREIGN KEY (airport_depart_id) REFERENCES airport(airport_id),
     FOREIGN KEY (airport_arrive_id) REFERENCES airport(airport_id)
 );
