@@ -41,28 +41,28 @@ CREATE TABLE flight_company (
     flight_company_id INT PRIMARY KEY,
     flight_company_name VARCHAR(255) NOT NULL
 );
--- CREATE TABLE airport (
---     airport_id INT PRIMARY KEY, 
---     airport_name VARCHAR(255) NOT NULL,
---     iata_code VARCHAR(10) DEFAULT NULL,
---     city_id INT NOT NULL,
---     FOREIGN KEY (city_id) REFERENCES city(city_id)
--- );
+CREATE TABLE airport (
+     airport_id INT PRIMARY KEY, 
+     airport_name VARCHAR(255) NOT NULL,
+     iata_code VARCHAR(10) DEFAULT NULL,
+     city_id INT NOT NULL,
+     FOREIGN KEY (city_id) REFERENCES city(city_id)
+ );
 
 CREATE TABLE timezone (
     timezone_id INT PRIMARY KEY,
     timezone_name VARCHAR(50) NOT NULL UNIQUE -- 'Europe/Paris', 'America/New_York'
 );
 
-CREATE TABLE airport (
-    airport_id INT AUTO_INCREMENT PRIMARY KEY,
-    airport_name VARCHAR(255) NOT NULL,
-    city_id INT NOT NULL,
-    iata_code CHAR(3) NOT NULL UNIQUE, 
-    timezone_id INT NOT NULL,
-    FOREIGN KEY (timezone_id) REFERENCES timezone(timezone_id),
-    FOREIGN KEY (city_id) REFERENCES city(city_id)
-);
+--CREATE TABLE airport (
+--    airport_id INT AUTO_INCREMENT PRIMARY KEY,
+--    airport_name VARCHAR(255) NOT NULL,
+--    city_id INT NOT NULL,
+--    iata_code CHAR(3) NOT NULL UNIQUE, 
+--    timezone_id INT NOT NULL,
+--    FOREIGN KEY (timezone_id) REFERENCES timezone(timezone_id),
+--    FOREIGN KEY (city_id) REFERENCES city(city_id)
+--);
 CREATE TABLE flight (
     flight_id INT PRIMARY KEY,
     flight_depart_time DATETIME NOT NULL,
@@ -73,8 +73,12 @@ CREATE TABLE flight (
     flight_availability BOOLEAN NOT NULL,
     flight_capacity INT,
     flight_price INT NOT NULL,
+    city_depart_id INT NOT NULL,
+    city_arrive_id INT NOT NULL,
     FOREIGN KEY (airport_depart_id) REFERENCES airport(airport_id),
-    FOREIGN KEY (airport_arrive_id) REFERENCES airport(airport_id)
+    FOREIGN KEY (airport_arrive_id) REFERENCES airport(airport_id),
+    FOREIGN KEY (city_depart_id) REFERENCES city(city_id),
+    FOREIGN KEY (city_arrive_id) REFERENCES city(city_id)
 );
 
 -- change name hotel_category -> hotel_rating
@@ -105,12 +109,14 @@ CREATE TABLE room (
 
 CREATE TABLE booking (
     booking_id INT AUTO_INCREMENT PRIMARY KEY,
-    total_guests INT NOT NULL,
+    user_id INT NOT NULL,
     checkin_date DATE NOT NULL,
     checkout_date DATE NOT NULL,
-    total_amount INT NOT NULL
+    guests INT NOT NULL,
+    total_night INT NOT NULL,
+    total_amount DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id)
 );
-
 
 CREATE TABLE roombook(
     roombook_id INT AUTO_INCREMENT PRIMARY KEY,
