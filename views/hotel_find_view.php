@@ -6,13 +6,18 @@
     <link rel="stylesheet" href="../public/css/home.css">
   <link rel="stylesheet" href="../public/css/header.css">
   <link rel="stylesheet" href="../public/css/footer.css">
+  <link rel="stylesheet" href="../public/css/hotel_find.css">
 </head>
 <body>
     <?php require_once __DIR__ . '/header.php'; ?>
+
     <h1>Recherche d'hôtels</h1>
 
+<div class="main-container">
+    <div class="where-container">
+        <p>Où voulez-vous loger ?</p>
     <!-- pathway may need to be modified accordingly -->
-    <form action="hotel_results_controller.php" method="GET" onSubmit="return validateForm(this);">
+    <form class = "form-container" action="hotel_results_controller.php" method="GET" onSubmit="return validateForm(this);">
         <input list="hotel-list" name="keyword" placeholder="Mot-clé">
         <!-- showing a list of hotels for suggestions while user typing preferences -->
          <!-- handled with functions getAllHotels in hotel_model-->
@@ -29,14 +34,22 @@
                 <option value="<?= $city['city_name'] ?>">
             <?php }  ?>
         </datalist>
+            </div>
 
-        <label for="checkin">Check In</label>
-        <input name="checkin" id="checkin" type="date" required />
+            <div class="when-container">
+        <p>Quand et pendant combien de temps ?</p>
 
-        <label for="checkout">Check Out</label>
-        <input name="checkout" id="checkout" type="date" required />
+        <label for="checkin">Du :</label>
+        <input name="checkin" id="checkin" type="date" required/>
 
-        <label for="guests">Voyageurs</label>
+        <label for="checkout">Au :</label>
+        <input name="checkout" id="checkout" type="date" required/>
+    </div>
+
+        <div class = "who-container">
+        <p>Combien de personnes ?</p>
+        
+        <label for="guests">Nombre de voyageurs :</label>
         <select name="guests" id="guests" required>
             <option value="0">0</option>
             <option value="1">1</option>
@@ -50,17 +63,21 @@
             <option value="9">9</option>
             <option value="10">10</option>
         </select>
+            
+    </div>
+</div>
+</div>
 
-        <select name="sort">
+        <div class = "button">
+            <select name="sort">
             <option value="">-- Trier par --</option>
             <option value="prix_asc">Prix croissant</option>
             <option value="prix_desc">Prix décroissant</option>
             <option value="étoiles">Étoiles</option>
         </select>
-
         <button type="submit">Rechercher</button>
+        </div>
     </form>
-
     <!-- front-end to verify if number of guest and checkin checkout date are filled/checked -->
     <script>
 
