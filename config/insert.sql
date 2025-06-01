@@ -1276,7 +1276,7 @@ INSERT INTO room (hotel_id, total_room, room_occupancy, room_name, room_descript
 -- Vols d'aller retour pour les tests
 -- AUH to TIA (10-06-2025 -> 17-06-2025)
 -- DXB to EVN (12-06-2025 -> 19-06-2025)
--- SHJ to LAD (20-6-2025 -> 27-06-2025)-- Aller: AUH to TIA
+-- SHJ to LAD (20-6-2025 -> 27-06-2025)
 INSERT INTO flight (flight_id, flight_number, flight_depart_time, flight_arrive_time, airport_depart_id, airport_arrive_id, flight_company_id, flight_availability, flight_capacity, flight_price)
 VALUES 
 (1, 'ZT1001', '2025-06-10 08:00:00', '2025-06-10 13:30:00', 1, 5, 12, TRUE, 180, 550),
