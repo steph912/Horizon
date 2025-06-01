@@ -22,7 +22,7 @@ CREATE TABLE IF NOT EXISTS users(
 CREATE TABLE country (
   country_id INT NOT NULL AUTO_INCREMENT,
   country_iso_code VARCHAR(10) DEFAULT NULL,
-  country_name VARCHAR(200) DEFAULT NULL,
+  country_name VARCHAR(200) NOT NULL,
   CONSTRAINT pk_country PRIMARY KEY (country_id)
 );
 
@@ -69,6 +69,7 @@ CREATE TABLE flight (
     FOREIGN KEY (airport_arrive_id) REFERENCES airport(airport_id),
     FOREIGN KEY (flight_company_id) REFERENCES flight_company(flight_company_id)
 );
+
 
 -- change name hotel_category -> hotel_rating
 -- hotel_price -> not sure if need to delete 
