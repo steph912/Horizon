@@ -14,7 +14,7 @@
         <?php foreach ($flights as $flight): ?>
             <li class="flight">
                 <strong>Compagnie :</strong> <?= htmlspecialchars($flight['flight_company_name']) ?><br>
-                <strong>Vol ID :</strong> <?= $flight['flight_id'] ?><br>
+                <strong>Numéro du vol:</strong> <?= $flight['flight_number'] ?><br>
                 <strong>De :</strong> <?= htmlspecialchars($flight['depart_airport_name']) ?> (<?= $flight['depart_iata'] ?>)<br>
                 <strong>À :</strong> <?= htmlspecialchars($flight['arrive_airport_name']) ?> (<?= $flight['arrive_iata'] ?>)<br>
                 <strong>Départ :</strong> <?= $flight['flight_depart_time'] ?><br>

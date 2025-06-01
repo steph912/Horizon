@@ -94,6 +94,7 @@ function getFlightById(int $flightId) {
     $sql = "
         SELECT 
             f.flight_id,
+            f.flight_number,
             f.flight_depart_time,
             f.flight_arrive_time,
             f.flight_price,

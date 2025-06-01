@@ -39,6 +39,7 @@ CREATE TABLE airport (
 
 CREATE TABLE flight (
     flight_id INT PRIMARY KEY,
+    flight_number VARCHAR(6) UNIQUE NOT NULL,
     flight_depart_time DATETIME NOT NULL,
     flight_arrive_time DATETIME NOT NULL,
     airport_depart_id INT NOT NULL,
@@ -53,8 +54,35 @@ CREATE TABLE flight (
     FOREIGN KEY (flight_company_id) REFERENCES flight_company(flight_company_id)
 );
 
-insert into flight (flight_id, flight_number, flight_depart_time, flight_arrive_time, airport_depart_id, airport_arrive_id, flight_company_id, flight_availability, flight_capacity, flight_price) 
-values (1000, 'CX8055', '2025-06-01 10:00:00', '2025-06-01 15:00:00', 304, 134, 55, true, 342, 3381);
-insert into flight (flight_id, flight_number, flight_depart_time, flight_arrive_time, airport_depart_id, airport_arrive_id, flight_company_id, flight_availability, flight_capacity, flight_price) 
-values (1001, 'CX8055', '2025-06-05 17:00:00', '2025-06-05 22:00:00', 134, 304, 55, true, 342, 3381);
 
+-- Aller: AUH to TIA
+INSERT INTO flight (flight_id, flight_number, flight_depart_time, flight_arrive_time, airport_depart_id, airport_arrive_id, flight_company_id, flight_availability, flight_capacity, flight_price)
+VALUES (2001, 'ZT1001', '2025-06-10 08:00:00', '2025-06-10 13:30:00', 1, 5, 12, TRUE, 180, 550);
+
+-- Retour: TIA to AUH
+INSERT INTO flight (flight_id, flight_number, flight_depart_time, flight_arrive_time, airport_depart_id, airport_arrive_id, flight_company_id, flight_availability, flight_capacity, flight_price)
+VALUES (2002, 'ZT1002', '2025-06-17 14:00:00', '2025-06-17 21:30:00', 5, 1, 12, TRUE, 180, 550);
+-- Aller: DXB to EVN
+INSERT INTO flight (flight_id, flight_number, flight_depart_time, flight_arrive_time, airport_depart_id, airport_arrive_id, flight_company_id, flight_availability, flight_capacity, flight_price)
+VALUES (2003, 'DE2023', '2025-06-12 05:30:00', '2025-06-12 09:10:00', 2, 6, 18, TRUE, 200, 470);
+
+-- Retour: EVN to DXB
+INSERT INTO flight (flight_id, flight_number, flight_depart_time, flight_arrive_time, airport_depart_id, airport_arrive_id, flight_company_id, flight_availability, flight_capacity, flight_price)
+VALUES (2004, 'DE2024', '2025-06-19 11:00:00', '2025-06-19 14:45:00', 6, 2, 18, TRUE, 200, 470);
+
+-- Aller: SHJ to LAD
+INSERT INTO flight (flight_id, flight_number, flight_depart_time, flight_arrive_time, airport_depart_id, airport_arrive_id, flight_company_id, flight_availability, flight_capacity, flight_price)
+VALUES (2005, 'SL3021', '2025-06-20 22:00:00', '2025-06-21 04:30:00', 4, 7, 22, TRUE, 150, 720);
+
+-- Retour: LAD to SHJ
+INSERT INTO flight (flight_id, flight_number, flight_depart_time, flight_arrive_time, airport_depart_id, airport_arrive_id, flight_company_id, flight_availability, flight_capacity, flight_price)
+VALUES (2006, 'SL3022', '2025-06-27 10:00:00', '2025-06-27 18:00:00', 7, 4, 22, TRUE, 150, 720);
+
+INSERT INTO timezone (iata_code, timezone_name) VALUES 
+('AUH', 'Asia/Dubai'),
+('DXB', 'Asia/Dubai'),
+('SHJ', 'Asia/Dubai'),
+('DWC', 'Asia/Dubai'),
+('TIA', 'Europe/Tirane'),
+('EVN', 'Asia/Yerevan'),
+('LAD', 'Africa/Luanda');
