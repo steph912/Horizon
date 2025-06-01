@@ -35,15 +35,15 @@ function getRoombookingSubquery(){
 
 function searchHotels($keyword, $place, $sort, $checkin, $checkout, $guests) {
     global $db;
-
     $sql = "
-        SELECT DISTINCT hotel.*
-        FROM hotel
-        JOIN city ON hotel.city_id = city.city_id
-        JOIN room ON hotel.hotel_id = room.hotel_id
-        WHERE hotel.hotel_availability = TRUE
+    SELECT DISTINCT hotel.*
+    FROM hotel
+    JOIN city ON hotel.city_id = city.city_id
+    JOIN room ON hotel.hotel_id = room.hotel_id
+    WHERE hotel.hotel_availability = TRUE
     ";
 
+    // une liste vide pour stocker les queries en fonction de filtres
     $params = [];
 
     if (!empty($keyword)) {
@@ -51,6 +51,7 @@ function searchHotels($keyword, $place, $sort, $checkin, $checkout, $guests) {
         $params[':keyword'] = '%' . $keyword . '%';
     }
 
+    //conversion du nom de ville en minuscules strtolower pour une comparaison case insensitive
     if (!empty($place)) {
         $sql .= " AND LOWER(city.city_name) LIKE :place";
         $params[':place'] = strtolower($place) . '%';
@@ -58,27 +59,28 @@ function searchHotels($keyword, $place, $sort, $checkin, $checkout, $guests) {
 
     if (!empty($checkin) && !empty($checkout)) {
         $sql .= "
-            AND EXISTS (
-                SELECT 1
-                FROM room
-                WHERE room.hotel_id = hotel.hotel_id
-                AND room.room_id NOT IN (
-                    SELECT roombook.room_id
-                    FROM roombook
-                    JOIN booking ON roombook.booking_id = booking.booking_id
-                    WHERE NOT (
-                        booking.checkout_date <= :checkin OR
-                        booking.checkin_date >= :checkout
+        AND EXISTS (
+            -- vérifie qu'il existe au moins une chambre non réservée entre les dates de checkin et checkout
+            SELECT 1
+            FROM room
+            WHERE room.hotel_id = hotel.hotel_id
+            AND room.room_id NOT IN (
+                 -- exclut les chambres déjà réservées pendant la période spécifiée
+                SELECT roombook.room_id
+                FROM roombook
+                JOIN booking ON roombook.booking_id = booking.booking_id
+                WHERE NOT (
+                    -- condition pour détecter les chevauchements de réservation :
+                    booking.checkout_date <= :checkin OR
+                    booking.checkin_date >= :checkout
                 )
             )
-            )
-
+        )
         ";
         $params[':checkin'] = $checkin;
         $params[':checkout'] = $checkout;
     }
 
-    // Guest capacity filter
     if (!empty($guests)) {
         $sql .= " AND hotel.hotel_capacity >= :guests";
         $params[':guests'] = $guests;
@@ -94,7 +96,6 @@ function searchHotels($keyword, $place, $sort, $checkin, $checkout, $guests) {
 
     $query = $db->prepare($sql);
     $query->execute($params);
-
     return $query->fetchAll(PDO::FETCH_ASSOC);
 }
 
