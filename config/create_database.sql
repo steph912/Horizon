@@ -100,12 +100,14 @@ CREATE TABLE room (
 
 CREATE TABLE booking (
     booking_id INT AUTO_INCREMENT PRIMARY KEY,
-    total_guests INT NOT NULL,
+    user_id INT NOT NULL,
     checkin_date DATE NOT NULL,
     checkout_date DATE NOT NULL,
-    total_amount INT NOT NULL
+    guests INT NOT NULL,
+    total_night INT NOT NULL,
+    total_amount DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id)
 );
-
 
 CREATE TABLE roombook(
     roombook_id INT AUTO_INCREMENT PRIMARY KEY,

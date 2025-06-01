@@ -18,7 +18,7 @@
 
     <div class="accueil-content">
       <div class="accueil-logo-container">
-        <img src="../public/images/Horizon_logo_blanc.png" alt="Logo Horizon" class="accueil-logo">
+        <img src="../public/images/Horizon_logo_noir.png" alt="Logo Horizon" class="accueil-logo">
       </div>
       <h1 class="accueil-title">Bienvenue dans votre espace entreprise</h1>
       <p class="accueil-subtitle">Proposez des offres uniques pour séduire les voyageurs en quête de nouvelles aventures.</p>

@@ -2,4 +2,4 @@
 
 session_destroy();
 
-header('Location: ../views/user_connection_view.php');
+header('Location: ../controllers/user_connection_controller.php');
