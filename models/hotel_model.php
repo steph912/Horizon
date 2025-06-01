@@ -54,25 +54,25 @@ function searchHotels($keyword, $place, $sort, $checkin, $checkout, $guests){
         $params[':place'] = $place . '%'; 
     }
 
-    if (!empty($checkin) && !empty($checkout)) {
-        $getbookingSubquery = getRoombookingSubquery();
+    // if (!empty($checkin) && !empty($checkout)) {
+    //     $getbookingSubquery = getRoombookingSubquery();
 
-        $sql .= "
-            AND hotel.hotel_id IN (
-                SELECT room.hotel_id
-                FROM room
-                LEFT JOIN (
-                    $getbookingSubquery
-                ) AS booked ON booked.room_id = room.room_id
-                GROUP BY room.hotel_id
-                HAVING SUM((room.total_room - IFNULL(booked.count, 0)) * room.room_occupancy) >= :guests
-            )
-        ";
+    //     $sql .= "
+    //         AND hotel.hotel_id IN (
+    //             SELECT room.hotel_id
+    //             FROM room
+    //             LEFT JOIN (
+    //                 $getbookingSubquery
+    //             ) AS booked ON booked.room_id = room.room_id
+    //             GROUP BY room.hotel_id
+    //             HAVING SUM((room.total_room - IFNULL(booked.count, 0)) * room.room_occupancy) >= :guests
+    //         )
+    //     ";
         
-        $params[':checkinDate'] = $checkin;
-        $params[':checkoutDate'] = $checkout;
-        $params[':guests'] = $guests;
-    }
+    //     $params[':checkinDate'] = $checkin;
+    //     $params[':checkoutDate'] = $checkout;
+    //     $params[':guests'] = $guests;
+    // }
 
     //ORDER BY
     $sorts = [

@@ -13,11 +13,10 @@
 <?php require_once __DIR__ . '/header.php'; ?>
 <?php include __DIR__ . '/infoUser_section.php' ?>
 
-<h1>Détails de l'hotel</h1>
+<h1><?= $hotel['hotel_name'] ?></h1>
 
 <div class = "main-container">
 <?php if ($hotel) { ?>
-    <h2><?= $hotel['hotel_name'] ?></h2>
     <p>Description : <?= $hotel['hotel_description'] ?></p>
     <p>Ville : <?= ($hotel['city_name']) ?></p>
     <p>Prix : <?= $hotel['hotel_price'] ?> €</p>
@@ -27,7 +26,8 @@
 <?php } ;?>
 </div>
 
-<a href="room_check_controller.php?id=<?= $hotel['hotel_id'] ?>">Choisir cet hôtel</a>
+    <div class = "button"> <a href="room_check_controller.php?id=<?= $hotel['hotel_id'] ?>">Choisir cet hôtel</a> 
+    </div>
 <?php require_once __DIR__ . '/footer.php'; ?>
 </body>
 </html>

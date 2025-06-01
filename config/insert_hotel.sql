@@ -9,6 +9,8 @@ INSERT INTO hotel (hotel_name, hotel_availability, hotel_type, hotel_capacity, h
 ('Skyline Hotel', TRUE, 'Luxury', 20, '4-star', 'Modern hotel in New York', 300, 413),
 ('Oceanview Inn', TRUE, 'Boutique', 15, '3-star', 'Cozy hotel near the beach', 220, 415),
 ('Eiffel Comfort', TRUE, 'Business', 25, '5-star', 'Hotel with Eiffel Tower view', 350, 147),
+('Eiffel Comfort 2', TRUE, 'Business', 25, '2-star', 'Hotel with Eiffel 2', 200, 147),
+('Eiffel Comfort 3', TRUE, 'Business', 25, '4-star', 'Hotel with Eiffel 3', 300, 147),
 ('Tokyo Grand Stay', TRUE, 'Luxury', 30, '4-star', 'Comfort and tradition in Tokyo', 280, 226),
 ('Kyoto Zen Retreat', TRUE, 'Boutique', 10, '3-star', 'Peaceful stay in old Kyoto', 200, 472),
 ('Hotel Rome', TRUE, 'Hôtels', 20, '2 étoiles', 'Meilleur Hotel de Rome', 100, 213);
