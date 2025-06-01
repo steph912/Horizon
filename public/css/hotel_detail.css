@@ -1,0 +1,11 @@
+h1 {
+    background-color: #e1b09a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.main-container {
+    background-color: #e1b09a;
+    min-height: 50vh;
+}

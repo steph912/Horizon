@@ -7,11 +7,15 @@
     <link rel="stylesheet" href="../public/css/home.css">
   <link rel="stylesheet" href="../public/css/header.css">
   <link rel="stylesheet" href="../public/css/footer.css">
+  <link rel="stylesheet" href="../public/css/hotel_detail.css">
 </head>
 <body>
 <?php require_once __DIR__ . '/header.php'; ?>
 <?php include __DIR__ . '/infoUser_section.php' ?>
 
+<h1>Détails de l'hotel</h1>
+
+<div class = "main-container">
 <?php if ($hotel) { ?>
     <h2><?= $hotel['hotel_name'] ?></h2>
     <p>Description : <?= $hotel['hotel_description'] ?></p>
@@ -21,7 +25,7 @@
 <?php } else {?>
     <p>Détails non disponibles pour cet hôtel.</p>
 <?php } ;?>
-</br>
+</div>
 
 <a href="room_check_controller.php?id=<?= $hotel['hotel_id'] ?>">Choisir cet hôtel</a>
 <?php require_once __DIR__ . '/footer.php'; ?>
