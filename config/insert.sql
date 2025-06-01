@@ -1,7 +1,5 @@
 USE horizon;
 
-INSERT INTO `users` (`id`, `email`, `password`) VALUES (NULL, 'test@gmail.com', 'test');
-
 -- Insert data into country
 INSERT INTO country (country_iso_code, country_name) VALUES
 ('AE', 'United Arab Emirates'),

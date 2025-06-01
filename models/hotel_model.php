@@ -33,94 +33,71 @@ function getRoombookingSubquery(){
     ";
 }
 
-function searchHotels($keyword, $place, $sort, $checkin, $checkout, $guests){
+function searchHotels($keyword, $place, $sort, $checkin, $checkout, $guests) {
     global $db;
-    $sql = "SELECT hotel.*
-            FROM hotel
-            JOIN city ON hotel.city_id = city.city_id
-            WHERE 1=1"; //query reste true même s'il n'y a pas de filtres -> afficher tout (?) 
-            //à voir s'il faut mettre une limite pour la liste s'il affiche tout
 
-    // une liste vide pour stocker les queries en fonction de filtres
+    $sql = "
+        SELECT DISTINCT hotel.*
+        FROM hotel
+        JOIN city ON hotel.city_id = city.city_id
+        JOIN room ON hotel.hotel_id = room.hotel_id
+        WHERE hotel.hotel_availability = TRUE
+    ";
+
     $params = [];
 
     if (!empty($keyword)) {
         $sql .= " AND (hotel.hotel_name LIKE :keyword OR hotel.hotel_description LIKE :keyword)";
-        $params[':keyword'] = '%' . $keyword . '%';  
+        $params[':keyword'] = '%' . $keyword . '%';
     }
 
     if (!empty($place)) {
-    $sql .= " AND LOWER(city.city_name) LIKE :place";
-    $params[':place'] = strtolower($place) . '%';
-}
-
-
-    // if (!empty($checkin) && !empty($checkout)) {
-    //     $getbookingSubquery = getRoombookingSubquery();
-
-    //     $sql .= "
-    //         AND hotel.hotel_id IN (
-    //             SELECT room.hotel_id
-    //             FROM room
-    //             LEFT JOIN (
-    //                 $getbookingSubquery
-    //             ) AS booked ON booked.room_id = room.room_id
-    //             GROUP BY room.hotel_id
-    //             HAVING SUM((room.total_room - IFNULL(booked.count, 0)) * room.room_occupancy) >= :guests
-    //         )
-    //     ";
-        
-    //     $params[':checkinDate'] = $checkin;
-    //     $params[':checkoutDate'] = $checkout;
-    //     $params[':guests'] = $guests;
-    // }
-if (!empty($checkin) && !empty($checkout) && !empty($guests)) {
-    //     $sql .= "
-    //   AND hotel.hotel_id IN (
-    //         SELECT available_rooms.hotel_id
-    //         FROM (
-    //             SELECT r.hotel_id, 
-    //                    SUM((r.total_room - IFNULL(b.booked_count, 0)) * r.room_occupancy) AS available_capacity
-    //             FROM room r
-    //             LEFT JOIN (
-    //                 SELECT roombook.room_id, COUNT(*) AS booked_count
-    //                 FROM roombook
-    //                 JOIN booking ON roombook.booking_id = booking.booking_id
-    //                 WHERE NOT (
-    //                     booking.checkout_date <= :checkinDate
-    //                     OR booking.checkin_date >= :checkoutDate
-    //                 )
-    //                 GROUP BY roombook.room_id
-    //             ) AS b ON b.room_id = r.room_id
-    //             GROUP BY r.hotel_id
-    //         ) AS available_rooms
-    //         WHERE available_rooms.available_capacity >= :guests
-    //     )";
-
-    //     $params[':checkinDate'] = $checkin;
-    //     $params[':checkoutDate'] = $checkout;
-    //     $params[':guests'] = $guests;
+        $sql .= " AND LOWER(city.city_name) LIKE :place";
+        $params[':place'] = strtolower($place) . '%';
     }
-    //ORDER BY
+
+    if (!empty($checkin) && !empty($checkout)) {
+        $sql .= "
+            AND EXISTS (
+                SELECT 1
+                FROM room
+                WHERE room.hotel_id = hotel.hotel_id
+                AND room.room_id NOT IN (
+                    SELECT roombook.room_id
+                    FROM roombook
+                    JOIN booking ON roombook.booking_id = booking.booking_id
+                    WHERE NOT (
+                        booking.checkout_date <= :checkin OR
+                        booking.checkin_date >= :checkout
+                )
+            )
+            )
+
+        ";
+        $params[':checkin'] = $checkin;
+        $params[':checkout'] = $checkout;
+    }
+
+    // Guest capacity filter
+    if (!empty($guests)) {
+        $sql .= " AND hotel.hotel_capacity >= :guests";
+        $params[':guests'] = $guests;
+    }
+
     $sorts = [
-        'prix_asc'   => 'hotel.hotel_price ASC',
-        'prix_desc'  => 'hotel.hotel_price DESC',
-        'étoiles'    => 'hotel.hotel_rating DESC',
+        'prix_asc'  => 'hotel.hotel_price ASC',
+        'prix_desc' => 'hotel.hotel_price DESC',
+        'étoiles'   => 'hotel.hotel_rating DESC',
     ];
 
-    if (isset($sorts[$sort])) {
-        $sql .= " ORDER BY " . $sorts[$sort];
-    } else {
-        $sql .= " ORDER BY hotel.hotel_price ASC";  
-    }
+    $sql .= " ORDER BY " . ($sorts[$sort] ?? 'hotel.hotel_price ASC');
 
-    echo $sql;
-    print_r($params);
     $query = $db->prepare($sql);
     $query->execute($params);
-    var_dump($query->rowCount());
+
     return $query->fetchAll(PDO::FETCH_ASSOC);
 }
+
 
 function getHotelById($id){
     global $db; 

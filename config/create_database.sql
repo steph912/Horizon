@@ -94,8 +94,6 @@ CREATE TABLE hotel (
     FOREIGN KEY (city_id) REFERENCES city(city_id)
 );
 
-DROP TABLE hotel;
-
 CREATE TABLE room (
    room_id INT AUTO_INCREMENT PRIMARY KEY,
    hotel_id INT NOT NULL,
