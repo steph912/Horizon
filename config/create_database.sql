@@ -55,6 +55,7 @@ CREATE TABLE airport (
 
 CREATE TABLE flight (
     flight_id INT PRIMARY KEY,
+    flight_number VARCHAR(6) UNIQUE NOT NULL,
     flight_depart_time DATETIME NOT NULL,
     flight_arrive_time DATETIME NOT NULL,
     airport_depart_id INT NOT NULL,
@@ -82,7 +83,9 @@ CREATE TABLE hotel (
     hotel_rating VARCHAR(255),
     hotel_description VARCHAR(500),
     hotel_price INT NOT NULL,
-    city_id INT NOT NULL
+    city_id INT NOT NULL, 
+    FOREIGN KEY (city_id) REFERENCES city(city_id)
+
 );
 
 CREATE TABLE room (
