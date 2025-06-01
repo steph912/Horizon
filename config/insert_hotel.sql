@@ -13,6 +13,12 @@ INSERT INTO hotel (hotel_name, hotel_availability, hotel_type, hotel_capacity, h
 ('Kyoto Zen Retreat', TRUE, 'Boutique', 10, '3-star', 'Peaceful stay in old Kyoto', 200, 472),
 ('Hotel Rome', TRUE, 'Hôtels', TRUE, '2 étoiles', 'Meilleur Hotel de Rome', 100, 213);
 
+
+INSERT INTO hotel (hotel_name, hotel_availability, hotel_type, hotel_capacity, hotel_rating, hotel_description, hotel_price, city_id) VALUES
+('Eiffel Comfort', TRUE, 'Business', 25, '5-star', 'Hotel with Eiffel Tower view', 350, 147),
+('Eiffel Comfort', TRUE, 'Business', 25, '2-star', 'Hotel with Eiffel Tower view blabla', 350, 147);
+
+
 -- Standard and Family for each hotel
 -- Rooms with hotel_id included (hotel_id from 1 to 5 for your 5 hotels)
 INSERT INTO room (hotel_id, total_room, room_occupancy, room_name, room_description, room_price) VALUES
