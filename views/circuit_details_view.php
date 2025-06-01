@@ -36,14 +36,14 @@
         <?php if (!empty($details['hotels'])): ?>
             <table>
                 <tr>
-                    <th>Nom</th><th>Ville</th><th>Type</th><th>Catégorie</th><th>Description</th><th>Prix</th><th>Disponibilité</th>
+                    <th>Nom</th><th>Ville</th><th>Type</th><th>Classement</th><th>Description</th><th>Prix</th><th>Disponibilité</th>
                 </tr>
                 <?php foreach ($details['hotels'] as $hotel): ?>
                     <tr>
                         <td><?= htmlspecialchars($hotel['hotel_name']) ?></td>
                         <td><?= htmlspecialchars($hotel['city_name']) ?></td>
                         <td><?= htmlspecialchars($hotel['hotel_type']) ?></td>
-                        <td><?= htmlspecialchars($hotel['hotel_category']) ?></td>
+                        <td><?= htmlspecialchars($hotel['hotel_rating']) ?> <?php echo "étoiles" ?></td>
                         <td><?= htmlspecialchars($hotel['hotel_description']) ?></td>
                         <td><?= htmlspecialchars($hotel['hotel_price']) ?> €</td>
                         <td><?= $hotel['hotel_availability'] ? 'Disponible' : 'Indisponible' ?></td>
