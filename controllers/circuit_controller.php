@@ -78,6 +78,8 @@ if (isset($_GET['step']) && $_GET['step'] === 'offers') {
         if ($hotel && empty($hotel['aucun'])) {
             $offre['hotels'][] = findHotel($city_id, $hotel['hebergement_type'], $hotel['etoiles']);
         }
+        echo " aaaaaaaaaaaaaaaaa";
+        var_dump($offre['hotels']); // Pour déboguer, à supprimer en production
 
         // Activités
         if (!empty($sejour['activities'])) {
@@ -98,4 +100,4 @@ if (isset($_GET['step']) && $_GET['step'] === 'offers') {
     exit;
 }
 
-require_once __DIR__."/../views/circuit_view.php";
+ require_once __DIR__."/../views/circuit_view.php";

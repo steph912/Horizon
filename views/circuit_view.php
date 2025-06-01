@@ -649,7 +649,7 @@ $currentIndex = array_search($step, $steps);
 <!-- Formulaire de l'hôtel -->
 <?php elseif ($step === 'hotel'): ?>
 <h2>Étape 3 : Choisissez vos hôtels pour chaque ville</h2>
-<form method="post">
+<form method="POST">
     <?php
     // On affiche la destination principale
     $sejours = $_SESSION['current_destination']['sejours'];
@@ -668,7 +668,7 @@ $currentIndex = array_search($step, $steps);
                 <?= !empty($_POST['hotels'][$index]['aucun']) ? 'disabled' : 'required' ?>>
                 <option value="Auberge de jeunesse">Auberge de jeunesse</option> <!-- Chambres privées, dortoirs -->
                 <option value="Location de vacances">Location de vacances</option> <!-- Appartements, studios, maisons, cottages, village vacances, gîtes -->
-                <option value="Hôtels">Hôtels</option> <!-- Appart'hôtels, motels -->
+                <option value="Hotel">Hôtels</option> <!-- Appart'hôtels, motels -->
                 <option value="Camping">Camping</option> <!-- Mobilhomes, chalets, maisons, tentes -->
                 <option value="Hébergements insolites">Hébergements insolites</option> <!-- Manoirs, Tours ou Bateaux -->
             </select>
@@ -771,11 +771,18 @@ $currentIndex = array_search($step, $steps);
     <h4>Hébergements et activités :</h4>
     <?php
     $sejours = $_SESSION['current_destination']['sejours'];
-    for ($index = 0; $index < count($sejours) - 1; $index++):
+    for ($index = 0; $index < count($sejours) -1 ; $index++):
         $sejour = $sejours[$index];
-        $hotel = !empty($sejour['hotels'][0]) ? $sejour['hotels'][0] : [];
         $activities = !empty($sejour['activities']) ? $sejour['activities'] : [];
+        echo '<pre>';
+var_dump($sejour);
+var_dump($sejour['hotels'] ?? 'Pas de clé hotels');
+echo '</pre>';
+        $hotel = !empty($sejour['hotels'][0]) ? $sejour['hotels'][0] : [];
+        echo "hhhhhhhhhhhhhhhhhhhhhhhhhhh";
+var_dump($hotel);
     ?>
+   
         <fieldset>
             <legend><?= ($sejour['ville']) ?> (du <?= ($sejour['date_arrivee']) ?> au <?= ($sejour['date_depart']) ?>)</legend>
             <label>
@@ -806,7 +813,7 @@ $currentIndex = array_search($step, $steps);
             foreach ($allActivities as $act):
             ?>
                 <label>
-                    <input type="checkbox" name="activities[<?= $index ?>][]" value="<?= $act ?>" <?= in_array($act, $activities) ? 'checked' : '' ?>>
+                    <input type="checkbox" name="activities[<?= $index ?>][]" value="<?= $act ?>" <?= in_array( $act, $activities) ? 'checked' : '' ?>>
                     <?= $act ?>
                 </label>
             <?php endforeach; ?>
@@ -821,7 +828,7 @@ $currentIndex = array_search($step, $steps);
 <?php elseif ($step === 'offers'): ?>
 <h2>Voici vos offres de circuit</h2>
 
-<?php if (!empty($offre['vols']) || !empty($offre['hotels']) || !empty($offre['activities'])): ?>
+<?php if (!empty($offre['vols']) && !empty($offre['hotels']) && !empty($offre['activities'])): ?>
     <div id="offres-list">
         <a href="./circuit_details_controller.php">Offre n°1</a>
     </div>

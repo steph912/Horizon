@@ -22,14 +22,14 @@ if ($offre) {
         }
     }
     // Détails des hôtels
-    foreach ($offre['hotels'] as $hotels) {
-        foreach ((array)$hotels as $hotel) {
-            if (!empty($hotel['hotel_id'])) {
-                $hotel['city_name'] = getCityNameById($hotel['city_id']);
-                $details['hotels'][] = $hotel;
-            }
+foreach ($offre['hotels'] as $hotels) {
+    foreach ((array)$hotels as $hotel) {
+        if (!empty($hotel['hotel_id'])) {
+            $hotel['city_name'] = getCityNameById($hotel['city_id']);
+            $details['hotels'][] = $hotel;
         }
     }
+}
     // Détails des activités
     foreach ($offre['activities'] as $activities) {
         foreach ((array)$activities as $activity) {
@@ -41,5 +41,7 @@ if ($offre) {
         }
     }
 }
+
+var_dump($details); // Pour déboguer, à supprimer en production
 
 require_once __DIR__ . '/../views/circuit_details_view.php';

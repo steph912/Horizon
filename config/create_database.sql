@@ -95,7 +95,8 @@ CREATE TABLE hotel (
     hotel_rating VARCHAR(255),
     hotel_description VARCHAR(500),
     hotel_price INT NOT NULL,
-    city_id INT NOT NULL
+    city_id INT NOT NULL 
+    FOREIGN KEY (city_id) REFERENCES city(city_id)
 );
 
 CREATE TABLE room (
