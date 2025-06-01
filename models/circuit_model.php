@@ -24,15 +24,15 @@ function findFlight($ville_depart, $ville_arrivee, $date_depart) {
     return $query->fetchAll();
 }
 
-function findHotel($city_id, $type, $etoiles) {
+function findHotel($ville, $type, $etoiles) {
     global $db;
     $sql = "SELECT * FROM hotel 
-            WHERE city_id = :city_id
+            WHERE city_id = :ville 
               AND hotel_type = :type 
               AND hotel_rating = :etoiles";
     $query = $db->prepare($sql);
     $query->execute([
-        ':city_id' => $city_id,
+        ':ville' => $ville,
         ':type' => $type,
         ':etoiles' => $etoiles
     ]);
