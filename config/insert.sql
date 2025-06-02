@@ -1302,7 +1302,6 @@ INSERT INTO timezone (iata_code, timezone_name) VALUES
 INSERT INTO flight (flight_id, flight_depart_time, flight_arrive_time, city_depart_id, city_arrive_id, flight_company_id, flight_availability, flight_capacity,  flight_price, airport_depart_id, airport_arrive_id)
 VALUES
 (1, '2025-06-02 08:00:00', '2025-06-02 10:30:00', 147, 136, 1, TRUE, 150, 135, 149, 138), -- Paris CDG -> Madrid Barajas
-(2, '2025-06-05 08:00:00', '2025-06-05 10:30:00', 136, 147, 1, TRUE, 150, 135, 138, 149), -- Paris CDG -> Madrid Barajas
 (3, '2025-06-05 14:00:00', '2025-06-05 16:30:00', 136, 213, 2, TRUE, 150, 122, 138, 218), -- Madrid Barajas -> Rome Fiumicino
 (4, '2025-06-08 14:00:00', '2025-06-08 16:30:00', 213, 147, 3, TRUE, 300, 99, 218, 149); -- Rome Fiumicino -> Paris CDG
 

@@ -50,7 +50,6 @@ CREATE TABLE airport (
     airport_name VARCHAR(255) NOT NULL,
     iata_code CHAR(3) NOT NULL UNIQUE, 
     city_id INT NOT NULL,
-
     FOREIGN KEY (city_id) REFERENCES city(city_id)
 );
 
@@ -105,7 +104,6 @@ CREATE TABLE hotel (
     hotel_description VARCHAR(500),
     hotel_price INT NOT NULL,
     city_id INT NOT NULL,
-
     FOREIGN KEY (city_id) REFERENCES city(city_id)
 );
 
@@ -138,7 +136,6 @@ CREATE TABLE roombook(
     FOREIGN KEY (room_id) REFERENCES room(room_id),
     FOREIGN KEY (booking_id) REFERENCES booking(booking_id)
 );
-
 
 CREATE TABLE activity_type (
     activity_type_id INT PRIMARY KEY AUTO_INCREMENT,
