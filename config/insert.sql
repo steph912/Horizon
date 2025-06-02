@@ -1271,8 +1271,7 @@ INSERT INTO room (hotel_id, total_room, room_occupancy, room_name, room_descript
 (11, 6, 2, 'Chambre Sakura', 'Décor floral avec tatami', 260),
 (11, 3, 3, 'Suite Sakura Deluxe', 'Avec bain japonais privé', 340),
 (12, 8, 2, 'Chambre Urbaine', 'Style moderne en plein centre', 230),
-(12, 4, 1, 'Mini Chambre', 'Parfait pour courts séjours', 170);
-INSERT INTO room (hotel_id, total_room, room_occupancy, room_name, room_description, room_price) VALUES
+(12, 4, 1, 'Mini Chambre', 'Parfait pour courts séjours', 170),
 (13, 4, 1, 'Mini Chambre', 'Parfait pour courts séjours', 170);
 
 
@@ -1296,15 +1295,19 @@ INSERT INTO timezone (iata_code, timezone_name) VALUES
 ('DWC', 'Asia/Dubai'),
 ('TIA', 'Europe/Tirane'),
 ('EVN', 'Asia/Yerevan'),
-('LAD', 'Africa/Luanda');
+('LAD', 'Africa/Luanda'),
+('MAD', 'Europe/Madrid'),
+('FCO', 'Europe/Rome'),
+('CDG', 'Europe/Paris');
+
 
 --INSERT CIRCUIT
-INSERT INTO flight (flight_id, flight_depart_time, flight_arrive_time, city_depart_id, city_arrive_id, flight_company_id, flight_availability, flight_capacity,  flight_price, airport_depart_id, airport_arrive_id)
+INSERT INTO flight (flight_id, flight_number, flight_depart_time, flight_arrive_time, city_depart_id, city_arrive_id, flight_company_id, flight_availability, flight_capacity,  flight_price, airport_depart_id, airport_arrive_id)
 VALUES
-(1, '2025-06-02 08:00:00', '2025-06-02 10:30:00', 147, 136, 1, TRUE, 150, 135, 149, 138), -- Paris CDG -> Madrid Barajas
-(2, '2025-06-05 08:00:00', '2025-06-05 10:30:00', 136, 147, 1, TRUE, 150, 135, 138, 149), -- Paris CDG -> Madrid Barajas
-(3, '2025-06-05 14:00:00', '2025-06-05 16:30:00', 136, 213, 2, TRUE, 150, 122, 138, 218), -- Madrid Barajas -> Rome Fiumicino
-(4, '2025-06-08 14:00:00', '2025-06-08 16:30:00', 213, 147, 3, TRUE, 300, 99, 218, 149); -- Rome Fiumicino -> Paris CDG
+(1, 'AF1001', '2025-06-02 08:00:00', '2025-06-02 10:30:00', 147, 136, 1, TRUE, 150, 135, 149, 138), -- Paris CDG -> Madrid Barajas  
+(2, 'AF1002', '2025-06-05 08:00:00', '2025-06-05 10:30:00', 136, 147, 1, TRUE, 150, 135, 138, 149), -- Madrid Barajas -> Paris CDG  
+(3, 'AF1003', '2025-06-05 14:00:00', '2025-06-05 16:30:00', 136, 213, 2, TRUE, 150, 122, 138, 218), -- Madrid Barajas -> Rome Fiumicino  
+(4, 'AF1004', '2025-06-08 14:00:00', '2025-06-08 16:30:00', 213, 147, 3, TRUE, 300, 99, 218, 149);  -- Rome Fiumicino -> Paris CDG
 
 INSERT INTO activity_type (activity_type_id, type_name)
 VALUES

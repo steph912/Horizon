@@ -74,6 +74,7 @@ CREATE TABLE airport (
 -- VOLS POUR CIRCUIT
 CREATE TABLE flight (
     flight_id INT PRIMARY KEY,
+    flight_number VARCHAR(6) UNIQUE NOT NULL,
     flight_depart_time DATETIME NOT NULL,
     flight_arrive_time DATETIME NOT NULL,
     airport_depart_id INT NOT NULL,
@@ -84,6 +85,7 @@ CREATE TABLE flight (
     flight_price INT NOT NULL,
     city_depart_id INT NOT NULL,
     city_arrive_id INT NOT NULL,
+    
     FOREIGN KEY (city_depart_id) REFERENCES city(city_id),
     FOREIGN KEY (city_arrive_id) REFERENCES city(city_id),
     FOREIGN KEY (airport_depart_id) REFERENCES airport(airport_id),
