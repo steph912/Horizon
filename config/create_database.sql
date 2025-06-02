@@ -141,12 +141,6 @@ CREATE TABLE roombook(
     FOREIGN KEY (booking_id) REFERENCES booking(booking_id)
 );
 
-
-CREATE TABLE activity_type (
-    activity_type_id INT PRIMARY KEY AUTO_INCREMENT,
-    type_name VARCHAR(50) NOT NULL  -- 'Free', 'Tour', 'Attraction'
-);
-
 CREATE TABLE theme (
     theme_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     theme_name VARCHAR(255) NOT NULL

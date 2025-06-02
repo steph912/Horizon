@@ -1309,12 +1309,6 @@ VALUES
 (3, 'AF1003', '2025-06-05 14:00:00', '2025-06-05 16:30:00', 136, 213, 2, TRUE, 150, 122, 138, 218), -- Madrid Barajas -> Rome Fiumicino  
 (4, 'AF1004', '2025-06-08 14:00:00', '2025-06-08 16:30:00', 213, 147, 3, TRUE, 300, 99, 218, 149);  -- Rome Fiumicino -> Paris CDG
 
-INSERT INTO activity_type (activity_type_id, type_name)
-VALUES
-(1, 'Visite'),
-(2, 'Tour'),
-(3, 'Excursion');
-
 INSERT INTO theme (theme_id, theme_name)
 VALUES 
 (1, 'Culture'),
