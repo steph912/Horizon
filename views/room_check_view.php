@@ -31,7 +31,7 @@
             <?php if (!empty($rooms)) { ?>
             <h3>Choisir une chambre</h3>
             <hr>
-            <form action="room_book_controller.php" method="POST">
+            <form action="room_book_controller.php" method="POST" >
                 <?php foreach ($rooms as $room) { ?>
                 <div class="room">
                     <h4><?= htmlspecialchars($room['room_name'] ?? 'Chambre sans nom') ?></h4>
@@ -75,6 +75,38 @@
         function selection(id) {
             document.getElementById('roomselected').classList.remove('hidden');
         }
+
+        const guests = <?= $guests ?>;
+        const roomIds = [<?php foreach ($rooms as $room) {echo $room['room_id'] . ',';} ?>];
+        const occupancy = {
+            <?php foreach ($rooms as $room) { ?>
+            <?= $room['room_id'] ?> : <?= $room['room_occupancy'] ?>,
+            <?php } ?>
+        };
+        document.querySelector('form[action="room_book_controller.php"]').addEventListener('submit', e => {
+            let total = 0;
+            let selected = false;
+            for(let i = 0; i < roomIds.length; i ++){
+                let id = roomIds[i];
+            let select = document.querySelector('[name="room' + id + '"]');
+                let count = Number(select.value);
+                if (count > 0) {
+                    selected = true; 
+                    total += count * occupancy[id];
+                }
+            }
+
+            if (!selected || total < guests) {
+                alert(!selected ? "Sélectionnez une chambre" : "Chambres insuffisantes pour tous les voyageurs");
+                e.preventDefault();
+            }
+        });
+
+        const checkinDate = <?= $_SESSION['checkin_date'] ?>;
+        const checkoutDate = <?= $_SESSION['checkout_date'] ?>;
+
+        
+        
     </script>
     <?php require_once __DIR__ . '/footer.php'; ?>
 </body>

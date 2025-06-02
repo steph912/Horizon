@@ -98,12 +98,17 @@
             var guests = form.guests.value;
 
             if (!checkin || !checkout) {
-                alert("choisissez une date.");
+                alert("Choisissez une date");
+                return false;
+            }
+
+            if (checkin > checkout) {
+                alert("Veuillez entrer les dates valides");
                 return false;
             }
 
             if (guests == 0) {
-                alert("choisissez le nombre de voyageurs.");
+                alert("Choisissez le nombre de voyageurs.");
                 return false;
             }
 
