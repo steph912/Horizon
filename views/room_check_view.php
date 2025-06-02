@@ -8,53 +8,12 @@
     <link rel="stylesheet" href="../public/css/home.css">
   <link rel="stylesheet" href="../public/css/header.css">
   <link rel="stylesheet" href="../public/css/footer.css">
-    <style>
-        .container {
-            display: flex;
-            gap: 20px;
-        }
-        .sidebar, .main {
-            background: white;
-            padding: 20px;
-            border-radius: 8px;
-        }
-        .sidebar {
-            flex: 1;
-        }
-        .main {
-            flex: 2;
-        }
-        h4 {
-            margin: 10px 0 5px;
-        }
-        hr {
-            margin: 15px 0;
-        }
-        button, select {
-            width: 100%;
-            padding: 10px;
-        }
-        .hidden {
-            display: none;
-        }
-        .room {
-            margin-bottom: 20px;
-        }
-        .row {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        .col {
-            flex: 1;
-            min-width: 100px;
-        }
-    </style>
+  <link rel="stylesheet" href="../public/css/room_check.css">
 </head>
 
 <body>
 <?php require_once __DIR__ . '/header.php'; ?>
-    <div class="container">
+    <div class="main-container">
         <div class="sidebar">
             <h3>Your Reservation</h3>
             <hr>
