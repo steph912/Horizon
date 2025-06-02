@@ -48,14 +48,32 @@ CREATE TABLE timezone (
 CREATE TABLE airport (
     airport_id INT AUTO_INCREMENT PRIMARY KEY,
     airport_name VARCHAR(255) NOT NULL,
-    city_id INT NOT NULL,
     iata_code CHAR(3) NOT NULL UNIQUE, 
+    city_id INT NOT NULL,
+
     FOREIGN KEY (city_id) REFERENCES city(city_id)
 );
 
+-- CREATE TABLE flight (
+--     flight_id INT PRIMARY KEY,
+--     flight_number VARCHAR(6) UNIQUE NOT NULL,
+--     flight_depart_time DATETIME NOT NULL,
+--     flight_arrive_time DATETIME NOT NULL,
+--     airport_depart_id INT NOT NULL,
+--     airport_arrive_id INT NOT NULL,
+--     flight_company_id INT NOT NULL,
+--     flight_availability BOOLEAN NOT NULL,
+--     flight_capacity INT,
+--     flight_price INT,
+
+--     FOREIGN KEY (airport_depart_id) REFERENCES airport(airport_id),
+--     FOREIGN KEY (airport_arrive_id) REFERENCES airport(airport_id),
+--     FOREIGN KEY (flight_company_id) REFERENCES flight_company(flight_company_id)
+-- );
+
+-- VOLS POUR CIRCUIT
 CREATE TABLE flight (
     flight_id INT PRIMARY KEY,
-    flight_number VARCHAR(6) UNIQUE NOT NULL,
     flight_depart_time DATETIME NOT NULL,
     flight_arrive_time DATETIME NOT NULL,
     airport_depart_id INT NOT NULL,
@@ -63,12 +81,15 @@ CREATE TABLE flight (
     flight_company_id INT NOT NULL,
     flight_availability BOOLEAN NOT NULL,
     flight_capacity INT,
-    flight_price INT,
-
+    flight_price INT NOT NULL,
+    city_depart_id INT NOT NULL,
+    city_arrive_id INT NOT NULL,
+    FOREIGN KEY (city_depart_id) REFERENCES city(city_id),
+    FOREIGN KEY (city_arrive_id) REFERENCES city(city_id),
     FOREIGN KEY (airport_depart_id) REFERENCES airport(airport_id),
-    FOREIGN KEY (airport_arrive_id) REFERENCES airport(airport_id),
-    FOREIGN KEY (flight_company_id) REFERENCES flight_company(flight_company_id)
+    FOREIGN KEY (airport_arrive_id) REFERENCES airport(airport_id)
 );
+
 
 
 -- change name hotel_category -> hotel_rating
@@ -79,7 +100,7 @@ CREATE TABLE hotel (
     hotel_name VARCHAR(255) NOT NULL,
     hotel_availability BOOLEAN NOT NULL,
     hotel_type VARCHAR(255) NOT NULL,
-    hotel_capacity INT,
+    hotel_capacity INT NOT NULL,
     hotel_rating VARCHAR(255),
     hotel_description VARCHAR(500),
     hotel_price INT NOT NULL,

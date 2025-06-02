@@ -10,7 +10,6 @@
             <li><a href="./flight_find_controller.php">Vols</a></li>
             <li><a href="#activité">Activités</a></li>
             <li><a href="./circuit_controller.php">Circuits</a></li>
-            <li><a href="#custom">Créer ton voyage</a></li>
        
         <?php if (isset($_SESSION['user'])): ?>
             <li class="has-menu">

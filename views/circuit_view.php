@@ -156,9 +156,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Circuit</title>
-    <link rel="stylesheet" href="../public/css/home.css">
-  <link rel="stylesheet" href="../public/css/header.css">
-  <link rel="stylesheet" href="../public/css/footer.css">
 </head>
 
 <style>
@@ -349,7 +346,7 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
-// Gestion des activités : désactive les autres si "Aucune activité" est cochée (étape activité)
+// Gestion des activités : désactive les autres si "Aucune activité" est coché (étape activité)
 document.addEventListener('DOMContentLoaded', function() {
     // Vérifie qu'on est bien sur l'étape "activity"
     if (window.location.search.includes('step=activity')) {
@@ -529,7 +526,6 @@ window.CITIES = <?= json_encode(array_column($cities, 'city_id', 'city_name')) ?
 </script>
 
 <body>
-<?php require_once __DIR__ . '/header.php'; ?>
 <?php
 // Liste des étapes pour la barre de progression
 $steps = ['name', 'city', 'hotel', 'activity','summary', 'offers'];
@@ -827,7 +823,7 @@ $currentIndex = array_search($step, $steps);
 
 <?php if (!empty($offre['vols']) || !empty($offre['hotels']) || !empty($offre['activities'])): ?>
     <div id="offres-list">
-        <a href="views/circuit_details_view.php">Offre n°1</a>
+        <a href="./circuit_details_controller.php">Offre n°1</a>
     </div>
 <?php else: ?>
     <p>Aucune offre trouvée pour votre circuit.</p>
@@ -835,6 +831,5 @@ $currentIndex = array_search($step, $steps);
 <br>
 <a href="?step=summary" class="btn-retour">Retour au résumé</a>
 <?php endif; ?>
-<?php require_once __DIR__ . '/footer.php'; ?>
 </body>
 </html>

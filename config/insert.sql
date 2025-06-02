@@ -1233,9 +1233,9 @@ INSERT INTO flight_company (flight_company_id, flight_company_name) VALUES
 
 -- Les hôtels à Paris, New York et Tokyo
 INSERT INTO hotel (hotel_id, hotel_name, hotel_availability, hotel_type, hotel_capacity, hotel_rating, hotel_description, hotel_price, city_id) VALUES
-(1, 'Eiffel 1', TRUE, 'Affaires', 25, '5 étoiles', 'Hôtel avec vue sur la Tour Eiffel 1', 350, 147),
-(2, 'Eiffel 2', TRUE, 'Appartement', 25, '4 étoiles', 'Hôtel avec vue sur la Tour Eiffel 2', 350, 147),
-(3, 'Eiffel 3', TRUE, 'Chambre', 25, '3 étoiles', 'Hôtel avec vue sur la Tour Eiffel', 350, 147),
+(1, 'Eiffel 1', TRUE, 'Affaires', 25, '5', 'Hôtel avec vue sur la Tour Eiffel 1', 350, 147),
+(2, 'Eiffel 2', TRUE, 'Appartement', 25, '4', 'Hôtel avec vue sur la Tour Eiffel 2', 350, 147),
+(3, 'Eiffel 3', TRUE, 'Chambre', 25, '3', 'Hôtel avec vue sur la Tour Eiffel', 350, 147),
 (4, 'Eiffel Confort', TRUE, 'Affaires', 25, '2 étoiles', 'Hôtel confortable avec vue sur la Tour Eiffel', 350, 147),
 (5, 'Hôtel Skyline', TRUE, 'Luxe', 20, '4 étoiles', 'Hôtel moderne au cœur de New York', 300, 413),
 (6, 'Auberge Océan', TRUE, 'Boutique', 15, '3 étoiles', 'Hôtel cosy près de la plage', 220, 413),
@@ -1244,7 +1244,8 @@ INSERT INTO hotel (hotel_id, hotel_name, hotel_availability, hotel_type, hotel_c
 (9, 'Tokyo Grand Séjour', TRUE, 'Luxe', 30, '4 étoiles', 'Confort et tradition au cœur de Tokyo', 280, 226),
 (10, 'Retraite Zen Kyoto', TRUE, 'Boutique', 10, '3 étoiles', 'Séjour paisible dans le vieux Kyoto', 200, 226),
 (11, 'Hôtel Sakura', TRUE, 'Ryokan moderne', 12, '5 étoiles', 'Expérience japonaise avec confort moderne', 330, 226),
-(12, 'Shibuya City Hôtel', TRUE, 'Urbain', 20, '4 étoiles', 'Hôtel branché au centre de Shibuya', 270, 226);
+(12, 'Shibuya City Hôtel', TRUE, 'Urbain', 20, '4 étoiles', 'Hôtel branché au centre de Shibuya', 270, 226),
+(13, 'Hotel Rome', TRUE, 'Hôtels', 20, '2', 'Meilleur Hotel de Rome', 100, 213);
 
 INSERT INTO room (hotel_id, total_room, room_occupancy, room_name, room_description, room_price) VALUES
 (1, 10, 2, 'Chambre Deluxe', 'Chambre avec vue sur la Tour Eiffel', 180),
@@ -1271,20 +1272,22 @@ INSERT INTO room (hotel_id, total_room, room_occupancy, room_name, room_descript
 (11, 3, 3, 'Suite Sakura Deluxe', 'Avec bain japonais privé', 340),
 (12, 8, 2, 'Chambre Urbaine', 'Style moderne en plein centre', 230),
 (12, 4, 1, 'Mini Chambre', 'Parfait pour courts séjours', 170);
+INSERT INTO room (hotel_id, total_room, room_occupancy, room_name, room_description, room_price) VALUES
+(13, 4, 1, 'Mini Chambre', 'Parfait pour courts séjours', 170);
 
 
--- Vols d'aller retour pour les tests
+-- Vols d'aller retour pour les tests VOLS 
 -- AUH to TIA (10-06-2025 -> 17-06-2025)
 -- DXB to EVN (12-06-2025 -> 19-06-2025)
 -- SHJ to LAD (20-6-2025 -> 27-06-2025)
-INSERT INTO flight (flight_id, flight_number, flight_depart_time, flight_arrive_time, airport_depart_id, airport_arrive_id, flight_company_id, flight_availability, flight_capacity, flight_price)
-VALUES 
-(1, 'ZT1001', '2025-06-10 08:00:00', '2025-06-10 13:30:00', 1, 5, 12, TRUE, 180, 550),
-(2, 'ZT1002', '2025-06-17 14:00:00', '2025-06-17 21:30:00', 5, 1, 12, TRUE, 180, 550),
-(3, 'DE2023', '2025-06-12 05:30:00', '2025-06-12 09:10:00', 2, 6, 18, TRUE, 200, 470),
-(4, 'DE2024', '2025-06-19 11:00:00', '2025-06-19 14:45:00', 6, 2, 18, TRUE, 200, 470),
-(5, 'SL3021', '2025-06-20 22:00:00', '2025-06-21 04:30:00', 4, 7, 22, TRUE, 150, 720),
-(6, 'SL3022', '2025-06-27 10:00:00', '2025-06-27 18:00:00', 7, 4, 22, TRUE, 150, 720);
+-- INSERT INTO flight (flight_id, flight_number, flight_depart_time, flight_arrive_time, airport_depart_id, airport_arrive_id, flight_company_id, flight_availability, flight_capacity, flight_price)
+-- VALUES 
+-- (1, 'ZT1001', '2025-06-10 08:00:00', '2025-06-10 13:30:00', 1, 5, 12, TRUE, 180, 550),
+-- (2, 'ZT1002', '2025-06-17 14:00:00', '2025-06-17 21:30:00', 5, 1, 12, TRUE, 180, 550),
+-- (3, 'DE2023', '2025-06-12 05:30:00', '2025-06-12 09:10:00', 2, 6, 18, TRUE, 200, 470),
+-- (4, 'DE2024', '2025-06-19 11:00:00', '2025-06-19 14:45:00', 6, 2, 18, TRUE, 200, 470),
+-- (5, 'SL3021', '2025-06-20 22:00:00', '2025-06-21 04:30:00', 4, 7, 22, TRUE, 150, 720),
+-- (6, 'SL3022', '2025-06-27 10:00:00', '2025-06-27 18:00:00', 7, 4, 22, TRUE, 150, 720);
 
 INSERT INTO timezone (iata_code, timezone_name) VALUES 
 ('AUH', 'Asia/Dubai'),
@@ -1295,7 +1298,33 @@ INSERT INTO timezone (iata_code, timezone_name) VALUES
 ('EVN', 'Asia/Yerevan'),
 ('LAD', 'Africa/Luanda');
 
+--INSERT CIRCUIT
+INSERT INTO flight (flight_id, flight_depart_time, flight_arrive_time, city_depart_id, city_arrive_id, flight_company_id, flight_availability, flight_capacity,  flight_price, airport_depart_id, airport_arrive_id)
+VALUES
+(1, '2025-06-02 08:00:00', '2025-06-02 10:30:00', 147, 136, 1, TRUE, 150, 135, 149, 138), -- Paris CDG -> Madrid Barajas
+(2, '2025-06-05 08:00:00', '2025-06-05 10:30:00', 136, 147, 1, TRUE, 150, 135, 138, 149), -- Paris CDG -> Madrid Barajas
+(3, '2025-06-05 14:00:00', '2025-06-05 16:30:00', 136, 213, 2, TRUE, 150, 122, 138, 218), -- Madrid Barajas -> Rome Fiumicino
+(4, '2025-06-08 14:00:00', '2025-06-08 16:30:00', 213, 147, 3, TRUE, 300, 99, 218, 149); -- Rome Fiumicino -> Paris CDG
 
+INSERT INTO activity_type (activity_type_id, type_name)
+VALUES
+(1, 'Visite'),
+(2, 'Tour'),
+(3, 'Excursion');
 
+INSERT INTO theme (theme_id, theme_name)
+VALUES 
+(1, 'Culture'),
+(2, 'Aventure'),
+(3, 'Gastronomie'),
+(4, 'Détente'),
+(5, 'Sport');
 
+INSERT INTO activity (activity_id, activity_name, city_id, description, capacity, start_time, end_time, is_reservable, price, theme_id, availability) 
+VALUES 
+(1, 'Rome Tour', 213, 'Tour de Rome en 9h.', 20, '2025-05-29 09:00:00', '2025-05-29 18:00:00', TRUE, 15, 1, TRUE);
 
+-- Insert data into activities_theme
+INSERT INTO activity_theme (activity_id, theme_id)
+VALUES
+(1, 1);
