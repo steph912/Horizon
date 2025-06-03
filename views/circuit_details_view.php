@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <title>Détail de l'offre</title>
+    <link rel="stylesheet" href="../public/css/home.css">
+  <link rel="stylesheet" href="../public/css/header.css">
+  <link rel="stylesheet" href="../public/css/footer.css">
     <style>
         table { border-collapse: collapse; width: 100%; margin-bottom: 20px; }
         th, td { border: 1px solid #ccc; padding: 6px 10px; }
@@ -10,6 +13,8 @@
     </style>
 </head>
 <body>
+<?php require_once __DIR__ . '/header.php'; ?>
+
     <h2>Détail de l'offre n°1</h2>
 
         <h3>Vols</h3>
@@ -72,5 +77,7 @@
         <?php else: ?><div>Aucune activité trouvée.</div><?php endif; ?>
 
     <a href="./circuit_controller.php?step=offers">Retour aux offres</a>
+<?php require_once __DIR__ . '/footer.php'; ?>
+
 </body>
 </html>
