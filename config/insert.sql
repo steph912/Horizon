@@ -1171,3 +1171,8 @@ VALUES
 INSERT INTO activity_theme (activity_id, theme_id)
 VALUES
 (1, 1);
+
+INSERT INTO `flight` (`flight_id`, `flight_depart_time`, `flight_arrive_time`, `airport_depart_id`, `airport_arrive_id`, `flight_company_id`, `flight_availability`, `flight_capacity`, `flight_price`, `city_depart_id`, `city_arrive_id`) VALUES ('', '2025-06-08 10:33:07', '2025-06-08 11:33:07', '149', '138', '1', '1', '200', '200', '147', '136');
+INSERT INTO `flight` (`flight_id`, `flight_depart_time`, `flight_arrive_time`, `airport_depart_id`, `airport_arrive_id`, `flight_company_id`, `flight_availability`, `flight_capacity`, `flight_price`, `city_depart_id`, `city_arrive_id`) VALUES (NULL, '2025-06-10 10:47:33', '2025-06-10 11:47:33', '138', '218', '1', '1', '200', '200', '136', '213');
+
+INSERT INTO `flight` (`flight_id`, `flight_depart_time`, `flight_arrive_time`, `airport_depart_id`, `airport_arrive_id`, `flight_company_id`, `flight_availability`, `flight_capacity`, `flight_price`, `city_depart_id`, `city_arrive_id`) VALUES (NULL, '2025-06-12 10:49:53', '2025-06-12 11:49:53', '218', '149', '1', '1', '200', '200', '213', '147');

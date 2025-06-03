@@ -14,25 +14,32 @@ require_once '../models/circuit_model.php';
 $user_id = $_SESSION['user']['id'] ?? null;
 
 $circuit_name = $_SESSION['circuit_name'] ?? '';
+$person = $_SESSION['circuit_participant'] ?? '';
+
 
 // Retourne ID circuit avec lastinsertID()
 $circuit_id = insertCircuit( $circuit_name);
 
 $step = 0;
+// echo json_encode($_SESSION, JSON_PRETTY_PRINT);
 
-foreach ($_SESSION['offre_1'] as $vols) {
-    foreach ((array)$vols as $vol) {
-        echo json_encode($vol, JSON_PRETTY_PRINT);
-        $activity_id = $vol['activity_id'] ?? null;
-        $booking_id = $vol['booking_id'] ?? null;
-        $flight_id = $vol['flight_id'] ?? null;
-        echo "aaaaaaaaaaaaa";
-        echo $flight_id;
-        $step = $vol['step'] ?? 0; 
-        insertCircuitDetails($circuit_id, $user_id, $activity_id, $booking_id, $flight_id, $step);
-        $step++;
-    }
-}
+echo json_encode($_SESSION["current_destination"], JSON_PRETTY_PRINT);
+
+$circuit = $_SESSION['current_destination'] ?? [];
+
+
+
+// foreach ($_SESSION['offre_1'] as $vols) {
+//     foreach ((array)$vols as $vol) {
+//         $activity_id = $vol['activity_id'] ?? null;
+//         $booking_id = $vol['booking_id'] ?? null;
+//         $flight_id = $vol['flight_id'] ?? null;
+
+//         $step = $vol['step'] ?? 0; 
+//         insertCircuitDetails($circuit_id, $user_id, $activity_id, $booking_id, $flight_id, $step);
+//         $step++;
+//     }
+// }
 
 
 

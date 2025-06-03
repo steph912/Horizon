@@ -66,7 +66,7 @@ CREATE TABLE timezone (
 -- );
 
 CREATE TABLE flight (
-    flight_id INT PRIMARY KEY,
+    flight_id INT PRIMARY KEY AUTO_INCREMENT,
     flight_depart_time DATETIME NOT NULL,
     flight_arrive_time DATETIME NOT NULL,
     airport_depart_id INT NOT NULL,
@@ -86,6 +86,7 @@ CREATE TABLE flight (
 -- change name hotel_category -> hotel_rating
 -- hotel_price -> not sure if need to delete 
 -- hotel_capacity -> verify with rooms -> make sure can host enough guests
+
 CREATE TABLE hotel (
     hotel_id INT AUTO_INCREMENT PRIMARY KEY,
     hotel_name VARCHAR(255) NOT NULL,
@@ -95,7 +96,7 @@ CREATE TABLE hotel (
     hotel_rating VARCHAR(255),
     hotel_description VARCHAR(500),
     hotel_price INT NOT NULL,
-    city_id INT NOT NULL 
+    city_id INT NOT NULL,
     FOREIGN KEY (city_id) REFERENCES city(city_id)
 );
 
@@ -165,12 +166,11 @@ CREATE TABLE activity_theme (
 CREATE TABLE circuit(
     circuit_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     circuit_name VARCHAR(100) NOT NULL,
-    person INT NOT NULL,
-    city_start_id INT NOT NULL,
-    city_end_id INT NOT NULL,
-)
+    person INT NOT NULL
 
-DROP TABLE IF EXISTS circuit_relation;
+);
+
+ 
 CREATE TABLE circuit_relation(
     circuit_relation_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     circuit_id INT NOT NULL,
@@ -184,4 +184,4 @@ CREATE TABLE circuit_relation(
     FOREIGN KEY (booking_id) REFERENCES booking(booking_id),
     FOREIGN KEY (flight_id) REFERENCES flight(flight_id),
     FOREIGN KEY (user_id) REFERENCES users(id)
-)
+);
