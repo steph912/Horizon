@@ -242,49 +242,48 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     .circuit-container {
-    background-color: #DDA180;
-    min-height: 59vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-}
+        background-color: #DDA180;
+        min-height: 59vh;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
 
-.circuit-name {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-top: 40px;
-}
+    .circuit-name {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 40px;
+    }
 
-.circuit-name form {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 40px;
-}
+    .circuit-name form {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+    }
 
-.circuit-name input[type="text"],
-.circuit-name input[type="number"] {
-    background-color: #d3e2ff;
-    border: 2px solid #222;
-    border-radius: 18px;
-    padding: 18px 32px;
-    font-size: 1.1rem;
-    margin: 0 30px;
-    width: 320px;
-    text-align: center;
-    box-shadow: 0 2px 8px #0001;
-    transition: border 0.2s;
-}
+    .circuit-name input[type="text"],
+    .circuit-name input[type="number"] {
+        background-color: #d3e2ff;
+        border: 2px solid #222;
+        border-radius: 18px;
+        padding: 18px 32px;
+        font-size: 1.1rem;
+        margin: 0 30px;
+        width: 320px;
+        text-align: center;
+        box-shadow: 0 2px 8px #0001;
+        transition: border 0.2s;
+    }
 
-.circuit-name button[type="submit"],
-.action-container button[type="submit"],
-form button[type="submit"],
-.validate-button button[type="submit"],
-button[type="submit"].main-btn {
-    background-color: #28a745;
-        color:rgb(0, 0, 0);
+    .circuit-name button[type="submit"],
+    .action-container button[type="submit"],
+    form button[type="submit"],
+    .validate-button button[type="submit"],
+    button[type="submit"].main-btn {
+        background-color: #28a745;
+        color: rgb(0, 0, 0);
         border: 2px solid #222;
         border-radius: 18px;
         padding: 18px 60px;
@@ -296,16 +295,16 @@ button[type="submit"].main-btn {
         transition: background 0.2s, border 0.2s, color 0.2s;
         display: inline-block;
         height: 10px;
-        line-height: 12px;
-}
+        line-height: 5px;
+    }
 
-h1 {
-    background-color: #DDA180;
-    display: flex;
-    justify-content: center;
-    overflow: hidden;
-    margin-top: 0px;
-}
+    h1 {
+        background-color: #DDA180;
+        display: flex;
+        justify-content: center;
+        overflow: hidden;
+        margin-top: 0px;
+    }
 
     .depart-container,
     .firstdestination-container,
@@ -327,48 +326,55 @@ h1 {
 
     .summary-container {
         display: flex;
-        justify-content:space-between;
+        justify-content: space-between;
     }
 
     .city-date-container {
-        margin-left:80px;
-        align-items:center;
-        background:#fff;
+        background:rgb(226, 217, 118);
+        margin-left: 80px;
+        align-items: center;
+        border background:black;
+        border: 2px solid #222;
         border-radius: 8px;
     }
 
     .desti-inter-container {
-        background:#fff;
+        background:rgb(226, 217, 118);
+        border background:black;
+        border: 2px solid #222;
         border-radius: 8px;
     }
 
     .hebergement-activity-container {
-        margin-right:80px;
-        background:#fff;
+        background:rgb(226, 217, 118);
+        margin-right: 80px;
+        border background:black;
+        border: 2px solid #222;
         border-radius: 8px;
     }
 
     .validate-button {
-        display:flex;
-        justify-content:center;
-        margin-top:5px;
+        display: flex;
+        justify-content: center;
+        margin-top: 5px;
     }
 
     h4 {
-        display:flex;
-        justify-content:center;
+        display: flex;
+        justify-content: center;
     }
 
     .form-btn-row {
         display: flex;
         justify-content: center;
+        align-items: center;
         gap: 30px;
         margin-top: 30px;
     }
 
-    .btn-retour {
-        background-color: #fff;
-        color:rgb(0, 0, 0);
+    .form-btn-row button[type="submit"] {
+        background-color: #28a745;
+        color: rgb(0, 0, 0);
         border: 2px solid #222;
         border-radius: 18px;
         padding: 18px 60px;
@@ -380,11 +386,47 @@ h1 {
         transition: background 0.2s, border 0.2s, color 0.2s;
         display: inline-block;
         height: 10px;
-        line-height: 12px;
+        line-height: 5px;
     }
 
-    .action-container{
+    .form-btn-row .btn-retour {
+        min-width: 180px;
+        font-size: 1.1rem;
+        border-radius: 18px;
+        border: 2px solid #222;
+        box-shadow: 0 2px 8px #0001;
+        transition: background 0.2s, border 0.2s, color 0.2s;
+        display: inline-block;
+        height: 48px;
+        line-height: 48px;
+        vertical-align: middle;
+    }
+
+    .form-btn-row button[type="submit"] {
+        background-color: #28a745;
+        color: #000;
+        cursor: pointer;
+    }
+
+    .form-btn-row .btn-retour {
+        background-color: #fff;
+        color: #000;
+        cursor: pointer;
+        text-align: center;
+        text-decoration: none;
+    }
+
+    .desti-inter-container2 {
         display:flex;
+        justify-content:center;
+        flex-direction:column;
+        max-width: 300px;
+        margin: 0 auto;  
+    }
+
+    .offre-container {
+        display:flex;
+        justify-content:center;
     }
 </style>
 
@@ -734,14 +776,15 @@ $currentIndex = array_search($step, $steps);
         <!-- Formulaire du nom du circuit -->
         <?php if ($step === 'name'): ?>
         <h1>Étape 1 : Donnez un nom à votre circuit</h1>
-        <div class ="circuit-name">
-        <form method="post">
-            <div style="display:flex; gap:60px;">
-            <input type="text" name="circuit_name" placeholder="Entrez un nom pour votre circuit" required>
-            <input type="number" name="circuit_participant" placeholder="Entrez le nombre de participants" required>
-            </div>
-            <button type="submit">Valider</button>
-        </form>
+        <div class="circuit-name">
+            <form method="post">
+                <div style="display:flex; gap:60px;">
+                    <input type="text" name="circuit_name" placeholder="Entrez un nom pour votre circuit" required>
+                    <input type="number" name="circuit_participant" placeholder="Entrez le nombre de participants"
+                        required>
+                </div>
+                <button type="submit">Valider</button>
+            </form>
         </div>
 
     </div>
@@ -803,22 +846,23 @@ $currentIndex = array_search($step, $steps);
                 </label><br><br>
             </div>
     </div>
-    <h4>Destinations intermédiaires :</h4>
-    <div id="destinations_intermediaires">
-        <?php
+    <div class="desti-inter-container2">
+        <h4>Destinations intermédiaires :</h4>
+        <div id="destinations_intermediaires">
+            <?php
         $destinations_intermediaires = $_POST['destinations_intermediaires'] ?? [];
         ?>
-        <?php foreach ($destinations_intermediaires as $i => $d): ?>
-        <div>
-            <label>Destination
-                <?= $i+1 ?> :
-                <input type="text" name="destinations_intermediaires[<?= $i ?>][ville]" list="city-list" required
-                    value="<?= ($d['ville']) ?>">
-            </label>
-            <label>Date :
-                <select name="destinations_intermediaires[<?= $i ?>][date]" required>
-                    <option value="">Choisir une date</option>
-                    <?php
+            <?php foreach ($destinations_intermediaires as $i => $d): ?>
+            <div>
+                <label>Destination
+                    <?= $i+1 ?> :
+                    <input type="text" name="destinations_intermediaires[<?= $i ?>][ville]" list="city-list" required
+                        value="<?= ($d['ville']) ?>">
+                </label>
+                <label>Date :
+                    <select name="destinations_intermediaires[<?= $i ?>][date]" required>
+                        <option value="">Choisir une date</option>
+                        <?php
                         if ($date_start && $date_end) {
                             $period = new DatePeriod($date_start, new DateInterval('P1D'), (clone $date_end)->modify('+1 day'));
                             foreach ($period as $dt) {
@@ -832,20 +876,20 @@ $currentIndex = array_search($step, $steps);
                             }
                         }
                         ?>
-                </select>
-            </label>
-            <button type="submit" name="remove_intermediaire" value="<?= $i ?>">Supprimer</button>
-        </div>
+                    </select>
+                </label>
+                <button type="submit" name="remove_intermediaire" value="<?= $i ?>">Supprimer</button>
         <?php endforeach; ?>
     </div>
-    <button type="submit" name="add_intermediaire" value="1">Ajouter une destination intermédiaire</button><br><br>
-    <div class = "action-container">
-    <button type="submit">Suivant</button>
-    <div class="form-btn-row">
-    <a href="?step=name" class="btn-retour">Retour</a>
-    </div>
+    <button type="submit" name="add_intermediaire" value="1">Ajouter une destination intermédiaire</button>
 </div>
+    <div class="form-btn-row">
+        <button type="submit">Suivant</button>
+        <a href="?step=name" class="btn-retour">Retour</a>
     </form>
+    </div>  
+                    </div>
+
     <!-- Formulaire de l'hôtel -->
     <?php elseif ($step === 'hotel'): ?>
     <h1>Étape 3 : Choisissez vos hôtels pour chaque ville</h1>
@@ -894,12 +938,10 @@ $currentIndex = array_search($step, $steps);
         </fieldset>
         <br>
         <?php endfor; ?>
-        <div class = "action-container">
-        <button type="submit">Suivant</button>
         <div class="form-btn-row">
-    <a href="?step=city" class="btn-retour">Retour</a>
-    </div>
-</div>
+            <button type="submit">Suivant</button>
+            <a href="?step=city" class="btn-retour">Retour</a>
+        </div>
     </form>
 
     <!-- Formulaire des activités -->
@@ -934,10 +976,10 @@ $currentIndex = array_search($step, $steps);
         </fieldset>
         <br>
         <?php endfor; ?>
-        <div class = "action-container">
-        <button type="submit">Suivant</button>
-        <a href="?step=hotel" class="btn-retour">Retour</a>
-    </div>
+        <div class="form-btn-row">
+            <button type="submit">Suivant</button>
+            <a href="?step=hotel" class="btn-retour">Retour</a>
+        </div>
     </form>
 
     <!-- Affiche le résumé du circuit -->
@@ -981,24 +1023,24 @@ $currentIndex = array_search($step, $steps);
                         value="<?= ($_SESSION['current_destination']['date_retour']) ?>" required>
                 </label>
         </div>
-                <div class="desti-inter-container">
-                    <h4>Destinations intermédiaires :</h4>
-                    <div id="destinations_intermediaires">
-                        <?php foreach ($_SESSION['current_destination']['destinations_intermediaires'] as $i => $intermediaire): ?>
-                        <div>
-                            <label>Ville :
-                                <input type="text" name="destinations_intermediaires[<?= $i ?>][ville]" list="city-list"
-                                    value="<?= ($intermediaire['ville']) ?>">
-                            </label>
-                            <label>Date :
-                                <input type="date" name="destinations_intermediaires[<?= $i ?>][date]"
-                                    value="<?= ($intermediaire['date']) ?>">
-                            </label>
-                        </div>
-
-                        <?php endforeach; ?>
-                    </div>
+        <div class="desti-inter-container">
+            <h4>Destinations intermédiaires :</h4>
+            <div id="destinations_intermediaires">
+                <?php foreach ($_SESSION['current_destination']['destinations_intermediaires'] as $i => $intermediaire): ?>
+                <div>
+                    <label>Ville :
+                        <input type="text" name="destinations_intermediaires[<?= $i ?>][ville]" list="city-list"
+                            value="<?= ($intermediaire['ville']) ?>">
+                    </label>
+                    <label>Date :
+                        <input type="date" name="destinations_intermediaires[<?= $i ?>][date]"
+                            value="<?= ($intermediaire['date']) ?>">
+                    </label>
                 </div>
+
+                <?php endforeach; ?>
+            </div>
+        </div>
         <div class="hebergement-activity-container">
             <h4>Hébergements et activités de votre circuit :</h4>
             <?php
@@ -1069,37 +1111,36 @@ $currentIndex = array_search($step, $steps);
             <?php endfor; ?>
         </div>
     </div>
-<div class = "action-container">
-<div class="validate-button">
-    <button type="submit" name="validate_circuit" value="1">Valider</button>
     <div class="form-btn-row">
-    <a href="?step=activity" class="btn-retour">Retour</a>
-</div>
+        <button type="submit" name="validate_circuit" value="1">Valider</button>
+        <a href="?step=activity" class="btn-retour">Retour</a>
+    </div>
     </form>
     <a href="?step=name">Créer un nouveau circuit</a>
-</div>
-            </div>
-
+    </div>
+    </div>
+    </div>
     <?php elseif ($step === 'offers'): ?>
-            </div>
     <h1>Voici vos offres de circuit</h1>
 
     <?php if (!empty($offre['vols']) || !empty($offre['hotels']) || !empty($offre['activities'])): ?>
+        <div class ="offre-container">
     <div id="offres-list">
         <a href="./circuit_details_controller.php">Offre n°1</a>
     </div>
     <?php else: ?>
     <p>Aucune offre trouvée pour votre circuit.</p>
     <?php endif; ?>
-    <br>
-    <div class = "action-container">
-    <div class="form-btn-row">
-    <a href="?step=hotel" class="btn-retour">Retour au résumé</a>
     </div>
-</div>
+    <div class="action-container">
+        <div class="form-btn-row">
+            <a href="?step=summary" class="btn-retour">Retour au résumé</a>
+        </div>
+    </div>
     <?php endif; ?>
     </div>
     <?php require_once __DIR__ . '/footer.php'; ?>
 
 </body>
+
 </html>
