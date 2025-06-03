@@ -49,7 +49,7 @@
     <input type="hidden" name="total_night" value="<?= $_SESSION['total_night'] ?? 1 ?>">
     <input type="hidden" name="guests" value="<?= $_SESSION['guests'] ?? 0 ?>">
 
-    <button name="submit" type="submit">Ajouter au panier</button>
+    <button name="submit_hotel" type="submit">Ajouter au panier</button>
 </form>
     </div>
     <div class = "button">

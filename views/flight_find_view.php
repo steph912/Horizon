@@ -109,7 +109,7 @@ function toggleRetourDate() {
             return false;
         }
 
-        if (departDate > retourDate){
+        if ( retourDate && (departDate > retourDate)){
             alert("Veuillez entrer les dates valides");
             return false;
         }

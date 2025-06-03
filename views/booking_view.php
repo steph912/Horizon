@@ -52,6 +52,7 @@
 <a href="../controllers/home_controller.php" class="home-button">← Retour à l'accueil</a>
 
 <?php if (!empty($bookings)): ?>
+    <h2>Réservations d'hôtel</h2>
     <?php foreach ($bookings as $booking): ?>
         <div class="booking">
             <p><strong>Check-in :</strong> <?= htmlspecialchars($booking['checkin_date']) ?></p>
@@ -67,6 +68,29 @@
     <?php endforeach; ?>
 <?php else: ?>
     <p>Aucune réservation pour le moment.</p>
+<?php endif; ?>
+
+
+<?php if (!empty($flightBookings)): ?>
+    <h2>Réservations de vol</h2>
+    <?php foreach ($flightBookings as $flight): ?>
+        <div class="booking">
+            <p><strong>Numéro de vol :</strong> <?= htmlspecialchars($flight['flight_number']) ?></p>
+            <p><strong>Départ :</strong> <?= htmlspecialchars($flight['depart_city']) ?> (<?= htmlspecialchars($flight['depart_airport']) ?>)</p>
+            <p><strong>Arrivée :</strong> <?= htmlspecialchars($flight['arrive_city']) ?> (<?= htmlspecialchars($flight['arrive_airport']) ?>)</p>
+            <p><strong>Date de départ :</strong> <?= htmlspecialchars($flight['flight_depart_time']) ?></p>
+            <p><strong>Date d'arrivée :</strong> <?= htmlspecialchars($flight['flight_arrive_time']) ?></p>
+            <p><strong>Voyageurs :</strong> <?= htmlspecialchars($flight['guests']) ?></p>
+            <p><strong>Prix :</strong> <?= htmlspecialchars($flight['price']) ?> €</p>
+
+            <form method="post" onsubmit="return confirm('Supprimer cette réservation de vol ?');">
+                <input type="hidden" name="delete_flight_booking_id" value="<?= $flight['id'] ?>">
+                <button type="submit" class="delete-button">Supprimer</button>
+            </form>
+        </div>
+    <?php endforeach; ?>
+<?php else: ?>
+    <p>Aucune réservation de vol pour le moment.</p>
 <?php endif; ?>
 
 </body>

@@ -24,10 +24,10 @@ function getRoombookingSubquery(){
     return " 
     SELECT roombook.room_id, COUNT(*) AS count
     FROM roombook
-    JOIN booking ON roombook.booking_id = booking.booking_id
+    JOIN hotel_booking ON roombook.booking_id = hotel_booking.booking_id
     WHERE NOT (
-    booking.checkout_date <= :checkinDate
-    OR booking.checkin_date >= :checkoutDate
+    hotel_booking.checkout_date <= :checkinDate
+    OR hotel_booking.checkin_date >= :checkoutDate
     )
     GROUP BY roombook.room_id 
     ";
@@ -68,11 +68,11 @@ function searchHotels($keyword, $place, $sort, $checkin, $checkout, $guests) {
                  -- exclut les chambres déjà réservées pendant la période spécifiée
                 SELECT roombook.room_id
                 FROM roombook
-                JOIN booking ON roombook.booking_id = booking.booking_id
+                JOIN hotel_booking ON roombook.booking_id = hotel_booking.booking_id
                 WHERE NOT (
                     -- condition pour détecter les chevauchements de réservation :
-                    booking.checkout_date <= :checkin OR
-                    booking.checkin_date >= :checkout
+                    hotel_booking.checkout_date <= :checkin OR
+                    hotel_booking.checkin_date >= :checkout
                 )
             )
         )
