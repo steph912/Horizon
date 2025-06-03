@@ -100,3 +100,35 @@ function getAllAirports() {
     $query->execute();
     return $query->fetchAll(PDO::FETCH_ASSOC);
 }
+
+
+function insertCircuit($circuit_name) {
+
+    global $db;
+
+    $sql = "INSERT INTO `circuit` (`circuit_id`, `circuit_name`) VALUES (NULL, :circuit_name)";
+    $query = $db->prepare($sql);
+    $query->execute([
+        ':circuit_name' => $circuit_name
+    ]);
+
+    return $db->lastInsertId();
+
+}
+
+function insertCircuitDetails($circuit_id, $user_id, $activity_id, $booking_id, $flight_id, $step) {
+
+    global $db;
+
+    $sql = "INSERT INTO `circuit_relation` (`circuit_relation_id`, `circuit_id`, `user_id`, `activity_id`, `booking_id`, `flight_id`, `step`) 
+            VALUES (NULL, :circuit_id, :user_id, :activity_id, :booking_id, :flight_id, :step)";
+    $query = $db->prepare($sql);
+    $query->execute([
+        ':circuit_id' => $circuit_id,
+        ':user_id' => $user_id,
+        ':activity_id' => $activity_id,
+        ':booking_id' => $booking_id,
+        ':flight_id' => $flight_id,
+        ':step' => $step
+    ]);
+}

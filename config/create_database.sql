@@ -161,3 +161,27 @@ CREATE TABLE activity_theme (
     FOREIGN KEY (activity_id) REFERENCES activity(activity_id),
     FOREIGN KEY (theme_id) REFERENCES theme(theme_id)
 );
+
+CREATE TABLE circuit(
+    circuit_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    circuit_name VARCHAR(100) NOT NULL,
+    person INT NOT NULL,
+    city_start_id INT NOT NULL,
+    city_end_id INT NOT NULL,
+)
+
+DROP TABLE IF EXISTS circuit_relation;
+CREATE TABLE circuit_relation(
+    circuit_relation_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    circuit_id INT NOT NULL,
+    user_id INT NOT NULL,
+    activity_id INT  NULL,
+    booking_id INT  NULL,
+    flight_id INT  NULL,
+    step INT NOT NULL,
+    FOREIGN KEY (circuit_id) REFERENCES circuit(circuit_id),
+    FOREIGN KEY (activity_id) REFERENCES activity(activity_id),
+    FOREIGN KEY (booking_id) REFERENCES booking(booking_id),
+    FOREIGN KEY (flight_id) REFERENCES flight(flight_id),
+    FOREIGN KEY (user_id) REFERENCES users(id)
+)

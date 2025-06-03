@@ -11,7 +11,6 @@
 </head>
 <body>
     <h2>Détail de l'offre n°1</h2>
-
         <h3>Vols</h3>
         <?php if (!empty($details['vols'])): ?>
             <table>
@@ -70,6 +69,8 @@
                 <?php endforeach; ?>
             </table>
         <?php else: ?><div>Aucune activité trouvée.</div><?php endif; ?>
+
+    <a href="./circuit_register_controller.php">Réserver ce circuit</a>
 
     <a href="./circuit_controller.php?step=offers">Retour aux offres</a>
 </body>
