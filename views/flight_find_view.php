@@ -5,43 +5,115 @@
     <title>Recherche d'hôtels</title>
     <link rel="stylesheet" href="../public/css/header.css">
     <link rel="stylesheet" href="../public/css/footer.css">
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 28px;
+  }
+
+  .container {
+    display: flex;
+    flex-wrap : wrap;
+    justify-content: center;
+    gap: 20px;
+    margin: 40px auto;
+  }
+
+  .form-group {
+    width: 400px;
+    padding: 16px;
+    margin: 15px;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    box-sizing: border-box;
+    background-color:rgb(139, 185, 237);
+  }
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 16px;
+    font-weight: bold;
+  }
+
+  input,
+  select {
+    width: 95%;
+    padding: 10px;
+    font-size: 15px;
+    border-radius: 6px;
+    border: 1px solid #aaa;
+  }
+
+  button[type="submit"] {
+    width: 200px;
+    margin-top: 20px ;
+    margin-bottom: 20px ;
+
+    padding: 12px 20px;
+    font-size: 16px;
+    border: 1px solid #444;
+    background-color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    display: block;
+    transition: background 0.2s;
+  }
+
+  button[type="submit"]:hover {
+    background: #f3f3f3;
+  }
+</style>
+
+
 </head>
 <body>
     <?php require_once __DIR__ . '/header.php'; ?>
     <h1>Recherche de vols</h1>
 
     <form action="flight_results_controller.php" method="GET" onSubmit="return validateForm(this);">
-        <select name="type_flight" id="type_flight" required>
+    <div class="container">
+
+    <div class="form-group">
+    <select name="type_flight" id="type_flight" required>
             <option value="1">Aller-Retour</option>
             <option value="2">Aller simple</option>
             <!-- <option value="3">Multidestination</option> -->
         </select>
+    </div>
 
-        <input list="airport-list" name="airport_depart" placeholder="Départ" style="width:400px">
-        <datalist id="airport-list">
-            <?php foreach ($airports as $airport) { ?>
-                <option value="<?= $airport['city_name'] ?>, <?= $airport['airport_name'] ?> 
-                - <?= $airport['iata_code'] ?> | <?= $airport['country_name'] ?>">
-            <?php } ?>
-        </datalist>
+    <datalist id="airport-list">
+  <?php foreach ($airports as $airport) { ?>
+    <option value="<?= $airport['city_name'] ?>, <?= $airport['airport_name'] ?> - <?= $airport['iata_code'] ?> | <?= $airport['country_name'] ?>">
+  <?php } ?>
+</datalist>
 
-        <input list="airport-list" name="airport_arrive" placeholder="Arrivée" style="width:400px">
-        <datalist id="airport-list">
-            <?php foreach ($airports as $airport) { ?>
-                <option value="<?= $airport['city_name'] ?>, <?= $airport['airport_name'] ?> 
-                - <?= $airport['iata_code'] ?> | <?= $airport['country_name'] ?>">
-
-            <?php } ?>
-        </datalist>
+    <div class="form-group">  
+    <input list="airport-list" name="airport_depart" placeholder="Départ">
+    </div>
+    <div class="form-group">  
+    <input list="airport-list" name="airport_arrive" placeholder="Arrivée">
+    </div>
 
 
+
+    <div class="form-group">
         <label for="date_aller">Aller</label>
         <input name="date_aller" id="date_aller" type="date" required />
+    </div>
 
-        <label for="date_retour" id="retour-label">Retour</label>
+     <div class="form-group" id="retour-label">
+        <label for="date_retour" >Retour</label>
         <input name="date_retour" id="date_retour" type="date" required />
+    </div>
 
-
+    <div class="form-group">
         <label for="guests">Voyageurs</label>
         <select name="guests" id="guests" required>
             <option value="0">0</option>
@@ -56,15 +128,23 @@
             <option value="9">9</option>
             <option value="10">10</option>
         </select>
-
-        <select name="sort">
+    </div>
+  
+    <div class="form-group">
+        <select name="sort" >
             <option value="">-- Trier par --</option>
             <option value="prix_asc">Prix croissant</option>
             <option value="prix_desc">Prix décroissant</option>
         </select>
+    </div>
 
-        <button type="submit">Rechercher</button>
-    </form>
+    <button type="submit">Rechercher</button>
+
+    </div>
+
+        
+
+</form>
 
 <a href="../controllers/home_controller.php">Retour</a>
 
@@ -93,8 +173,8 @@ function toggleRetourDate() {
         retourInput.style.display = "none";
         retourInput.removeAttribute("required");
     } else {
-            retourLabel.style.display = "inline";
-            retourInput.style.display = "inline";
+            retourLabel.style.display = "";
+            retourInput.style.display = "";
         }
     };
     toggleRetourDate();
