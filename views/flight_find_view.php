@@ -108,6 +108,11 @@ function toggleRetourDate() {
             alert("Veuillez entrer une date de départ");
             return false;
         }
+
+        if (departDate > retourDate){
+            alert("Veuillez entrer les dates valides");
+            return false;
+        }
             
         if (form["type_flight"].value === "1") { // Aller-Retour
             if (!retourDate) {
