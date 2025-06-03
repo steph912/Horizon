@@ -1,0 +1,91 @@
+h1 {
+    background-color: #e1b09a;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+    margin-top: 0px;
+    margin-bottom:0px;
+}
+
+.tr {
+    border: 1px;
+    border-color: black;
+}
+
+.main-container {
+    background-color: #e1b09a;
+    min-height: 50vh;
+    overflow: hidden;
+    
+}
+
+/* Ajoute dans public/css/hotel_result.css */
+.hotel-offer-card {
+    display: flex;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    margin-bottom: 24px;
+    overflow: hidden;
+    align-items: stretch;
+    padding: 0;
+    margin-left: 20px;
+    margin-right: 20px;
+}
+.hotel-offer-img img {
+    width: 220px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 12px 0 0 12px;
+    margin-top: 5px;
+    margin-left: 5px;
+}
+.hotel-offer-content {
+    flex: 1;
+    padding: 18px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.hotel-offer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+.hotel-offer-header h2 {
+    font-size: 1.2rem;
+    margin: 0;
+}
+.hotel-offer-price {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #222;
+}
+.hotel-offer-rating {
+    margin: 8px 0;
+    color: #008009;
+    font-weight: bold;
+}
+.hotel-offer-description {
+    margin: 8px 0;
+    color: #444;
+}
+.hotel-offer-actions {
+    text-align: right;
+    align-self: flex-end;
+    margin-bottom: 20px;
+}
+
+.btn-view-hotel {
+    background: #ffb700;
+    color: #222;
+    padding: 8px 22px;
+    border-radius: 22px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.2s;
+    margin-right: 3px;
+}
+.btn-view-hotel:hover {
+    background: #ff9900;
+}

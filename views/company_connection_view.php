@@ -1,11 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="stylesheet" href="../public/css/company_form.css">
+    <link rel="stylesheet" href="../public/css/header_form.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Connection to Company Space</title>
 </head>
 <body>
+
+    <?php require_once __DIR__ . '/header_form.php'; ?>
+
+    <div class="form-connection">
+        <h1>Connexion Entreprise</h1>
     <?php
     $erreur = $_GET['erreur'] ?? 0;
     if ($erreur == 1) {
@@ -25,8 +32,9 @@
         <label for="password_company">Mot de passe :</label>
         <input type="password" name="password_company" minlength="10" placeholder="Veuillez saisir votre mot de passe" required>
         <br/>
-        <input type="submit" value="Connecter" name="Connecter">
+        <input class="submit" type="submit" value="Me connecter" name="Connecter">
     </form>
-    <a href="forgot_password.php">Mot de passe oublié ?</a>
+    <a href="reset_password.php">Mot de passe oublié ?</a>
+    </div>
 </body>
 </html>
