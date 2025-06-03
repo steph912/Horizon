@@ -7,7 +7,7 @@
 <body>
     <h1>Recherche de vols</h1>
 
-    <form action="controllers/flight_results_controller.php" method="GET" onSubmit="return validateForm(this);">
+    <form action="flight_results_controller.php" method="GET" onSubmit="return validateForm(this);">
         <select name="type_flight" id="type_flight" required>
             <option value="1">Aller-Retour</option>
             <option value="2">Aller simple</option>
@@ -106,6 +106,11 @@ function toggleRetourDate() {
 
         if (!departDate) {
             alert("Veuillez entrer une date de départ");
+            return false;
+        }
+
+        if (departDate > retourDate){
+            alert("Veuillez entrer les dates valides");
             return false;
         }
             

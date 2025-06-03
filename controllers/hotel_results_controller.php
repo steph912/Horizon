@@ -24,6 +24,5 @@ $guests = $_SESSION['guests'];
 
 //prendre toutes les infos et les passer dans la fonction searchHotels
 $results = searchHotels($keyword, $place, $sort, $checkin, $checkout, $guests);
-
 require_once __DIR__ . '/../views/hotel_results_view.php';
 

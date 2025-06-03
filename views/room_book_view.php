@@ -6,12 +6,13 @@
     <link rel="stylesheet" href="../public/css/home.css">
   <link rel="stylesheet" href="../public/css/header.css">
   <link rel="stylesheet" href="../public/css/footer.css">
+  <link rel="stylesheet" href="../public/css/room_book.css">
 </head>
 <body>
 <?php require_once __DIR__ . '/header.php'; ?>
-<h2>Votre Réservation</h2>
-
-<form name="roombook-info" action="addpanier.php" method="post">
+<h1>Votre Réservation</h1>
+<div class= "main-container">
+<form name="roombook-info" action="../controllers/booking_controller.php" method="post">
 
     <p>Check-in: <?= $_SESSION['checkin_date'] ?? 'Non spécifié' ?></p>
     <p>Check-out: <?= $_SESSION['checkout_date'] ?? 'Non spécifié' ?></p>
@@ -50,8 +51,9 @@
 
     <button name="submit" type="submit">Ajouter au panier</button>
 </form>
-
-<a href="../controllers/home_controller.php">Retour</a>
+    </div>
+    <div class = "button">
+<a href="../controllers/home_controller.php">Retour</a> </div>
 <?php require_once __DIR__ . '/footer.php'; ?>
 </body>
 </html>

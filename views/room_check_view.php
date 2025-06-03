@@ -8,53 +8,12 @@
     <link rel="stylesheet" href="../public/css/home.css">
   <link rel="stylesheet" href="../public/css/header.css">
   <link rel="stylesheet" href="../public/css/footer.css">
-    <style>
-        .container {
-            display: flex;
-            gap: 20px;
-        }
-        .sidebar, .main {
-            background: white;
-            padding: 20px;
-            border-radius: 8px;
-        }
-        .sidebar {
-            flex: 1;
-        }
-        .main {
-            flex: 2;
-        }
-        h4 {
-            margin: 10px 0 5px;
-        }
-        hr {
-            margin: 15px 0;
-        }
-        button, select {
-            width: 100%;
-            padding: 10px;
-        }
-        .hidden {
-            display: none;
-        }
-        .room {
-            margin-bottom: 20px;
-        }
-        .row {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        .col {
-            flex: 1;
-            min-width: 100px;
-        }
-    </style>
+  <link rel="stylesheet" href="../public/css/room_check.css">
 </head>
 
 <body>
 <?php require_once __DIR__ . '/header.php'; ?>
-    <div class="container">
+    <div class="main-container">
         <div class="sidebar">
             <h3>Your Reservation</h3>
             <hr>
@@ -72,7 +31,7 @@
             <?php if (!empty($rooms)) { ?>
             <h3>Choisir une chambre</h3>
             <hr>
-            <form action="room_book_controller.php" method="POST">
+            <form action="room_book_controller.php" method="POST" >
                 <?php foreach ($rooms as $room) { ?>
                 <div class="room">
                     <h4><?= htmlspecialchars($room['room_name'] ?? 'Chambre sans nom') ?></h4>
@@ -116,6 +75,38 @@
         function selection(id) {
             document.getElementById('roomselected').classList.remove('hidden');
         }
+
+        const guests = <?= $guests ?>;
+        const roomIds = [<?php foreach ($rooms as $room) {echo $room['room_id'] . ',';} ?>];
+        const occupancy = {
+            <?php foreach ($rooms as $room) { ?>
+            <?= $room['room_id'] ?> : <?= $room['room_occupancy'] ?>,
+            <?php } ?>
+        };
+        document.querySelector('form[action="room_book_controller.php"]').addEventListener('submit', e => {
+            let total = 0;
+            let selected = false;
+            for(let i = 0; i < roomIds.length; i ++){
+                let id = roomIds[i];
+            let select = document.querySelector('[name="room' + id + '"]');
+                let count = Number(select.value);
+                if (count > 0) {
+                    selected = true; 
+                    total += count * occupancy[id];
+                }
+            }
+
+            if (!selected || total < guests) {
+                alert(!selected ? "Sélectionnez une chambre" : "Chambres insuffisantes pour tous les voyageurs");
+                e.preventDefault();
+            }
+        });
+
+        const checkinDate = <?= $_SESSION['checkin_date'] ?>;
+        const checkoutDate = <?= $_SESSION['checkout_date'] ?>;
+
+        
+        
     </script>
     <?php require_once __DIR__ . '/footer.php'; ?>
 </body>

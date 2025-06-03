@@ -1,7 +1,5 @@
 USE horizon;
 
-INSERT INTO `users` (`id`, `email`, `password`) VALUES (NULL, 'test@gmail.com', 'test');
-
 -- Insert data into country
 INSERT INTO country (country_iso_code, country_name) VALUES
 ('AE', 'United Arab Emirates'),
@@ -1129,31 +1127,187 @@ VALUES
 (481, 'Kenneth Kaunda International Airport','LUN',470),
 (482, 'Robert Gabriel Mugabe International Airport','HRE',471);
 
--- Insert data into flight_company
-INSERT INTO flight_company (flight_company_id, flight_company_name)
-VALUES
+-- Insert flight companies
+INSERT INTO flight_company (flight_company_id, flight_company_name) VALUES
 (1, 'Air France'),
-(2, 'Lufthansa'),
-(3, 'Delta Airlines'),
-(4, 'Japan Airlines'),
-(5, 'Qantas'),
-(6, 'Air India'),
-(7, 'Emirates'),
+(2, 'Delta Airlines'),
+(3, 'American Airlines'),
+(4, 'United Airlines'),
+(5, 'Lufthansa'),
+(6, 'Emirates'),
+(7, 'Qatar Airways'),
 (8, 'British Airways'),
-(9, 'American Airlines'),
-(10, 'China Southern Airlines');
+(9, 'Singapore Airlines'),
+(10, 'Cathay Pacific'),
+(11, 'Turkish Airlines'),
+(12, 'KLM Royal Dutch Airlines'),
+(13, 'Etihad Airways'),
+(14, 'Swiss International Air Lines'),
+(15, 'Japan Airlines'),
+(16, 'All Nippon Airways'),
+(17, 'China Southern Airlines'),
+(18, 'China Eastern Airlines'),
+(19, 'Air China'),
+(20, 'Korean Air'),
+(21, 'Asiana Airlines'),
+(22, 'Aeroflot'),
+(23, 'Iberia'),
+(24, 'Alitalia'),
+(25, 'Austrian Airlines'),
+(26, 'Scandinavian Airlines'),
+(27, 'Finnair'),
+(28, 'Norwegian Air Shuttle'),
+(29, 'Ryanair'),
+(30, 'easyJet'),
+(31, 'JetBlue Airways'),
+(32, 'Southwest Airlines'),
+(33, 'Spirit Airlines'),
+(34, 'Alaska Airlines'),
+(35, 'Hawaiian Airlines'),
+(36, 'Air Canada'),
+(37, 'WestJet'),
+(38, 'LATAM Airlines'),
+(39, 'Avianca'),
+(40, 'Gol Linhas Aéreas'),
+(41, 'Aeroméxico'),
+(42, 'Interjet'),
+(43, 'Volaris'),
+(44, 'Vietnam Airlines'),
+(45, 'Philippine Airlines'),
+(46, 'Malaysia Airlines'),
+(47, 'Thai Airways'),
+(48, 'IndiGo'),
+(49, 'AirAsia'),
+(50, 'SriLankan Airlines'),
+(51, 'Azul Brazilian Airlines'),
+(52, 'TAP Air Portugal'),
+(53, 'Air New Zealand'),
+(54, 'Fiji Airways'),
+(55, 'Royal Jordanian'),
+(56, 'Oman Air'),
+(57, 'Saudia'),
+(58, 'Royal Air Maroc'),
+(59, 'Kenya Airways'),
+(60, 'Ethiopian Airlines'),
+(61, 'Air Mauritius'),
+(62, 'Pakistan International Airlines'),
+(63, 'Bangkok Airways'),
+(64, 'Scoot'),
+(65, 'Peach Aviation'),
+(66, 'Jeju Air'),
+(67, 'Wizz Air'),
+(68, 'SunExpress'),
+(69, 'EgyptAir'),
+(70, 'Air Serbia'),
+(71, 'Cebu Pacific'),
+(72, 'VietJet Air'),
+(73, 'Nok Air'),
+(74, 'Bamboo Airways'),
+(75, 'Jazeera Airways'),
+(76, 'Kuwait Airways'),
+(77, 'Middle East Airlines'),
+(78, 'Iraqi Airways'),
+(79, 'Mahan Air'),
+(80, 'Iran Air'),
+(81, 'Uzbekistan Airways'),
+(82, 'Turkmenistan Airlines'),
+(83, 'Air Astana'),
+(84, 'Belavia'),
+(85, 'AirBaltic'),
+(86, 'LOT Polish Airlines'),
+(87, 'Croatia Airlines'),
+(88, 'Air Moldova'),
+(89, 'Tarom'),
+(90, 'Georgian Airways'),
+(91, 'Flynas'),
+(92, 'Flydubai'),
+(93, 'Arik Air'),
+(94, 'RwandAir'),
+(95, 'Precision Air'),
+(96, 'Air Seychelles'),
+(97, 'Solomon Airlines'),
+(98, 'PNG Air'),
+(99, 'Air Tahiti Nui'),
+(100, 'Sky Airline');
 
-INSERT INTO flight (flight_id, flight_depart_time, flight_arrive_time, city_depart_id, city_arrive_id, flight_company_id, flight_availability, flight_capacity,  flight_price, airport_depart_id, airport_arrive_id)
-VALUES
-(1, '2025-06-02 08:00:00', '2025-06-02 10:30:00', 147, 136, 1, TRUE, 150, 135, 149, 138), -- Paris CDG -> Madrid Barajas
-(2, '2025-06-05 14:00:00', '2025-06-05 16:30:00', 136, 213, 2, TRUE, 150, 122, 138, 218), -- Madrid Barajas -> Rome Fiumicino
-(3, '2025-06-08 14:00:00', '2025-06-08 16:30:00', 213, 147, 3, TRUE, 300, 99, 218, 149); -- Rome Fiumicino -> Paris CDG
 
-INSERT INTO activity_type (activity_type_id, type_name)
+-- Les hôtels à Paris, New York et Tokyo
+INSERT INTO hotel (hotel_id, hotel_name, hotel_availability, hotel_type, hotel_capacity, hotel_rating, hotel_description, hotel_price, city_id) VALUES
+(1, 'Eiffel 1', TRUE, 'Affaires', 25, '5', 'Hôtel avec vue sur la Tour Eiffel 1', 350, 147),
+(2, 'Eiffel 2', TRUE, 'Appartement', 25, '4', 'Hôtel avec vue sur la Tour Eiffel 2', 350, 147),
+(3, 'Eiffel 3', TRUE, 'Chambre', 25, '3', 'Hôtel avec vue sur la Tour Eiffel', 350, 147),
+(4, 'Eiffel Confort', TRUE, 'Affaires', 25, '2 étoiles', 'Hôtel confortable avec vue sur la Tour Eiffel', 350, 147),
+(5, 'Hôtel Skyline', TRUE, 'Luxe', 20, '4 étoiles', 'Hôtel moderne au cœur de New York', 300, 413),
+(6, 'Auberge Océan', TRUE, 'Boutique', 15, '3 étoiles', 'Hôtel cosy près de la plage', 220, 413),
+(7, 'Empire Stay', TRUE, 'Affaires', 30, '5 étoiles', 'Vue imprenable sur l’Empire State Building', 400, 413),
+(8, 'Central Park Hôtel', TRUE, 'Classique', 18, '4 étoiles', 'Séjour calme près de Central Park', 310, 413),
+(9, 'Tokyo Grand Séjour', TRUE, 'Luxe', 30, '4 étoiles', 'Confort et tradition au cœur de Tokyo', 280, 226),
+(10, 'Retraite Zen Kyoto', TRUE, 'Boutique', 10, '3 étoiles', 'Séjour paisible dans le vieux Kyoto', 200, 226),
+(11, 'Hôtel Sakura', TRUE, 'Ryokan moderne', 12, '5 étoiles', 'Expérience japonaise avec confort moderne', 330, 226),
+(12, 'Shibuya City Hôtel', TRUE, 'Urbain', 20, '4 étoiles', 'Hôtel branché au centre de Shibuya', 270, 226),
+(13, 'Hotel Rome', TRUE, 'Hôtels', 20, '2', 'Meilleur Hotel de Rome', 100, 213);
+
+INSERT INTO room (hotel_id, total_room, room_occupancy, room_name, room_description, room_price) VALUES
+(1, 10, 2, 'Chambre Deluxe', 'Chambre avec vue sur la Tour Eiffel', 180),
+(1, 5, 4, 'Suite Familiale', 'Idéal pour les familles avec enfants', 300),
+(2, 8, 2, 'Studio Confort', 'Appartement cosy avec coin cuisine', 200),
+(2, 3, 3, 'Appartement Vue Tour', 'Vue exceptionnelle sur la Tour Eiffel', 280),
+(3, 7, 2, 'Chambre Standard', 'Chambre simple et fonctionnelle', 150),
+(3, 4, 1, 'Chambre Simple', 'Idéale pour les voyageurs seuls', 120),
+(4, 6, 2, 'Chambre Business', 'Confort pour vos voyages d’affaires', 170),
+(4, 2, 1, 'Chambre Économique', 'Option abordable avec confort', 110),
+(5, 10, 2, 'Sky View Room', 'Vue panoramique sur Manhattan', 250),
+(5, 5, 4, 'Penthouse Suite', 'Luxe et confort ultime', 450),
+(6, 6, 2, 'Chambre Côtière', 'Chambre douillette proche de la mer', 190),
+(6, 2, 3, 'Suite Plage', 'Suite avec balcon face à l’océan', 260),
+(7, 8, 2, 'Empire Room', 'Chambre moderne avec vue', 300),
+(7, 4, 4, 'Empire Suite', 'Suite luxueuse avec coin salon', 420),
+(8, 7, 2, 'Chambre Parc', 'Vue sur Central Park', 270),
+(8, 3, 1, 'Chambre Solo', 'Petite chambre fonctionnelle', 160), 
+(9, 10, 2, 'Chambre Traditionnelle', 'Décoration japonaise et confort moderne', 250),
+(9, 5, 3, 'Grande Suite', 'Spacieuse avec coin salon', 330),
+(10, 5, 2, 'Chambre Zen', 'Ambiance calme et apaisante', 190),
+(10, 2, 1, 'Chambre Simple', 'Parfaite pour un séjour méditatif', 140),
+(11, 6, 2, 'Chambre Sakura', 'Décor floral avec tatami', 260),
+(11, 3, 3, 'Suite Sakura Deluxe', 'Avec bain japonais privé', 340),
+(12, 8, 2, 'Chambre Urbaine', 'Style moderne en plein centre', 230),
+(12, 4, 1, 'Mini Chambre', 'Parfait pour courts séjours', 170),
+(13, 4, 1, 'Mini Chambre', 'Parfait pour courts séjours', 170);
+
+
+-- Vols d'aller retour pour les tests VOLS 
+-- AUH to TIA (10-06-2025 -> 17-06-2025)
+-- DXB to EVN (12-06-2025 -> 19-06-2025)
+-- SHJ to LAD (20-6-2025 -> 27-06-2025)
+-- INSERT INTO flight (flight_id, flight_number, flight_depart_time, flight_arrive_time, airport_depart_id, airport_arrive_id, flight_company_id, flight_availability, flight_capacity, flight_price)
+-- VALUES 
+-- (1, 'ZT1001', '2025-06-10 08:00:00', '2025-06-10 13:30:00', 1, 5, 12, TRUE, 180, 550),
+-- (2, 'ZT1002', '2025-06-17 14:00:00', '2025-06-17 21:30:00', 5, 1, 12, TRUE, 180, 550),
+-- (3, 'DE2023', '2025-06-12 05:30:00', '2025-06-12 09:10:00', 2, 6, 18, TRUE, 200, 470),
+-- (4, 'DE2024', '2025-06-19 11:00:00', '2025-06-19 14:45:00', 6, 2, 18, TRUE, 200, 470),
+-- (5, 'SL3021', '2025-06-20 22:00:00', '2025-06-21 04:30:00', 4, 7, 22, TRUE, 150, 720),
+-- (6, 'SL3022', '2025-06-27 10:00:00', '2025-06-27 18:00:00', 7, 4, 22, TRUE, 150, 720);
+
+INSERT INTO timezone (iata_code, timezone_name) VALUES 
+('AUH', 'Asia/Dubai'),
+('DXB', 'Asia/Dubai'),
+('SHJ', 'Asia/Dubai'),
+('DWC', 'Asia/Dubai'),
+('TIA', 'Europe/Tirane'),
+('EVN', 'Asia/Yerevan'),
+('LAD', 'Africa/Luanda'),
+('MAD', 'Europe/Madrid'),
+('FCO', 'Europe/Rome'),
+('CDG', 'Europe/Paris');
+
+
+--INSERT CIRCUIT;
+INSERT INTO flight (flight_id, flight_number, flight_depart_time, flight_arrive_time, city_depart_id, city_arrive_id, flight_company_id, flight_availability, flight_capacity,  flight_price, airport_depart_id, airport_arrive_id)
 VALUES
-(1, 'Visite'),
-(2, 'Tour'),
-(3, 'Excursion');
+(1, 'AF1001', '2025-06-02 08:00:00', '2025-06-02 10:30:00', 147, 136, 1, TRUE, 150, 135, 149, 138), -- Paris CDG -> Madrid Barajas  
+(2, 'AF1002', '2025-06-05 08:00:00', '2025-06-05 10:30:00', 136, 147, 1, TRUE, 150, 135, 138, 149), -- Madrid Barajas -> Paris CDG  
+(3, 'AF1003', '2025-06-05 14:00:00', '2025-06-05 16:30:00', 136, 213, 2, TRUE, 150, 122, 138, 218), -- Madrid Barajas -> Rome Fiumicino  
+(4, 'AF1004', '2025-06-08 14:00:00', '2025-06-08 16:30:00', 213, 147, 3, TRUE, 300, 99, 218, 149);  -- Rome Fiumicino -> Paris CDG
 
 INSERT INTO theme (theme_id, theme_name)
 VALUES 
@@ -1172,7 +1326,8 @@ INSERT INTO activity_theme (activity_id, theme_id)
 VALUES
 (1, 1);
 
-INSERT INTO `flight` (`flight_id`, `flight_depart_time`, `flight_arrive_time`, `airport_depart_id`, `airport_arrive_id`, `flight_company_id`, `flight_availability`, `flight_capacity`, `flight_price`, `city_depart_id`, `city_arrive_id`) VALUES ('', '2025-06-08 10:33:07', '2025-06-08 11:33:07', '149', '138', '1', '1', '200', '200', '147', '136');
-INSERT INTO `flight` (`flight_id`, `flight_depart_time`, `flight_arrive_time`, `airport_depart_id`, `airport_arrive_id`, `flight_company_id`, `flight_availability`, `flight_capacity`, `flight_price`, `city_depart_id`, `city_arrive_id`) VALUES (NULL, '2025-06-10 10:47:33', '2025-06-10 11:47:33', '138', '218', '1', '1', '200', '200', '136', '213');
+INSERT INTO `flight` (`flight_id`, `flight_number`, `flight_depart_time`, `flight_arrive_time`, `airport_depart_id`, `airport_arrive_id`, `flight_company_id`, `flight_availability`, `flight_capacity`, `flight_price`, `city_depart_id`, `city_arrive_id`) VALUES (NULL, 'AF3030', '2025-06-08 13:36:33', '2025-06-08 14:36:33', '149', '138', '1', '1', '200', '200', '147', '136');
+INSERT INTO `flight` (`flight_id`, `flight_number`, `flight_depart_time`, `flight_arrive_time`, `airport_depart_id`, `airport_arrive_id`, `flight_company_id`, `flight_availability`, `flight_capacity`, `flight_price`, `city_depart_id`, `city_arrive_id`) VALUES (NULL, 'AF3031', '2025-06-10 13:43:36', '2025-06-10 14:43:36', '138', '218', '1', '1', '200', '200', '136', '213');
+INSERT INTO `flight` (`flight_id`, `flight_number`, `flight_depart_time`, `flight_arrive_time`, `airport_depart_id`, `airport_arrive_id`, `flight_company_id`, `flight_availability`, `flight_capacity`, `flight_price`, `city_depart_id`, `city_arrive_id`) VALUES (NULL, 'AF3032', '2025-06-12 13:46:21', '2025-06-12 14:46:21', '218', '149', '1', '1', '200', '200', '213', '147');
 
-INSERT INTO `flight` (`flight_id`, `flight_depart_time`, `flight_arrive_time`, `airport_depart_id`, `airport_arrive_id`, `flight_company_id`, `flight_availability`, `flight_capacity`, `flight_price`, `city_depart_id`, `city_arrive_id`) VALUES (NULL, '2025-06-12 10:49:53', '2025-06-12 11:49:53', '218', '149', '1', '1', '200', '200', '213', '147');
+INSERT INTO `hotel` (`hotel_id`, `hotel_name`, `hotel_availability`, `hotel_type`, `hotel_capacity`, `hotel_rating`, `hotel_description`, `hotel_price`, `city_id`) VALUES (NULL, 'hotel rome 2', '1', 'Hôtels', '200', '2', 'deuxieme hotel de rome', '200', '213');

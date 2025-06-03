@@ -15,7 +15,7 @@
             <li class="has-menu">
                 <a>Bonjour <?=$_SESSION['user']['nom']." ". $_SESSION['user']['prenom']?> </a>
                     <ul class="menu">
-                        <li><a href="my_booking.php">Réservations</a></li>
+                        <li><a href="../controllers/booking_controller.php">Réservations</a></li>
                         <li><a href="./log_out_controller.php">Déconnexion</a></li>
                     </ul>
             </li>
