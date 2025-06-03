@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <title>Mes Réservations</title>
+    <link rel="stylesheet" href="../public/css/header.css">
+    <link rel="stylesheet" href="../public/css/footer.css">
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -47,7 +49,7 @@
     </style>
 </head>
 <body>
-
+<?php require_once __DIR__ . '/header.php'; ?>
 <h1>Mes Réservations</h1>
 <a href="../controllers/home_controller.php" class="home-button">← Retour à l'accueil</a>
 
@@ -93,5 +95,6 @@
     <p>Aucune réservation de vol pour le moment.</p>
 <?php endif; ?>
 
+<?php require_once __DIR__ . '/footer.php'; ?>
 </body>
 </html>

@@ -3,10 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <title>Résumé de réservation</title>
+    <link rel="stylesheet" href="../public/css/header.css">
+    <link rel="stylesheet" href="../public/css/footer.css">
 
 </head>
 <body>
-
+    <?php require_once __DIR__ . '/header.php'; ?>
     <h1>Résumé de votre vol (<?= $type ?>)</h1>
 
     <h2>Détails du ou des vol(s)</h2>
@@ -48,5 +50,7 @@
     <button name="submit_flight" type="submit">Confirmer la réservation</button>
 </form>
 
+
+<?php require_once __DIR__ . '/footer.php'; ?>
 </body>
 </html>
