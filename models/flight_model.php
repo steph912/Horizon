@@ -25,7 +25,7 @@ function getAirportIDbyIATA($iata_code) {
     return $result ? $result['airport_id'] : null;
 }
 
-function search_flights($depart_id, $arrive_id, $date, $sort = '') {
+function search_flights($depart_id, $arrive_id, $date, $guests, $sort = '') {
     global $db;
 
     $sql = "
@@ -50,6 +50,7 @@ function search_flights($depart_id, $arrive_id, $date, $sort = '') {
         WHERE flight.airport_depart_id = :depart_id
           AND flight.airport_arrive_id = :arrive_id
           AND DATE(flight.flight_depart_time) = :flight_date
+          AND flight.flight_capacity >= :guests
           AND flight.flight_availability = 1
     ";
 
@@ -63,7 +64,8 @@ function search_flights($depart_id, $arrive_id, $date, $sort = '') {
     $query->execute([
         ':depart_id' => $depart_id,
         ':arrive_id' => $arrive_id,
-        ':flight_date' => $date
+        ':flight_date' => $date, 
+        ':guests' => $guests
     ]);
 
     return $query->fetchAll(PDO::FETCH_ASSOC);

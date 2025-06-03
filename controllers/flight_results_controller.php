@@ -23,7 +23,7 @@ function convertLocalTZ($flights, $departID, $arriveID) {
         $arriveID = $retourData['arrive_id'];
         $dateRetour = $retourData['date_retour'];
 
-        $retourFlights = search_flights($departID, $arriveID, $dateRetour, $retourData['sort']);
+        $retourFlights = search_flights($departID, $arriveID, $dateRetour, $guests, $retourData['sort']);
         $retourFlights = convertLocalTZ($retourFlights, $departID, $arriveID);
 
         $isRetour = true; //serve as a flag to verifiy whether view is an aller or retour page
@@ -52,7 +52,7 @@ function convertLocalTZ($flights, $departID, $arriveID) {
     //GUARD si aucun aéroport est trouvé par IATA code
     if (!$departID || !$arriveID) die ("Aéroports non trouvés");
 
-    $allerFlights = search_flights($departID, $arriveID, $dateAller, $sort);
+    $allerFlights = search_flights($departID, $arriveID, $dateAller, $guests, $sort);
     $allerFlights = convertLocalTZ($allerFlights, $departID, $arriveID);
 
     //si c'est un trajet d'aller-retour 

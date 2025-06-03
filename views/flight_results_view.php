@@ -4,6 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Résultats des vols</title>
+<link rel="stylesheet" href="../public/css/header.css">
+<link rel="stylesheet" href="../public/css/footer.css">
 <style>
   /* Progress bar container */
   .progress-bar {
@@ -63,6 +65,7 @@
 </style>
 </head>
 <body>
+<?php require_once __DIR__ . '/header.php'; ?>
 <h1>Résultats des vols <?= $isRetour ? '- Retour' : '' ?></h1>
 
   <div class="progress-bar" aria-label="Progression de la réservation de vol">
@@ -130,6 +133,7 @@
   </ul>
 <?php } ?>
 
+<?php require_once __DIR__ . '/footer.php'; ?>
 <script>
   function openModal(id) {
     document.getElementById(id).style.display = "block";

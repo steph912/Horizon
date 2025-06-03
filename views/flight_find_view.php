@@ -3,8 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <title>Recherche d'hôtels</title>
+    <link rel="stylesheet" href="../public/css/header.css">
+    <link rel="stylesheet" href="../public/css/footer.css">
 </head>
 <body>
+    <?php require_once __DIR__ . '/header.php'; ?>
     <h1>Recherche de vols</h1>
 
     <form action="flight_results_controller.php" method="GET" onSubmit="return validateForm(this);">
@@ -109,7 +112,7 @@ function toggleRetourDate() {
             return false;
         }
 
-        if (departDate > retourDate){
+        if ( retourDate && (departDate > retourDate)){
             alert("Veuillez entrer les dates valides");
             return false;
         }
@@ -136,5 +139,7 @@ function toggleRetourDate() {
         return true;
     }
     </script>
+
+    <?php require_once __DIR__ . '/footer.php'; ?>
 </body>
 </html>

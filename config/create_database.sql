@@ -122,7 +122,7 @@ CREATE TABLE room (
    FOREIGN KEY (hotel_id) REFERENCES hotel(hotel_id)
 );
 
-CREATE TABLE booking (
+CREATE TABLE hotel_booking (
     booking_id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
     checkin_date DATE NOT NULL,
@@ -133,12 +133,25 @@ CREATE TABLE booking (
     FOREIGN KEY (user_id) REFERENCES users(id)
 );
 
+CREATE TABLE flight_booking (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    flight_id INT NOT NULL,
+    guests INT NOT NULL,
+    price INT NOT NULL,
+    -- total_amount DECIMAL(10,2) NOT NULL,
+
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (flight_id) REFERENCES flight(flight_id)
+
+);
+
 CREATE TABLE roombook(
     roombook_id INT AUTO_INCREMENT PRIMARY KEY,
     room_id INT NOT NULL, 
     booking_id INT NOT NULL, 
     FOREIGN KEY (room_id) REFERENCES room(room_id),
-    FOREIGN KEY (booking_id) REFERENCES booking(booking_id)
+    FOREIGN KEY (booking_id) REFERENCES hotel_booking(booking_id)
 );
 
 CREATE TABLE theme (
