@@ -1233,11 +1233,11 @@ INSERT INTO flight_company (flight_company_id, flight_company_name) VALUES
 
 -- Les hôtels à Paris, New York et Tokyo
 INSERT INTO hotel (hotel_id, hotel_name, hotel_availability, hotel_type, hotel_capacity, hotel_rating, hotel_description, hotel_price, city_id) VALUES
-(1, 'Eiffel 1', TRUE, 'Affaires', 25, '5', 'Hôtel avec vue sur la Tour Eiffel 1', 350, 147),
-(2, 'Eiffel 2', TRUE, 'Appartement', 25, '4', 'Hôtel avec vue sur la Tour Eiffel 2', 350, 147),
-(3, 'Eiffel 3', TRUE, 'Chambre', 25, '3', 'Hôtel avec vue sur la Tour Eiffel', 350, 147),
-(4, 'Eiffel Confort', TRUE, 'Affaires', 25, '2 étoiles', 'Hôtel confortable avec vue sur la Tour Eiffel', 350, 147),
-(5, 'Hôtel Skyline', TRUE, 'Luxe', 20, '4 étoiles', 'Hôtel moderne au cœur de New York', 300, 413),
+(1, 'Eiffel 1', TRUE, 'Affaires', 25, '5 étoiles', 'Hôtel avec vue sur la Tour Eiffel 1', 340, 147),
+(2, 'Eiffel 2', TRUE, 'Appartement', 25, '4 étoiles', 'Hôtel avec vue sur la Tour Eiffel 2', 320, 147),
+(3, 'Eiffel 3', TRUE, 'Chambre', 25, '3 étoiles', 'Hôtel avec vue sur la Tour Eiffel', 300, 147),
+(4, 'Eiffel Confort', TRUE, 'Affaires', 25, '2 étoiles', 'Hôtel confortable avec vue sur la Tour Eiffel', 310, 147),
+(5, 'Hôtel Skyline', TRUE, 'Luxe', 20, '4 étoiles', 'Hôtel moderne au cœur de New York', 200, 413),
 (6, 'Auberge Océan', TRUE, 'Boutique', 15, '3 étoiles', 'Hôtel cosy près de la plage', 220, 413),
 (7, 'Empire Stay', TRUE, 'Affaires', 30, '5 étoiles', 'Vue imprenable sur l’Empire State Building', 400, 413),
 (8, 'Central Park Hôtel', TRUE, 'Classique', 18, '4 étoiles', 'Séjour calme près de Central Park', 310, 413),
@@ -1245,7 +1245,7 @@ INSERT INTO hotel (hotel_id, hotel_name, hotel_availability, hotel_type, hotel_c
 (10, 'Retraite Zen Kyoto', TRUE, 'Boutique', 10, '3 étoiles', 'Séjour paisible dans le vieux Kyoto', 200, 226),
 (11, 'Hôtel Sakura', TRUE, 'Ryokan moderne', 12, '5 étoiles', 'Expérience japonaise avec confort moderne', 330, 226),
 (12, 'Shibuya City Hôtel', TRUE, 'Urbain', 20, '4 étoiles', 'Hôtel branché au centre de Shibuya', 270, 226),
-(13, 'Hotel Rome', TRUE, 'Hôtels', 20, '2', 'Meilleur Hotel de Rome', 100, 213);
+(13, 'Hotel Rome', TRUE, 'Hôtels', 20, '2 étoiles', 'Meilleur Hotel de Rome', 100, 213);
 
 INSERT INTO room (hotel_id, total_room, room_occupancy, room_name, room_description, room_price) VALUES
 (1, 10, 2, 'Chambre Deluxe', 'Chambre avec vue sur la Tour Eiffel', 180),

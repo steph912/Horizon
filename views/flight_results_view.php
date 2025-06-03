@@ -62,6 +62,46 @@
     background-color: #28a745;
     box-shadow: 0 0 8px #28a745cc;
   } */
+
+   /* Modal base styles */
+.modal {
+  display: none; /* hidden by default */
+  position: fixed;
+  z-index: 10;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.5); /* semi-transparent black */
+}
+
+/* Modal content box */
+.modal-content {
+  background-color: #fff;
+  margin: 10% auto;
+  padding: 20px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 500px;
+  position: relative;
+}
+
+/* Close button */
+.modal .close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 28px;
+  font-weight: bold;
+  color: #aaa;
+  cursor: pointer;
+}
+.modal .close:hover,
+.modal .close:focus {
+  color: #000;
+}
+
 </style>
 </head>
 <body>

@@ -87,7 +87,7 @@
                         <td><?= htmlspecialchars($hotel['hotel_name']) ?></td>
                         <td><?= htmlspecialchars($hotel['city_name']) ?></td>
                         <td><?= htmlspecialchars($hotel['hotel_type']) ?></td>
-                        <td><?= htmlspecialchars($hotel['hotel_rating']) ?> <?php echo "étoiles" ?></td>
+                        <td><?= htmlspecialchars($hotel['hotel_rating']) ?></td>
                         <td><?= htmlspecialchars($hotel['hotel_description']) ?></td>
                         <td><?= htmlspecialchars($hotel['hotel_price']) ?> €</td>
                         <td><?= $hotel['hotel_availability'] ? 'Disponible' : 'Indisponible' ?></td>
