@@ -11,8 +11,8 @@
     <?php require_once __DIR__ . '/header.php'; ?>
 
 <div class="hero">
-    <h1><strong>Envie d'un vol ?</strong> Allez, on vous le ramène</h1>
-    <p>là où vous le voulez, vraiment.</p>
+    <h1><strong>Envie de vous envoler ?</strong> Allez, on vous emmène</h1>
+    <p>où vous le voulez, vraiment.</p>
 
     <form class="flight-search-form" action="flight_results_controller.php" method="GET" onSubmit="return validateForm(this);">
 
