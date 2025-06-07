@@ -151,21 +151,27 @@ CREATE TABLE activity (
     activity_name VARCHAR(255) NOT NULL,
     city_id INT NOT NULL,
     description TEXT,
-    capacity INT DEFAULT NULL,
-    start_time TIME DEFAULT NULL,
-    end_time TIME DEFAULT NULL,
     is_reservable BOOLEAN NOT NULL,
-    price INT DEFAULT NULL,
-    theme_id INT NOT NULL,
     availability BOOLEAN NOT NULL DEFAULT TRUE,
-    FOREIGN KEY (city_id) REFERENCES city(city_id),
-    FOREIGN KEY (theme_id) REFERENCES theme(theme_id)
+    FOREIGN KEY (city_id) REFERENCES city(city_id)
 );
 
 CREATE TABLE activity_theme (
     activity_id INT NOT NULL,
     theme_id INT NOT NULL,
     PRIMARY KEY (activity_id, theme_id),
-    FOREIGN KEY (activity_id) REFERENCES activity(activity_id),
-    FOREIGN KEY (theme_id) REFERENCES theme(theme_id)
+    FOREIGN KEY (activity_id) REFERENCES activity(activity_id) ON DELETE CASCADE,
+    FOREIGN KEY (theme_id) REFERENCES theme(theme_id) ON DELETE CASCADE
+);
+
+CREATE TABLE timeslot (
+    timeslot_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    activity_id INT NOT NULL,
+    day_of_week TINYINT, -- 0 (Sunday) to 6 (Saturday), NULL if not applicable
+    start_time TIME,     -- NULL for activities with no specific time
+    end_time TIME,       -- NULL for activities with no specific time
+    start_date DATE,     -- Optional: for one-off events or date-specific tours
+    end_date DATE,       -- Optional: for multi-day events
+    note VARCHAR(255),   -- Optional field like “Only on public holidays”, “Evenings only”, etc.
+    FOREIGN KEY (activity_id) REFERENCES activity(activity_id)
 );
