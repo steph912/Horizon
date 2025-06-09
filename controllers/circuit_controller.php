@@ -47,11 +47,43 @@ foreach ($airports as $airport) {
 // Génération de l'offre à l'étape "offers"
 if (isset($_GET['step']) && $_GET['step'] === 'offers') {
     $sejours = $_SESSION['current_destination']['sejours'];
-    $offre = [
-        'vols' => [],
-        'hotels' => [],
-        'activities' => []
-    ];
+    $current_destination = $_SESSION['current_destination'];
+    echo json_encode($current_destination);
+    for ($i = 0; $i <=3; $i++){
+       //Paris(Aller) -> Madrid (sejour) -> Paris (retour)
+        $offre[$i] = [
+            'depart' => findFlight(
+                $current_destination['ville_depart'],
+                $current_destination['destination_principale'],
+                $current_destination['date_depart']
+            ),
+            'sejour' => [] ,
+        ];
+
+        $count = count($sejours);
+
+        for ($j = 0; $j < count($sejours) -1; $j++){
+            $ville_depart = $sejours[$j]["ville"]; //Madrid
+            $ville_arrivee = $sejours[$j+1]["ville"]; //Rome
+            $date_depart = $sejours[$j+1]["date_arrivee"]; //Depart depuis Madrid
+        
+            $vols = findFlight($ville_depart,$ville_arrivee,$date_depart);
+
+        };
+
+        $offre[$i]['sejour'] = [
+         "ville" => $ville_depart,
+         "vols" => $vols
+        ];
+
+    echo "<h1>$i</h1>";
+    echo json_encode($offre[$i]);
+
+    };
+
+
+
+};
 
     // Conversion des noms de ville en city_id
     $ville_depart_id = getCityIdByName($_SESSION['current_destination']['ville_depart'], $cities);
@@ -59,6 +91,7 @@ if (isset($_GET['step']) && $_GET['step'] === 'offers') {
     $ville_retour_id = getCityIdByName($_SESSION['current_destination']['ville_retour'], $cities);
 
     // Vols principaux
+
     $offre['vols'][] = findFlight($ville_depart_id, $ville_arrivee_id, $_SESSION['current_destination']['date_depart']);
 
     // Vols intermédiaires et retour
@@ -94,8 +127,8 @@ if (isset($_GET['step']) && $_GET['step'] === 'offers') {
 
     $_SESSION['offre_1'] = $offre;
 
-    require_once __DIR__."/../views/circuit_view.php";
-    exit;
-}
+    // require_once __DIR__."/../views/circuit_view.php";
+    // exit;
+
 
 require_once __DIR__."/../views/circuit_view.php";

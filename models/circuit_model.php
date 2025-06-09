@@ -11,17 +11,22 @@ function getAllCities(){
 
 function findFlight($ville_depart, $ville_arrivee, $date_depart) {
     global $db;
-    $sql = "SELECT * FROM flight 
-            WHERE city_depart_id = :depart 
-              AND city_arrive_id = :arrivee 
-              AND DATE(flight_depart_time) = :date";
+    $sql = "SELECT f.*
+    FROM flight AS f
+    JOIN city   c1 ON c1.city_id = f.city_depart_id
+    JOIN city   c2 ON c2.city_id = f.city_arrive_id
+    WHERE c1.city_name = :depart
+    AND c2.city_name = :arrivee
+    AND DATE(f.flight_depart_time) = :date
+    ORDER BY RAND()  
+    LIMIT 1";
     $query = $db->prepare($sql);
     $query->execute([
         ':depart' => $ville_depart,
         ':arrivee' => $ville_arrivee,
         ':date' => $date_depart
     ]);
-    return $query->fetchAll();
+    return $query->fetchAll(PDO::FETCH_ASSOC);
 }
 
 function findHotel($ville, $type, $etoiles) {
