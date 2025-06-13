@@ -3,11 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <title>Mes Réservations</title>
+      <link rel="stylesheet" href="../public/css/home.css">
+  <link rel="stylesheet" href="../public/css/header.css">
+  <link rel="stylesheet" href="../public/css/footer.css">
     <style>
         body {
             font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            padding: 20px;
+        }
+        .main-container{
+min-height: 57vh;
         }
         h1 {
             color: #333;
@@ -47,7 +51,8 @@
     </style>
 </head>
 <body>
-
+  <?php require_once __DIR__ . '/header.php'; ?>
+  <div class ="main-container">
 <h1>Mes Réservations</h1>
 <a href="../controllers/home_controller.php" class="home-button">← Retour à l'accueil</a>
 
@@ -68,6 +73,7 @@
 <?php else: ?>
     <p>Aucune réservation pour le moment.</p>
 <?php endif; ?>
-
+</div>
+<?php require_once __DIR__ . '/footer.php'; ?>
 </body>
 </html>
