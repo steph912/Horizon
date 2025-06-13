@@ -24,7 +24,7 @@
         <input type="password" name="password" placeholder="Veuillez saisir votre mot de passe" required>
         <input class="submit" type="submit" value="Me connecter" name="Inscription">    
         <a href="reset_password.php">Mot de passe oublié ?</a>
-        <a href="/horizon/views/user_register_view.php">Vous n'avez pas de compte ?</a>
+        <a href="/views/user_register_view.php">Vous n'avez pas de compte ?</a>
             <?php if (!empty($error)): ?>
                 <div class="error"><?= $error ?></div>
         <?php endif ; ?>
