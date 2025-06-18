@@ -59,7 +59,8 @@ FROM (SELECT 1 AS d UNION SELECT 2 UNION SELECT 3 UNION SELECT 4 UNION SELECT 5 
 
 -- Tour de Montmartre
 INSERT INTO timeslot (activity_id, day_of_week, start_time, duration_minutes, capacity)
-VALUES (2, 3, '10:00', 120, 20), (2, 6, '10:00', 120, 20);
+VALUES (2, 3, '10:00', 120, 20), (2, 3, '14:00', 120, 20), (2, 3, '18:00', 120, 20),
+ (2, 6, '10:00', 120, 20), (2, 6, '13:00', 120, 20), (2, 6, '17:00', 120, 20);
 
 -- Jules Verne Restaurant: Every day 12:00–22:00 (10h = 600 minutes)
 INSERT INTO timeslot (activity_id, day_of_week, start_time, end_time, duration_minutes, capacity)
@@ -79,7 +80,7 @@ SELECT 6, d, '11:00','23:00', NULL FROM (SELECT 0 AS d UNION SELECT 1 UNION SELE
 
 -- Visite Palais Royal: Tue–Sun 10:00–13:00 (3h = 180 minutes)
 INSERT INTO timeslot (activity_id, day_of_week, start_time, end_time, duration_minutes, capacity)
-SELECT 7, d, '10:00','10:00', NULL, 25 FROM (SELECT 2 AS d UNION SELECT 3 UNION SELECT 4 UNION SELECT 5 UNION SELECT 6 UNION SELECT 0) days;
+SELECT 7, d, '10:00','10:00', 180, 25 FROM (SELECT 2 AS d UNION SELECT 3 UNION SELECT 4 UNION SELECT 5 UNION SELECT 6 UNION SELECT 0) days;
 
 -- Tapas Tour
 INSERT INTO timeslot (activity_id, day_of_week, start_time, duration_minutes, capacity)
