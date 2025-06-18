@@ -152,6 +152,7 @@ CREATE TABLE activity (
     city_id INT NOT NULL,
     description TEXT,
     is_reservable BOOLEAN NOT NULL,
+    activity_type ENUM('venue', 'scheduled_event', 'flexible'),
     availability BOOLEAN NOT NULL DEFAULT TRUE,
     FOREIGN KEY (city_id) REFERENCES city(city_id)
 );
@@ -167,11 +168,13 @@ CREATE TABLE activity_theme (
 CREATE TABLE timeslot (
     timeslot_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     activity_id INT NOT NULL,
-    day_of_week TINYINT, -- 0 (Sunday) to 6 (Saturday), NULL if not applicable
-    start_time TIME,     -- NULL for activities with no specific time
-    end_time TIME,       -- NULL for activities with no specific time
-    start_date DATE,     -- Optional: for one-off events or date-specific tours
-    end_date DATE,       -- Optional: for multi-day events
-    note VARCHAR(255),   -- Optional field like “Only on public holidays”, “Evenings only”, etc.
+    day_of_week TINYINT,           -- 0 (Sunday) to 6 (Saturday), NULL if date-based
+    start_time TIME,               -- NULL for flexible events
+    duration_minutes INT,          -- Use INT instead of TIME for simplicity
+    start_date DATE,               -- For one-off or seasonal events
+    end_date DATE,                 -- For multi-day or repeating over a range
+    note VARCHAR(255),             -- e.g., “Only on public holidays”
+    capacity INT DEFAULT NULL,     -- For reservable events
+
     FOREIGN KEY (activity_id) REFERENCES activity(activity_id)
 );
