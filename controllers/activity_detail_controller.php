@@ -17,15 +17,17 @@ if (empty($rows)) {
 
 //stock les données de la premiere row envoyé par $rows
 $activity = [
+    'activity_id' => $rows[0]['activity_id'],
     'activity_name' => $rows[0]['activity_name'],
     'description' => $rows[0]['description'],
     'is_reservable' => $rows[0]['is_reservable'],
     'activity_type' => $rows[0]['activity_type'],
+    'price' => $rows[0]['price'],
     'timeslots' => [],
     'notes' => []
 ];
 
-$days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+$days = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
 
 foreach ($rows as $row) {
     if (!is_null($row['day_of_week'])) {
@@ -59,4 +61,6 @@ foreach ($rows as $row) {
         $activity['notes'][] = $row['note'];
     }
 }
+
+
 require_once __DIR__ . '/../views/activity_detail_view.php';
