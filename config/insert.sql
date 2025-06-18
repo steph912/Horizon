@@ -1312,3 +1312,20 @@ VALUES
 (6, 'AF1006', '2025-06-09 10:30:00', '2025-06-09 12:30:00', 147, 136, 1, TRUE, 150, 120, 149, 138), -- Paris CDG -> Madrid Barajas 
 (7, 'AF1007', '2025-06-13 15:00:00', '2025-06-13 17:00:00', 136, 147, 1, TRUE, 150, 120, 138, 149), 
 (8, 'AF1008', '2025-06-13 08:00:00', '2025-06-13 10:00:00', 136, 147, 1, TRUE, 150, 135, 138, 149); -- Madrid Barajas -> Paris CDG
+
+INSERT INTO theme (theme_id, theme_name)
+VALUES 
+(1, 'Culture'),
+(2, 'Aventure'),
+(3, 'Gastronomie'),
+(4, 'Détente'),
+(5, 'Sport');
+
+INSERT INTO activity (activity_id, activity_name, city_id, description, capacity, start_time, end_time, is_reservable, price, theme_id, availability) 
+VALUES 
+(1, 'Rome Tour', 213, 'Tour de Rome en 9h.', 20, '2025-05-29 09:00:00', '2025-05-29 18:00:00', TRUE, 15, 1, TRUE);
+
+-- Insert data into activities_theme
+INSERT INTO activity_theme (activity_id, theme_id)
+VALUES
+(1, 1);

@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <title>Détail de l'offre</title>
-    <style>
-        table { border-collapse: collapse; width: 100%; margin-bottom: 20px; }
-        th, td { border: 1px solid #ccc; padding: 6px 10px; }
-        th { background: #f0f0f0; }
-    </style>
+  <link rel="stylesheet" href="../public/css/detail_circuit.css">
+  <link rel="stylesheet" href="../public/css/header.css">
+  <link rel="stylesheet" href="../public/css/footer.css">
 </head>
 <body>
-    <h2>Détail de l'offre n°1</h2>
+<?php require_once __DIR__ . '/header.php'; ?>
+<div class="detail-container">
+    <h1>Détail de l'offre n°1</h1>
 
         <h3>Vols</h3>
         <?php if (!empty($details['vols'])): ?>
@@ -43,7 +43,7 @@
                         <td><?= htmlspecialchars($hotel['hotel_name']) ?></td>
                         <td><?= htmlspecialchars($hotel['city_name']) ?></td>
                         <td><?= htmlspecialchars($hotel['hotel_type']) ?></td>
-                        <td><?= htmlspecialchars($hotel['hotel_rating']) ?> <?php echo "étoiles" ?></td>
+                        <td><?= htmlspecialchars($hotel['hotel_rating']) ?> <?php echo ("étoiles")?></td>
                         <td><?= htmlspecialchars($hotel['hotel_description']) ?></td>
                         <td><?= htmlspecialchars($hotel['hotel_price']) ?> €</td>
                         <td><?= $hotel['hotel_availability'] ? 'Disponible' : 'Indisponible' ?></td>
@@ -70,7 +70,12 @@
                 <?php endforeach; ?>
             </table>
         <?php else: ?><div>Aucune activité trouvée.</div><?php endif; ?>
+    
+    <div class ="form-btn-row">
+    <a href="./circuit_controller.php?step=offers" class="btn-retour">Retour aux offres</a>
+        </div>  
+        </div>
+<?php require_once __DIR__ . '/footer.php'; ?>
 
-    <a href="./circuit_controller.php?step=offers">Retour aux offres</a>
 </body>
 </html>

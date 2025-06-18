@@ -3,71 +3,90 @@
 <head>
     <meta charset="UTF-8">
     <title>Recherche d'hôtels</title>
+    <link rel="stylesheet" href="../public/css/flight_find.css">
+    <link rel="stylesheet" href="../public/css/header.css">
+    <link rel="stylesheet" href="../public/css/footer.css">
 </head>
-<body>
-    <h1>Recherche de vols</h1>
+<body >
+    <?php require_once __DIR__ . '/header.php'; ?>
 
-    <form action="flight_results_controller.php" method="GET" onSubmit="return validateForm(this);">
-        <select name="type_flight" id="type_flight" required>
+<div class="hero">
+    <h1><strong>Envie de vous envoler ?</strong> Allez, on vous emmène</h1>
+    <p>où vous le voulez, vraiment.</p>
+
+    <form class="flight-search-form" action="flight_results_controller.php" method="GET" onSubmit="return validateForm(this);">
+
+    <div class="inputs-row">
+
+    <select name="type_flight" id="type_flight" required>
             <option value="1">Aller-Retour</option>
             <option value="2">Aller simple</option>
             <!-- <option value="3">Multidestination</option> -->
         </select>
-
-        <input list="airport-list" name="airport_depart" placeholder="Départ" style="width:400px">
-        <datalist id="airport-list">
-            <?php foreach ($airports as $airport) { ?>
-                <option value="<?= $airport['city_name'] ?>, <?= $airport['airport_name'] ?> 
-                - <?= $airport['iata_code'] ?> | <?= $airport['country_name'] ?>">
-            <?php } ?>
-        </datalist>
-
-        <input list="airport-list" name="airport_arrive" placeholder="Arrivée" style="width:400px">
-        <datalist id="airport-list">
-            <?php foreach ($airports as $airport) { ?>
-                <option value="<?= $airport['city_name'] ?>, <?= $airport['airport_name'] ?> 
-                - <?= $airport['iata_code'] ?> | <?= $airport['country_name'] ?>">
-
-            <?php } ?>
-        </datalist>
+    </div>
 
 
-        <label for="date_aller">Aller</label>
-        <input name="date_aller" id="date_aller" type="date" required />
+    <datalist id="airport-list">
+    <?php foreach ($airports as $airport) { ?>
+        <option value="<?= $airport['city_name'] ?>, <?= $airport['airport_name'] ?> - <?= $airport['iata_code'] ?> | <?= $airport['country_name'] ?>">
+    <?php } ?>
+    </datalist>
 
-        <label for="date_retour" id="retour-label">Retour</label>
-        <input name="date_retour" id="date_retour" type="date" required />
+    <div class="inputs-row">
+        <input list="airport-list" name="airport_depart" placeholder="Point de départ">
+        <input list="airport-list" name="airport_arrive" placeholder="Point d'arrivée">
+    </div>
+
+    <div class="inputs-row">
+        <div class="input-block">
+            <label for="date_aller">Date de départ</label>
+            <input name="date_aller" id="date_aller" type="date" required />
+        </div>
+
+        <div class="input-block" id="retour-block">
+            <label for="date_retour" id="retour-label">Date d'arrivée</label>
+            <input name="date_retour" id="date_retour" type="date" required />
+        </div>
+    </div>
 
 
-        <label for="guests">Voyageurs</label>
+    <div class="inputs-row">
+    <label for="guests"></label>
         <select name="guests" id="guests" required>
-            <option value="0">0</option>
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-            <option value="4">4</option>
-            <option value="5">5</option>
-            <option value="6">6</option>
-            <option value="7">7</option>
-            <option value="8">8</option>
-            <option value="9">9</option>
-            <option value="10">10</option>
+                <option value="" disabled selected hidden>Voyageurs ?</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
         </select>
+    </div>
 
-        <select name="sort">
+    <div class="inputs-row">
+        <select name="sort" >
             <option value="">-- Trier par --</option>
             <option value="prix_asc">Prix croissant</option>
             <option value="prix_desc">Prix décroissant</option>
         </select>
+    </div>
 
-        <button type="submit">Rechercher</button>
-    </form>
-
+    <button type="submit">Rechercher</button>
+</form>
 <a href="../controllers/home_controller.php">Retour</a>
 
 
-    <script>
+</div>
 
+
+<?php require_once __DIR__ . '/footer.php'; ?>
+
+
+<script>
 //bloque l'utilisateur de choisir le passé - on vous emmène où vous le voulez mais pas jusqu'à là quoi
 document.addEventListener("DOMContentLoaded", function() {
     const startDate = document.getElementById("date_aller");
@@ -82,7 +101,7 @@ document.addEventListener("DOMContentLoaded", function() {
 //faire disparaitre date d'arrivée si l'utilisateur choisi aller-simple
 function toggleRetourDate() {
     const flightType = document.getElementById("type_flight").value;
-    const retourLabel = document.getElementById("retour-label");
+    const retourLabel = document.getElementById("retour-block");
     const retourInput = document.getElementById("date_retour");
 
     if (flightType === "2") { //aller simple -> non retour
@@ -90,8 +109,8 @@ function toggleRetourDate() {
         retourInput.style.display = "none";
         retourInput.removeAttribute("required");
     } else {
-            retourLabel.style.display = "inline";
-            retourInput.style.display = "inline";
+            retourLabel.style.display = "";
+            retourInput.style.display = "";
         }
     };
     toggleRetourDate();
@@ -109,7 +128,7 @@ function toggleRetourDate() {
             return false;
         }
 
-        if (departDate > retourDate){
+        if ( retourDate && (departDate > retourDate)){
             alert("Veuillez entrer les dates valides");
             return false;
         }
@@ -136,5 +155,9 @@ function toggleRetourDate() {
         return true;
     }
     </script>
+
+
+
 </body>
+
 </html>

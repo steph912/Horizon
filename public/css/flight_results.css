@@ -1,0 +1,159 @@
+  body {
+    margin: 0;
+    font-family: "Helvetica Neue", sans-serif;
+}
+
+.skybg{
+      background-color: #d9e7f5;
+      padding: 20px;
+}
+
+  h1 {
+    font-size: 2.3em;
+    font-weight: 700;
+    color: #1a1a1a;
+    text-align: center;
+}
+
+  /* Progress bar container */
+  .progress-bar {
+    display: flex;
+    justify-content: space-between;
+    max-width: 350px;
+    margin: 20px auto 40px;
+    padding: 0 20px;
+    position: relative;
+  }
+  .progress-bar::after {
+    content: '';
+    position: absolute;
+    top: 18px;
+    left: 20px;
+    right: 20px;
+    height: 4px;
+    background: #ccc;
+    border-radius: 2px;
+    z-index: 1;
+  }
+  .progress-step {
+    flex: 1;
+    text-align: center;
+    font-weight: bold;
+    color: #555;
+    position: relative;
+    z-index: 3;
+  }
+  .progress-step::before {
+    content: '';
+    display: block;
+    margin: 0 auto 10px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid #ccc;
+    background: white;
+    transition: border-color 0.3s, background-color 0.3s;
+  }
+  .progress-step.active {
+    color: #ffc107;
+  }
+  .progress-step.active::before {
+    border-color: #ffc107;
+    background-color: #ffc107;
+    box-shadow: 0 0 8px #ffc107aa;
+  }
+
+   /* Modal base popup */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 10;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.5); 
+}
+
+.modal-content {
+  background-color: #fff;
+  margin: 10% auto;
+  padding: 20px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 500px;
+  position: relative;
+}
+
+/* Close button */
+.modal .close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 28px;
+  font-weight: bold;
+  color: #aaa;
+  cursor: pointer;
+}
+.modal .close:hover,
+.modal .close:focus {
+  color: #000;
+}
+
+
+.flight-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  margin: 20px auto;
+  padding: 20px;
+  max-width: 900px;
+  background-color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.flight-info {
+  flex: 2;
+  min-width: 250px;
+}
+
+.flight-time {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.flight-meta {
+  font-size: 14px;
+  color: #777;
+  margin-top: 4px;
+}
+
+.details-btn {
+  margin-top: 10px;
+  background-color: #4269a5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.details-btn:hover {
+  background-color: #003d99;
+}
+
+.details-btn1 {
+  margin-top: 10px;
+  background-color: #dd7f21;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 14px;
+  cursor: pointer;
+}
