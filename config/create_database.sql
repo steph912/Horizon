@@ -153,7 +153,9 @@ CREATE TABLE activity (
     description TEXT,
     is_reservable BOOLEAN NOT NULL,
     activity_type ENUM('venue', 'scheduled_event', 'flexible'),
+    price INT,
     availability BOOLEAN NOT NULL DEFAULT TRUE,
+    
     FOREIGN KEY (city_id) REFERENCES city(city_id)
 );
 
@@ -169,7 +171,8 @@ CREATE TABLE timeslot (
     timeslot_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     activity_id INT NOT NULL,
     day_of_week TINYINT,           -- 0 (Sunday) to 6 (Saturday), NULL if date-based
-    start_time TIME,               -- NULL for flexible events
+    start_time TIME,-- NULL for flexible events
+    end_time TIME DEFAULT NULL,               
     duration_minutes INT,          -- Use INT instead of TIME for simplicity
     start_date DATE,               -- For one-off or seasonal events
     end_date DATE,                 -- For multi-day or repeating over a range

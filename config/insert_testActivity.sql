@@ -7,28 +7,29 @@ INSERT INTO theme (theme_name) VALUES
 ('Visite guidée'),
 ('Lieu emblématique'),
 ('Expérience locale');
-INSERT INTO activity (activity_id, activity_name, city_id, description, is_reservable, activity_type, availability) VALUES
--- Paris
-(1, 'Musée du Louvre', 147, 'Le plus grand musée d\'art du monde.', FALSE, 'venue', TRUE),
-(2, 'Tour de Montmartre', 147, 'Visite à pied du quartier historique.', TRUE, 'scheduled_event', TRUE),
-(3, 'Dîner chez Le Jules Verne', 147, 'Restaurant gastronomique dans la Tour Eiffel.', TRUE, 'venue', TRUE),
-(4, 'Balade sur les quais de Seine', 147, 'Promenade libre le long de la Seine.', FALSE, 'flexible', TRUE),
-(5, 'Musée du Prado', 136, 'Chef-d\'œuvre de l\'art européen.', FALSE, 'venue', TRUE),
-(6, 'Mercado de San Miguel', 136, 'Marché couvert célèbre à Madrid.', FALSE, 'venue', TRUE),
-(7, 'Visite guidée du Palais Royal', 136, 'Tour avec guide du Palais Royal.', TRUE, 'scheduled_event', TRUE),
-(8, 'Tapas Tour', 136, 'Expérience culinaire dans le vieux Madrid.', TRUE, 'scheduled_event', TRUE),
-(9, 'Colisée', 213, 'Monument emblématique de la Rome antique.', FALSE, 'venue', TRUE),
-(10, 'Visite du Vatican', 213, 'Tour guidé du Vatican, chapelle Sixtine incluse.', TRUE, 'scheduled_event', TRUE),
-(11, 'Fontaine de Trevi', 213, 'Lieu iconique pour faire un vœu.', FALSE, 'flexible', TRUE),
-(12, 'Restaurant Trastevere', 213, 'Cuisine italienne typique dans un quartier charmant.', TRUE, 'venue', TRUE),
-(13, 'Temple Senso-ji', 226, 'Le plus ancien temple de Tokyo.', FALSE, 'venue', TRUE),
-(14, 'Shibuya Crossing', 226, 'L\'intersection la plus célèbre au monde.', FALSE, 'flexible', TRUE),
-(15, 'Cours de cuisine japonaise', 226, 'Apprenez à préparer des sushis avec un chef.', TRUE, 'scheduled_event', TRUE),
-(16, 'Vatican Museums Guided Tour', 213, 'A guided tour through the Vatican Museums and Sistine Chapel.', TRUE, 'scheduled_event', TRUE),
-(17, 'Seine River Walking Tour', 147, 'Explore the banks of the Seine with a professional guide.', TRUE, 'scheduled_event', TRUE),
-(18, 'Historic Venice Walking Tour', 212, 'A journey through the alleys and canals of Venice with local insights.', TRUE, 'scheduled_event', TRUE),
-(19, 'Busan Night Market Food Tour', 238, 'Discover the flavors of Busan at night with a food-savvy guide.', TRUE, 'scheduled_event', TRUE),
-(20, 'Tokyo Shrine & Temple Tour', 226, 'Visit ancient shrines and temples with cultural commentary.', TRUE, 'scheduled_event', TRUE);
+INSERT INTO activity (
+    activity_name, city_id, description, is_reservable, activity_type, availability, price
+) VALUES
+('Musée du Louvre', 147, 'Le plus grand musée d\'art du monde.', FALSE, 'venue', TRUE, NULL),
+('Tour de Montmartre', 147, 'Visite à pied du quartier historique.', TRUE, 'scheduled_event', TRUE, 25),
+('Dîner chez Le Jules Verne', 147, 'Restaurant gastronomique dans la Tour Eiffel.', TRUE, 'venue', TRUE, 150),
+('Balade sur les quais de Seine', 147, 'Promenade libre le long de la Seine.', FALSE, 'flexible', TRUE, NULL),
+('Musée du Prado', 136, 'Chef-d\'œuvre de l\'art européen.', FALSE, 'venue', TRUE, NULL),
+('Mercado de San Miguel', 136, 'Marché couvert célèbre à Madrid.', FALSE, 'venue', TRUE, NULL),
+('Visite guidée du Palais Royal', 136, 'Tour avec guide du Palais Royal.', TRUE, 'scheduled_event', TRUE, 30),
+('Tapas Tour', 136, 'Expérience culinaire dans le vieux Madrid.', TRUE, 'scheduled_event', TRUE, 40),
+('Colisée', 213, 'Monument emblématique de la Rome antique.', FALSE, 'venue', TRUE, NULL),
+('Visite du Vatican', 213, 'Tour guidé du Vatican, chapelle Sixtine incluse.', TRUE, 'scheduled_event', TRUE, 45),
+('Fontaine de Trevi', 213, 'Lieu iconique pour faire un vœu.', FALSE, 'flexible', TRUE, NULL),
+('Restaurant Trastevere', 213, 'Cuisine italienne typique dans un quartier charmant.', TRUE, 'venue', TRUE, 35),
+('Temple Senso-ji', 226, 'Le plus ancien temple de Tokyo.', FALSE, 'venue', TRUE, NULL),
+('Shibuya Crossing', 226, 'L\'intersection la plus célèbre au monde.', FALSE, 'flexible', TRUE, NULL),
+('Cours de cuisine japonaise', 226, 'Apprenez à préparer des sushis avec un chef.', TRUE, 'scheduled_event', TRUE, 60),
+('Vatican Museums Guided Tour', 213, 'A guided tour through the Vatican Museums and Sistine Chapel.', TRUE, 'scheduled_event', TRUE, 50),
+('Seine River Walking Tour', 147, 'Explore the banks of the Seine with a professional guide.', TRUE, 'scheduled_event', TRUE, 20),
+('Historic Venice Walking Tour', 212, 'A journey through the alleys and canals of Venice with local insights.', TRUE, 'scheduled_event', TRUE, 35),
+('Busan Night Market Food Tour', 238, 'Discover the flavors of Busan at night with a food-savvy guide.', TRUE, 'scheduled_event', TRUE, 25),
+('Tokyo Shrine & Temple Tour', 226, 'Visit ancient shrines and temples with cultural commentary.', TRUE, 'scheduled_event', TRUE, 40);
 INSERT INTO activity_theme (activity_id, theme_id) VALUES
 (1, 1), (1, 2),
 (2, 4), (2, 6),
@@ -52,8 +53,8 @@ INSERT INTO activity_theme (activity_id, theme_id) VALUES
 (20, 4), (20, 5);
 
 -- Musée du Louvre: Mon–Sat 09:00–18:00 (9h = 540 minutes)
-INSERT INTO timeslot (activity_id, day_of_week, start_time, duration_minutes)
-SELECT 1, d, '09:00', NULL
+INSERT INTO timeslot (activity_id, day_of_week, start_time, end_time, duration_minutes)
+SELECT 1, d, '09:00','19:00', NULL
 FROM (SELECT 1 AS d UNION SELECT 2 UNION SELECT 3 UNION SELECT 4 UNION SELECT 5 UNION SELECT 6) days;
 
 -- Tour de Montmartre
@@ -61,32 +62,32 @@ INSERT INTO timeslot (activity_id, day_of_week, start_time, duration_minutes, ca
 VALUES (2, 3, '10:00', 120, 20), (2, 6, '10:00', 120, 20);
 
 -- Jules Verne Restaurant: Every day 12:00–22:00 (10h = 600 minutes)
-INSERT INTO timeslot (activity_id, day_of_week, start_time, duration_minutes, capacity)
-SELECT 3, d, '12:00', NULL, 50
+INSERT INTO timeslot (activity_id, day_of_week, start_time, end_time, duration_minutes, capacity)
+SELECT 3, d, '12:00','22:00', NULL, 50
 FROM (SELECT 0 AS d UNION SELECT 1 UNION SELECT 2 UNION SELECT 3 UNION SELECT 4 UNION SELECT 5 UNION SELECT 6) days;
 -- Balade sur les quais de Seine
 INSERT INTO timeslot (activity_id, note) VALUES (4, 'Accessible à toute heure');
 
 -- Musée du Prado: Mon–Sat 10:00–19:00 
-INSERT INTO timeslot (activity_id, day_of_week, start_time, duration_minutes)
-SELECT 5, d, '10:00', NULL
+INSERT INTO timeslot (activity_id, day_of_week, start_time, end_time, duration_minutes)
+SELECT 5, d, '10:00','19:00', NULL
 FROM (SELECT 1 AS d UNION SELECT 2 UNION SELECT 3 UNION SELECT 4 UNION SELECT 5 UNION SELECT 6) days;
 
 -- Mercado de San Miguel: Every day 11:00–23:00 (12h = 720 minutes)
-INSERT INTO timeslot (activity_id, day_of_week, start_time, duration_minutes)
-SELECT 6, d, '11:00', 720 FROM (SELECT 0 AS d UNION SELECT 1 UNION SELECT 2 UNION SELECT 3 UNION SELECT 4 UNION SELECT 5 UNION SELECT 6) days;
+INSERT INTO timeslot (activity_id, day_of_week, start_time, end_time, duration_minutes)
+SELECT 6, d, '11:00','23:00', NULL FROM (SELECT 0 AS d UNION SELECT 1 UNION SELECT 2 UNION SELECT 3 UNION SELECT 4 UNION SELECT 5 UNION SELECT 6) days;
 
 -- Visite Palais Royal: Tue–Sun 10:00–13:00 (3h = 180 minutes)
-INSERT INTO timeslot (activity_id, day_of_week, start_time, duration_minutes, capacity)
-SELECT 7, d, '10:00', 180, 25 FROM (SELECT 2 AS d UNION SELECT 3 UNION SELECT 4 UNION SELECT 5 UNION SELECT 6 UNION SELECT 0) days;
+INSERT INTO timeslot (activity_id, day_of_week, start_time, end_time, duration_minutes, capacity)
+SELECT 7, d, '10:00','10:00', NULL, 25 FROM (SELECT 2 AS d UNION SELECT 3 UNION SELECT 4 UNION SELECT 5 UNION SELECT 6 UNION SELECT 0) days;
 
 -- Tapas Tour
 INSERT INTO timeslot (activity_id, day_of_week, start_time, duration_minutes, capacity)
 VALUES (8, 5, '18:00', 180, 15), (8, 6, '18:00', 180, 15);
 
--- Colisée: Every day 08:30–19:00 (10.5h = 630 minutes)
-INSERT INTO timeslot (activity_id, day_of_week, start_time, duration_minutes)
-SELECT 9, d, '08:30', 630 FROM (SELECT 0 AS d UNION SELECT 1 UNION SELECT 2 UNION SELECT 3 UNION SELECT 4 UNION SELECT 5 UNION SELECT 6) days;
+-- Colisée: Every day 08:30–19:00 
+INSERT INTO timeslot (activity_id, day_of_week, start_time, end_time, duration_minutes)
+SELECT 9, d, '08:30','19:00', NULL FROM (SELECT 0 AS d UNION SELECT 1 UNION SELECT 2 UNION SELECT 3 UNION SELECT 4 UNION SELECT 5 UNION SELECT 6) days;
 
 -- Visite du Vatican
 INSERT INTO timeslot (activity_id, day_of_week, start_time, duration_minutes, capacity)
@@ -96,13 +97,13 @@ SELECT 10, d, '09:00', 240, 30 FROM (SELECT 1 AS d UNION SELECT 2 UNION SELECT 3
 INSERT INTO timeslot (activity_id, note) VALUES (11, 'Accessible à toute heure');
 
 -- Restaurant Trastevere: Every day 12:00–23:00 
-INSERT INTO timeslot (activity_id, day_of_week, start_time, duration_minutes, capacity)
-SELECT 12, d, '12:00', NULL, 40
+INSERT INTO timeslot (activity_id, day_of_week, start_time, end_time, duration_minutes, capacity)
+SELECT 12, d, '12:00', '23:00', NULL, 40
 FROM (SELECT 0 AS d UNION SELECT 1 UNION SELECT 2 UNION SELECT 3 UNION SELECT 4 UNION SELECT 5 UNION SELECT 6) days;
 
 -- Temple Senso-ji: Every day 06:00–17:00 
-INSERT INTO timeslot (activity_id, day_of_week, start_time, duration_minutes)
-SELECT 13, d, '06:00', NULL
+INSERT INTO timeslot (activity_id, day_of_week, start_time, end_time, duration_minutes)
+SELECT 13, d, '06:00', '17:00', NULL
 FROM (SELECT 0 AS d UNION SELECT 1 UNION SELECT 2 UNION SELECT 3 UNION SELECT 4 UNION SELECT 5 UNION SELECT 6) days;
 
 -- Shibuya Crossing
