@@ -28,28 +28,17 @@ function getActivitiesInCity($city) {
     return $query->fetchAll();
 }
 
-
 function getActivityById($activity_id) {
     global $db;
 
     $sql = "
         SELECT 
-            a.activity_id,
-            a.activity_name,
-            a.description,
-            a.is_reservable,
-            a.activity_type,
-            t.day_of_week,
-            t.start_time,
-            t.end_time,
-            t.duration_minutes,
-            t.start_date,
-            t.end_date,
-            t.note
-        FROM activity a
-        LEFT JOIN timeslot t ON a.activity_id = t.activity_id
-        WHERE a.activity_id = :activity_id
-        ORDER BY t.day_of_week, t.start_time
+            activity.*,
+            timeslot.*
+        FROM activity 
+        LEFT JOIN timeslot ON activity.activity_id = timeslot.activity_id
+        WHERE activity.activity_id = :activity_id
+        ORDER BY timeslot.day_of_week, timeslot.start_time
     ";
 
     $query = $db->prepare($sql);
@@ -73,23 +62,30 @@ function getTimeslotById($activity_id) {
     return $query->fetchAll(PDO::FETCH_ASSOC);
 }
 
-function getTimeslotsByDay($activity_id, $dayOfWeek, $date) {
+function getAvailableTimeslots($activity_id, $date, $guests) {
     global $db;
 
+    $dayOfWeek = date('w', strtotime($date));
+
     $sql = "
-        SELECT * FROM timeslot
-        WHERE activity_id = :activity_id
-        AND (
-            (day_of_week = :dayOfWeek)
-            OR (:date BETWEEN start_date AND end_date)
+        SELECT timeslot.*, activity.*
+        FROM timeslot
+        JOIN activity ON activity.activity_id = timeslot.activity_id
+        WHERE timeslot.activity_id = :activity_id
+        AND day_of_week = :day_of_week
+        AND capacity >= :guests
+        AND EXISTS (
+            SELECT 1 FROM activity 
+            WHERE activity.activity_id = :activity_id AND availability = TRUE
         )
-        ORDER BY start_time ASC
+        ORDER BY start_time
     ";
 
     $query = $db->prepare($sql);
     $query->bindValue(':activity_id', $activity_id, PDO::PARAM_INT);
-    $query->bindValue(':dayOfWeek', $dayOfWeek, PDO::PARAM_INT);
-    $query->bindValue(':date', $date);
+    $query->bindValue(':day_of_week', $dayOfWeek, PDO::PARAM_INT);
+    $query->bindValue(':guests', $guests, PDO::PARAM_INT);
     $query->execute();
+
     return $query->fetchAll(PDO::FETCH_ASSOC);
 }
