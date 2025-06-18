@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . "/connection_db.php";
+require_once __DIR__ . "/connection_db_model.php";
 
 function checkCompany($email, $password) {
     global $db;
