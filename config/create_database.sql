@@ -73,7 +73,7 @@ CREATE TABLE airport (
 
 -- VOLS POUR CIRCUIT
 CREATE TABLE flight (
-    flight_id INT PRIMARY KEY,
+    flight_id INT AUTO_INCREMENT PRIMARY KEY,
     flight_number VARCHAR(6) UNIQUE NOT NULL,
     flight_depart_time DATETIME NOT NULL,
     flight_arrive_time DATETIME NOT NULL,
@@ -146,6 +146,8 @@ CREATE TABLE flight_booking (
 
 );
 
+
+
 CREATE TABLE roombook(
     roombook_id INT AUTO_INCREMENT PRIMARY KEY,
     room_id INT NOT NULL, 
@@ -193,4 +195,18 @@ CREATE TABLE timeslot (
     capacity INT DEFAULT NULL,     -- For reservable events
 
     FOREIGN KEY (activity_id) REFERENCES activity(activity_id)
+);
+
+CREATE TABLE activity_booking (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    activity_id INT NOT NULL,
+    timeslot_id INT NOT NULL,
+    guests INT NOT NULL,
+    price INT NOT NULL,
+
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (activity_id) REFERENCES activity(activity_id),
+    FOREIGN KEY (timeslot_id) REFERENCES timeslot(timeslot_id)
+
 );
