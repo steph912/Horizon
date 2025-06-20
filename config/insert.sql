@@ -1329,3 +1329,10 @@ VALUES
 INSERT INTO activity_theme (activity_id, theme_id)
 VALUES
 (1, 1);
+
+-- Insert flight for test
+INSERT INTO `flight` (`flight_id`, `flight_number`, `flight_depart_time`, `flight_arrive_time`, `airport_depart_id`, `airport_arrive_id`, `flight_company_id`, `flight_availability`, `flight_capacity`, `flight_price`, `city_depart_id`, `city_arrive_id`) VALUES (NULL, 'AF 8001', '2025-07-01 09:36:21', '2025-07-01 10:36:21', '149', '138', '1', '1', '100', '100', '147', '213');
+INSERT INTO `flight` (`flight_id`, `flight_number`, `flight_depart_time`, `flight_arrive_time`, `airport_depart_id`, `airport_arrive_id`, `flight_company_id`, `flight_availability`, `flight_capacity`, `flight_price`, `city_depart_id`, `city_arrive_id`) VALUES (NULL, 'AF8002', '2025-07-05 09:40:48', '2025-08-05 11:40:48', '138', '218', '1', '1', '150', '120', '136', '213');
+INSERT INTO `flight` (`flight_id`, `flight_number`, `flight_depart_time`, `flight_arrive_time`, `airport_depart_id`, `airport_arrive_id`, `flight_company_id`, `flight_availability`, `flight_capacity`, `flight_price`, `city_depart_id`, `city_arrive_id`) VALUES (NULL, 'AF8003', '2025-07-08 09:43:34', '2025-06-19 10:43:34', '218', '135', '1', '1', '100', '130', '213', '133');
+INSERT INTO `flight` (`flight_id`, `flight_number`, `flight_depart_time`, `flight_arrive_time`, `airport_depart_id`, `airport_arrive_id`, `flight_company_id`, `flight_availability`, `flight_capacity`, `flight_price`, `city_depart_id`, `city_arrive_id`) VALUES (NULL, 'AF8004', '2025-07-12 09:46:34', '2025-07-12 11:46:34', '135', '150', '1', '1', '100', '110', '133', '147');
+INSERT INTO `flight` (`flight_id`, `flight_number`, `flight_depart_time`, `flight_arrive_time`, `airport_depart_id`, `airport_arrive_id`, `flight_company_id`, `flight_availability`, `flight_capacity`, `flight_price`, `city_depart_id`, `city_arrive_id`) VALUES (NULL, 'AF8005', '2025-07-01 13:35:59', '2025-07-01 15:35:59', '150', '138', '1', '1', '200', '200', '147', '136');
