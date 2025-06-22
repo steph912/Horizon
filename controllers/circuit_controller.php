@@ -75,7 +75,7 @@ if (isset($_GET['step']) && $_GET['step'] === 'offers') {
             $ckeck_in = $sejours[$j]["date_arrivee"];
             $check_out = $sejouts[$j]["date_depart"];
 
-            
+            findHotel()
 
             $activite = $sejours[$j]['activities'];
             
