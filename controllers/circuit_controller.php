@@ -72,12 +72,16 @@ if (isset($_GET['step']) && $_GET['step'] === 'offers') {
             $ville_depart = $sejours[$j]["ville"]; 
             $ville_arrivee = $sejours[$j+1]["ville"];
             $date_depart = $sejours[$j+1]["date_arrivee"]; 
+            $ckeck_in = $sejours[$j]["date_arrivee"];
+            $check_out = $sejouts[$j]["date_depart"];
+
+            
 
             $activite = $sejours[$j]['activities'];
             
+            $hotel = $sejours[$j]['']
             
-            
-            $vols = findFlight($ville_depart,$ville_arrivee,$date_depart); 
+            // $vols = findFlight($ville_depart,$ville_arrivee,$date_depart); 
 
             // echo json_encode($activite);
         };

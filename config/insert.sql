@@ -642,7 +642,7 @@ VALUES
 (471,'Harare',163),
 (472, 'Kyoto', 71);
 
-INSERT INTO airport (airport_id, airport_name, iata_code, city_id) -- timezone_id) 
+INSERT INTO airport (airport_id, airport_name, iata_code, city_id) 
 VALUES
 (1, 'Zayed International Airport','AUH', 1),
 (2, 'Dubai International Airport','DXB', 2),
@@ -1275,7 +1275,7 @@ INSERT INTO room (hotel_id, total_room, room_occupancy, room_name, room_descript
 (13, 4, 1, 'Mini Chambre', 'Parfait pour courts séjours', 170);
 
 
--- Vols d'aller retour pour les tests VOLS 
+-- Vols daller retour pour les tests VOLS 
 -- AUH to TIA (10-06-2025 -> 17-06-2025)
 -- DXB to EVN (12-06-2025 -> 19-06-2025)
 -- SHJ to LAD (20-6-2025 -> 27-06-2025)
@@ -1301,17 +1301,8 @@ INSERT INTO timezone (iata_code, timezone_name) VALUES
 ('CDG', 'Europe/Paris');
 
 
---INSERT CIRCUIT
-INSERT INTO flight (flight_id, flight_number, flight_depart_time, flight_arrive_time, city_depart_id, city_arrive_id, flight_company_id, flight_availability, flight_capacity,  flight_price, airport_depart_id, airport_arrive_id)
-VALUES
-(1, 'AF1001', '2025-06-06 09:00:00', '2025-06-06 11:00:00', 147, 136, 1, TRUE, 150, 135, 149, 138), -- Paris CDG -> Madrid Barajas 
-(2, 'AF1003', '2025-06-09 10:00:00', '2025-06-09 12:30:00', 136, 213, 2, TRUE, 150, 122, 138, 218), -- Madrid Barajas -> Rome Fiumicino
-(3, 'AF1004', '2025-06-13 15:00:00', '2025-06-13 17:00:00', 213, 147, 3, TRUE, 300, 99, 218, 149), -- Rome Fiumicino -> Paris CDG 
-(4, 'AF1009', '2025-06-13 08:00:00', '2025-06-13 10:00:00', 136, 147, 1, TRUE, 150, 135, 138, 149), -- Madrid Barajas -> Paris CDG
-(5, 'AF1005', '2025-06-06 10:00:00', '2025-06-06 12:00:00', 147, 136, 1, TRUE, 150, 130, 149, 138), -- Paris CDG -> Madrid Barajas 
-(6, 'AF1006', '2025-06-09 10:30:00', '2025-06-09 12:30:00', 147, 136, 1, TRUE, 150, 120, 149, 138), -- Paris CDG -> Madrid Barajas 
-(7, 'AF1007', '2025-06-13 15:00:00', '2025-06-13 17:00:00', 136, 147, 1, TRUE, 150, 120, 138, 149), 
-(8, 'AF1008', '2025-06-13 08:00:00', '2025-06-13 10:00:00', 136, 147, 1, TRUE, 150, 135, 138, 149); -- Madrid Barajas -> Paris CDG
+
+
 
 INSERT INTO theme (theme_id, theme_name)
 VALUES 
@@ -1321,16 +1312,8 @@ VALUES
 (4, 'Détente'),
 (5, 'Sport');
 
-INSERT INTO activity (activity_id, activity_name, city_id, description, capacity, start_time, end_time, is_reservable, price, theme_id, availability) 
-VALUES 
-(1, 'Rome Tour', 213, 'Tour de Rome en 9h.', 20, '2025-05-29 09:00:00', '2025-05-29 18:00:00', TRUE, 15, 1, TRUE);
 
--- Insert data into activities_theme
-INSERT INTO activity_theme (activity_id, theme_id)
-VALUES
-(1, 1);
 
--- Insert flight for test
 INSERT INTO `flight` (`flight_id`, `flight_number`, `flight_depart_time`, `flight_arrive_time`, `airport_depart_id`, `airport_arrive_id`, `flight_company_id`, `flight_availability`, `flight_capacity`, `flight_price`, `city_depart_id`, `city_arrive_id`) VALUES (NULL, 'AF 8001', '2025-07-01 09:36:21', '2025-07-01 10:36:21', '149', '138', '1', '1', '100', '100', '147', '213');
 INSERT INTO `flight` (`flight_id`, `flight_number`, `flight_depart_time`, `flight_arrive_time`, `airport_depart_id`, `airport_arrive_id`, `flight_company_id`, `flight_availability`, `flight_capacity`, `flight_price`, `city_depart_id`, `city_arrive_id`) VALUES (NULL, 'AF8002', '2025-07-05 09:40:48', '2025-08-05 11:40:48', '138', '218', '1', '1', '150', '120', '136', '213');
 INSERT INTO `flight` (`flight_id`, `flight_number`, `flight_depart_time`, `flight_arrive_time`, `airport_depart_id`, `airport_arrive_id`, `flight_company_id`, `flight_availability`, `flight_capacity`, `flight_price`, `city_depart_id`, `city_arrive_id`) VALUES (NULL, 'AF8003', '2025-07-08 09:43:34', '2025-06-19 10:43:34', '218', '135', '1', '1', '100', '130', '213', '133');
