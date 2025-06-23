@@ -89,3 +89,19 @@ function getAvailableTimeslots($activity_id, $date, $guests) {
 
     return $query->fetchAll(PDO::FETCH_ASSOC);
 }
+
+function getThemeByCity($city) {
+    global $db;
+    $sql = "
+    SELECT DISTINCT theme.*
+    FROM theme
+    JOIN activity_theme ON theme.theme_id = activity_theme.theme_id
+    JOIN activity ON activity.activity_id = activity_theme.activity_id
+    JOIN city ON activity.city_id = city.city_id
+    WHERE LOWER(city.city_name) LIKE :city";
+
+    $query = $db->prepare($sql);
+    $query->bindValue(':city', '%' . strtolower($city) . '%', PDO::PARAM_STR);
+    $query->execute();
+    return $query->fetchAll();
+}

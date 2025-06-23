@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <title>Mes Réservations</title>
-      <link rel="stylesheet" href="../public/css/home.css">
-  <link rel="stylesheet" href="../public/css/header.css">
-  <link rel="stylesheet" href="../public/css/footer.css">
-  <link rel="stylesheet" href="../public/css/booking.css">
+    <link rel="stylesheet" href="../public/css/home.css">
+    <link rel="stylesheet" href="../public/css/header.css">
+    <link rel="stylesheet" href="../public/css/footer.css">
+    <link rel="stylesheet" href="../public/css/booking.css">
 </head>
 <body>
   <?php require_once __DIR__ . '/header.php'; ?>

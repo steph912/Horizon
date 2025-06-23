@@ -1,14 +1,14 @@
 <form action="booking_controller.php" method="POST">
     <ul class="timeslot-list">
-        <?php foreach ($availableTimeslots as $index => $slot) :
+        <?php foreach ($availableTimeslots as $index => $slot): 
             $start = strtotime($slot['start_time']);
             $startTime = date('H:i', $start);
 
-            if (!empty($slot['duration_minutes'])) {
-                $duration = $slot['duration_minutes'];
-            } else {
-                $duration = null;
-            }
+            $duration = !empty($slot['duration_minutes']) ? (int) $slot['duration_minutes'] : 0;
+            $hours = intdiv($duration, 60);
+            $minutes = $duration % 60;
+            $durationFormatted = $hours ? "{$hours}h " : '';
+            $durationFormatted .= $minutes ? "{$minutes}min" : '';
 
             $activity = htmlspecialchars($slot['activity_name']);
             $capacity = (int) $slot['capacity'];
@@ -18,20 +18,17 @@
                     <input type="radio" name="selected_index" value="<?= $index ?>" required>
                     <strong><?= $activity ?></strong><br>
                     Start: <?= $startTime ?><br>
-                    <?= $duration !== null ? "Duration: {$duration} min<br>" : '' ?>
+                    <?= $duration ? "Duration: $durationFormatted<br>" : '' ?>
                     Capacity: <?= $capacity ?> guests
                 </label>
-                <!-- Include corresponding hidden values for each index -->
-                <input type="hidden" name="start_time[<?= $index ?>]" value="<?= htmlspecialchars($slot['start_time']) ?>">
-                <input type="hidden" name="duration[<?= $index ?>]" value="<?= $duration ?>">
-                <input type="hidden" name="activity_id[<?= $index ?>]" value="<?= (int) $slot['activity_id'] ?>">
+                <input type="hidden" name="activity_id[<?= $index ?>]" value="<?= (int)$slot['activity_id'] ?>">
+                <input type="hidden" name="timeslot_id[<?= $index ?>]" value="<?= (int)$slot['timeslot_id'] ?>">
+                <input type="hidden" name="price[<?= $index ?>]" value="<?= (int)$slot['price'] ?>">
             </li>
         <?php endforeach; ?>
     </ul>
 
-    <!-- Static fields -->
     <input type="hidden" name="date" value="<?= htmlspecialchars($_GET['date']) ?>">
-    <input type="hidden" name="guests" value="<?= (int) $_GET['guests'] ?>">
-
-    <button type="submit">Book Selected Timeslot</button>
+    <input type="hidden" name="guests" value="<?= (int)$_GET['guests'] ?>">
+    <button type="submit" name="submit_activity">Book Selected Timeslot</button>
 </form>
