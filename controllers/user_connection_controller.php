@@ -18,8 +18,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['email'], $_POST['pass
         $error = "Le mot de passe ou l'email est incorrect !";
         require_once __DIR__ . '/views/user_connection_view.php';
     }
-} else {
-    // Show login form if GET request or missing fields
-    require_once __DIR__ . '/views/user_connection_view.php';
 }
-
