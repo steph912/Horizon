@@ -64,6 +64,8 @@ function addBooking($userId, $checkin, $checkout, $guests, $nights, $amount, $ro
 
         $bookingId = $db->lastInsertId();
 
+        upsertOrderSummary($userId);
+
         for ($i = 0; $i < count($roomIds); $i++) {
             for ($j = 0; $j < $roomQtys[$i]; $j++) {
                 $stmtRoom = $db->prepare("INSERT INTO roombook (room_id, booking_id) VALUES (?, ?)");
@@ -85,6 +87,8 @@ function addFlightBooking($userId, $flightId, $guests, $flight_price) {
         $stmt = $db->prepare("INSERT INTO flight_booking (user_id, flight_id, guests, price)
                               VALUES (?, ?, ?, ?)");
         $stmt->execute([$userId, $flightId, $guests, $totalPrice]);
+
+        upsertOrderSummary($userId);
 
         return $db->lastInsertId();
     } catch (PDOException $e) {
@@ -119,3 +123,58 @@ function deleteFlightBooking($flight_bookingId, $userId) {
         die("Erreur lors de la suppression du vol : " . $e->getMessage());
     }
 }
+
+
+//Payment part but still in the booking page
+function getTotalBookingAmountByUser($userId) {
+    global $db;
+    try {
+        $sql = "
+            SELECT SUM(total) AS total_amount FROM (
+                SELECT total_amount AS total FROM hotel_booking WHERE user_id = ?
+                UNION ALL
+                SELECT price AS total FROM flight_booking WHERE user_id = ?
+            ) AS combined_totals
+        ";
+
+        $stmt = $db->prepare($sql);
+        $stmt->execute([$userId, $userId]);
+        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+        return (float)($result['total_amount'] ?? 0);
+    } catch (PDOException $e) {
+        die("Erreur lors du calcul du total : " . $e->getMessage());
+    }
+}
+
+function upsertOrderSummary($userId) {
+    global $db;
+
+    try {
+        // Recalculate total
+        $totalAmount = getTotalBookingAmountByUser($userId);
+
+        // Verification
+        $stmt = $db->prepare("SELECT user_id FROM order_summary WHERE user_id = ?");
+        $stmt->execute([$userId]);
+
+        if ($stmt->fetch()) {
+            // Mise à jour
+            $update = $db->prepare("UPDATE order_summary SET total_amount = ?, order_status = 0 WHERE user_id = ?");
+            $update->execute([$totalAmount, $userId]);
+        } else {
+            // Insertion
+            $insert = $db->prepare("INSERT INTO order_summary (user_id, total_amount, order_status) VALUES (?, ?, 0)");
+            $insert->execute([$userId, $totalAmount]);
+        }
+    } catch (PDOException $e) {
+        die("Erreur dans order_summary : " . $e->getMessage());
+    }
+}
+
+function ChangeOrderStatus($user_id) {
+    global $db;
+
+    $stmt = $db ->prepare("UPDATE order_summary SET order_status = 1 WHERE user_id = ? ");
+    $stmt->execute([$user_id]);
+}
+

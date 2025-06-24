@@ -182,3 +182,10 @@ CREATE TABLE activity_theme (
     FOREIGN KEY (activity_id) REFERENCES activity(activity_id),
     FOREIGN KEY (theme_id) REFERENCES theme(theme_id)
 );
+
+CREATE TABLE order_summary (
+    user_id INT PRIMARY KEY,
+    total_amount DECIMAL(10,2) NOT NULL DEFAULT 0,
+    order_status TINYINT(1) DEFAULT 0,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);

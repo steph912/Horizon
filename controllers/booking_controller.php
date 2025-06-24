@@ -56,6 +56,8 @@ if (isset($_POST['submit_flight'])) {
 // Load bookings for display
 $bookings = getBookingsByUser($userId);
 $flightBookings = getFlightBookingByUser($userId);
+$totalAmount = getTotalBookingAmountByUser($userId);
+$order_summary = ['total_amount' => $totalAmount];
 
 
 require_once __DIR__ . '/../views/booking_view.php';

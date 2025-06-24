@@ -6,13 +6,12 @@
       <link rel="stylesheet" href="../public/css/home.css">
   <link rel="stylesheet" href="../public/css/header.css">
   <link rel="stylesheet" href="../public/css/footer.css">
-  <link rel="stylesheet" href="../public/css/booking.css">
+  <link rel="stylesheet" href="../public/css/booking.css?v=<?= time() ?>">
 </head>
 <body>
   <?php require_once __DIR__ . '/header.php'; ?>
   <div class ="main-container">
 <h1>Mes Réservations</h1>
-<a href="../controllers/home_controller.php" class="home-button">← Retour à l'accueil</a>
 
 <?php if (!empty($bookings)): ?>
     <h2>Réservations d'hôtel</h2>
@@ -57,6 +56,10 @@
 
 </div>
 
+<div class="total">
+    <p><strong>Total : </strong><?= htmlspecialchars($order_summary['total_amount']) ?> €</p>
+    <a class="btn-payer" href="../controllers/bookingconfirm_controller.php?user_id=<?= $userId ?>">Payer</a>
+</div>
 
 <?php require_once __DIR__ . '/footer.php'; ?>
 </body>
