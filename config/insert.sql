@@ -1232,7 +1232,7 @@ INSERT INTO flight_company (flight_company_id, flight_company_name) VALUES
 
 
 -- Les hôtels à Paris, New York et Tokyo
-INSERT INTO hotel (hotel_id, hotel_name, hotel_availability, hotel_type, hotel_capacity, hotel_rating, hotel_description, hotel_price, city_id) VALUES
+INSERT INTO hotel (hotel_id, hotel_name, hotel_availability, hotel_type, hotel_capacity, hotel_rating, hotel_descr  iption, hotel_price, city_id) VALUES
 (1, 'Eiffel 1', TRUE, 'Affaires', 25, '5 étoiles', 'Hôtel avec vue sur la Tour Eiffel 1', 340, 147),
 (2, 'Eiffel 2', TRUE, 'Appartement', 25, '4 étoiles', 'Hôtel avec vue sur la Tour Eiffel 2', 320, 147),
 (3, 'Eiffel 3', TRUE, 'Chambre', 25, '3 étoiles', 'Hôtel avec vue sur la Tour Eiffel', 300, 147),
