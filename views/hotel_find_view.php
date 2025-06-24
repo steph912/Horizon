@@ -12,7 +12,7 @@
     <?php require_once __DIR__ . '/header.php'; ?>
 
 <div class="hero">
-    <h1><strong>Besoin de confort?</strong> Ou et quand vous le voulez?</h1>
+    <h1><strong>Besoin de confort?</strong> Où et quand vous le voulez?</h1>
     <p>On vous emmène avec nous.</p>
 
     <form class="hotel-search-form" action="hotel_results_controller.php" method="GET" onSubmit="return validateForm(this);">
