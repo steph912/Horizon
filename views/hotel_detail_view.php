@@ -45,12 +45,7 @@
         </div>
 
         <section class="image-gallery">
-        <img src="../public/images/hotel.png" alt="Photo hôtel 1">
-        <img src="../public/images/hotel2.png" alt="Photo hôtel 2">
-        <img src="../public/images/hotel3.png" alt="Photo hôtel 3">
-        <img src="../public/images/hotel4.png" alt="Photo hôtel 4">
-        <img src="../public/images/hotel5.png" alt="Photo hôtel 5">
-        <img src="../public/images/hotel6.png" alt="Photo hôtel 6">
+            <!-- IMAGES DES HOTELS-->
         </section>
 
     </div>
