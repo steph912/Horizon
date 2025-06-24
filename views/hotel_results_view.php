@@ -32,7 +32,7 @@
                         <span class="hotel-offer-price"><?= $hotel['hotel_price'] ?>€</span>
                     </div>
                     <div class="hotel-offer-rating">
-                        <span class="rating"><?= $hotel['hotel_rating'] ?> / 5 étoiles</span>
+                        <span class="rating"><?= $hotel['hotel_rating'] ?></span>
                     </div>
                     <div class="hotel-offer-description">
                         <?= htmlspecialchars($hotel['hotel_description']) ?>

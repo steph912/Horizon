@@ -14,6 +14,7 @@
 <?php include __DIR__ . '/infoUser_section.php' ?>
 
 <section class="hero">
+    <a href="hotel_results_controller.php" class="btn-retour">Retour</a>
     <section class="hotel-detail-container">
     <div class="left-column">
         <h1 class="hotel-name"><?= $hotel['hotel_name'] ?></h1>

@@ -1,6 +1,7 @@
 body {
     margin: 0;
     font-family: "Helvetica Neue", sans-serif;
+    overflow-x: hidden;
 }
 
 .hero {
@@ -142,4 +143,23 @@ body {
 
 .spacer {
   height: 20px;
+}
+
+.btn-retour {
+    position: absolute;
+    display: inline-block;
+    font-size: 80%;
+    top: 145px;
+    right:14px;
+    padding: 10px 20px;
+    background-color: #888;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    width: fit-content;
+    transition: background 0.3s;
+}
+
+.btn-retour:hover {
+    background-color: #54515c;
 }
