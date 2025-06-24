@@ -17,7 +17,7 @@
         <?php else : ?>  
         <div class="form-connection">
         <h1>Connexion</h1>
-        <form action ="/horizon/controllers/user_connection_controller.php" method ="POST">
+        <form action ="/controllers/user_connection_controller.php" method ="POST">
         <label for="email">Adresse e-Mail :</label>
         <input type="mail" name="email" value="<?= $email ?? '' ?>" placeholder="Veuillez saisir votre adresse e-mail" required>
         <label for ="password">Mot de passe :</label>
