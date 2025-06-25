@@ -27,14 +27,14 @@
       <div class="accueil-content">
         <p>On vous emmène où vous le voulez, vraiment</p>
         <div class="accueil-buttons">
-          <a href="#">Découvrez-nous</a>
+          <a href="#" id="discover-btn">Découvrez-nous</a>
           <a href="#">Partez avec nous</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="info-trip-section">
+  <section class="info-trip-section" id="info-section">
     <h2>Concrètement, que se passe-t-il pendant un voyage Horizon ?</h2>
     <div class="info-trip-cards">
       <div class="info-card">
@@ -178,6 +178,6 @@
 
   <?php require_once __DIR__ . '/footer.php'; ?>
 
+<script src="../public/js/home.js"></script>
 </body>
-
 </html>
