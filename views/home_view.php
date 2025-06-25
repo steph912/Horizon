@@ -66,6 +66,7 @@
   </section>
 
   <section class="testimonials-section">
+    <div class="blur-overlay"></div>
     <h2>Nos Offres</h2>
     <p class="testimonials-subtitle">Les mieux notés chez nous</p>
     <div class="testimonials-grid">
