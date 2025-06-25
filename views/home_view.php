@@ -28,7 +28,7 @@
         <p>On vous emmène où vous le voulez, vraiment</p>
         <div class="accueil-buttons">
           <a href="#" id="discover-btn">Découvrez-nous</a>
-          <a href="#">Partez avec nous</a>
+          <a href="#" id="features-btn">Partez avec nous</a>
         </div>
       </div>
     </div>
@@ -64,6 +64,73 @@
       </div>
     </div>
   </section>
+
+
+<section class="image-flip-section" id="features-section">
+  <h2>Que pouvez-vous faire avec Horizon?</h2>
+  <div class="image-flip-grid">
+
+    <div class="image-flip-card">
+      <div class="card-face front" style="background-image: url('../public/images/hotel_flip_card.jpeg')">
+        <div class="overlay">
+          <h3>Réserver un hôtel</h3>
+          <p>Choisissez parmi des hébergements adaptés à vos envies.</p>
+          <div class="arrow">➤</div>
+        </div>
+      </div>
+      <div class="card-face back">
+        <p>
+            Parcourez notre sélection d’hôtels adaptés à tous les budgets :<br><br>
+            • Filtres par emplacement, prix, et services<br>
+            • Photos, avis et descriptions claires<br>
+            • Réservation flexible avec annulation possible<br><br>
+            Trouvez l’hébergement qui vous correspond en quelques clics.
+        </p>
+      </div>
+    </div>
+
+    <div class="image-flip-card">
+      <div class="card-face front" style="background-image: url('../public/images/flight_flip_card.jpg')">
+        <div class="overlay">
+          <h3>Réserver un vol</h3>
+          <p>Comparez, choisissez et partez en quelques clics.</p>
+          <div class="arrow">➤</div>
+        </div>
+      </div>
+      <div class="card-face back">
+        <p>Des vols flexibles, économiques ou premium, selon vos besoins.</p>
+      </div>
+    </div>
+
+    <div class="image-flip-card">
+      <div class="card-face front" style="background-image: url('../public/images/activity_flip_card.jpg')">
+        <div class="overlay">
+          <h3>Activités sur place</h3>
+          <p>Ajoutez des excursions ou des expériences locales.</p>
+          <div class="arrow">➤</div>
+        </div>
+      </div>
+      <div class="card-face back">
+        <p>Réservez facilement visites, sports, culture ou gastronomie.</p>
+      </div>
+    </div>
+
+    <div class="image-flip-card">
+      <div class="card-face front" style="background-image: url('../public/images/circuit_flip_card.webp')">
+        <div class="overlay">
+          <h3>Réserver un circuit</h3>
+          <p>Un voyage complet : vol + hôtel + activités inclus.</p>
+          <div class="arrow">➤</div>
+        </div>
+      </div>
+      <div class="card-face back">
+         <p>Vous ne savez pas où aller ? Horizon vous propose des circuits avec vols, hôtels et activités adaptés à vos besoins et à vos envies.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
 
   <section class="testimonials-section">
     <div class="blur-overlay"></div>
