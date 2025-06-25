@@ -33,7 +33,21 @@ function launch_business_transaction(array $request_data): void
     $bank_url = "http://10.13.0.45/make_payment";
 
     // 1. Handshake
-    $response = file_get_contents($bank_url . "?h1=" . $h1);
+                $options = [
+            "ssl" => [
+                "verify_peer" => false,
+                "verify_peer_name" => false,
+                "allow_self_signed" => true,
+            ],
+            "http" => [
+                "method" => "GET"
+            ]
+        ];
+ 
+        $context = stream_context_create($options);
+ 
+        $response = file_get_contents($bank_url . "?h1=" . $h1, false, $context);
+    // $response = file_get_contents($bank_url . "?h1=" . $h1);
     if ($response === false) {
         header("Location: " . $error_url . "error=Erreur appel banque niveau 1");
         exit;
