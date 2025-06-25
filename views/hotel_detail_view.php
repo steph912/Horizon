@@ -45,7 +45,9 @@
         </div>
 
         <section class="image-gallery">
-            <!-- IMAGES DES HOTELS-->
+            <?php foreach ($hotel_images as $img): ?>
+                <img src="<?= htmlspecialchars($img['image_url']) ?>" class="<?= $img['is_main'] ? 'main-image' : 'gallery-image' ?>" alt="Image de l'hôtel">
+            <?php endforeach; ?>
         </section>
 
     </div>
