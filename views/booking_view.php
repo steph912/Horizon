@@ -58,7 +58,15 @@
 
 <div class="total">
     <p><strong>Total : </strong><?= htmlspecialchars($order_summary['total_amount']) ?> €</p>
-    <a class="btn-payer" href="../controllers/bookingconfirm_controller.php?user_id=<?= $userId ?>">Payer</a>
+    <!-- <a class="btn-payer" href="../controllers/bookingconfirm_controller.php?user_id=<?= $userId ?>">Payer</a> -->
+    <!-- <a class="btn-payer" href="../controllers/payement.php?<?= $userId ?>">Payer</a> -->
+    <form action="../controllers/payement.php" method="POST" class="form">
+
+    <input type="hidden" name="order_amount" value=<?= htmlspecialchars($order_summary['total_amount']) ?>>
+    <input type="hidden" name="order_id" value="<?= $userId ?>">
+
+    <button type="submit">Valider le paiement</button>
+  </form>
 </div>
 
 <?php require_once __DIR__ . '/footer.php'; ?>

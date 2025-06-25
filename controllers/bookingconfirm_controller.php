@@ -1,19 +1,29 @@
 <?php
 session_start();
 require_once __DIR__ . '/../models/booking_model.php';
+require_once __DIR__ . '/../models/connection_db.php';
 
-//condition if got token alors change order status
+$userId = $_GET['user_id'] ?? null;
+$status = $_GET['order_status'] ?? null;
+$token = $_GET['token'] ?? null;
+upsertOrderSummary($userId);
 
-$userId = $_GET['user_id'];
-$status = $_GET['order_status'];
+if ($userId === null || $token === null) {
+    die("Missing user_id or token.");
+}
+
+if (!isValidToken($userId, $token)) {
+    die("Invalid token.");
+}
+
 $total = getTotalBookingAmountByUser($userId);
-$StatusChange = ChangeOrderStatus($userId);
 
-if ($status == 1) {
+if ((int)$status === 1) {
+    ChangeOrderStatus($userId);
     clearPanierByUser($userId);
 }
 
-//header("Location: http://horizon/controllers/bookingconfirm_controller?user_id={$userId}&order_status=1");
 exit;
 
-// http://localhost/horizon/controllers/bookingconfirm_controller.php?user_id=1&order_status=1
+//header("Location: http://horizon/controllers/bookingconfirm_controller?user_id={$userId}&order_status=1");
+// http://horizon.exp.esiea.fr/horizon/controllers/bookingconfirm_controller.php?user_id=1&order_status=1

@@ -191,3 +191,17 @@ function clearPanierByUser($userId) {
         die("Erreur lors de la suppression du panier : " . $e->getMessage());
     }
 }
+
+function isValidToken($userId, $token) {
+    global $db;
+
+    $stmt = $db->prepare("SELECT token FROM order_summary WHERE user_id = ?");
+    $stmt->execute([$userId]);
+    $row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if (!$row) {
+        return false;
+    }
+
+    return hash_equals($row['token'], $token);
+}
