@@ -67,7 +67,7 @@
 
 
 <section class="image-flip-section" id="features-section">
-  <h2>Que pouvez-vous faire avec Horizon?</h2>
+  <h2>Que pouvez-vous faire avec Horizon&nbsp;?</h2>
   <div class="image-flip-grid">
 
     <div class="image-flip-card">
@@ -79,13 +79,15 @@
         </div>
       </div>
       <div class="card-face back">
-        <p>
-            Parcourez notre sélection d’hôtels adaptés à tous les budgets :<br><br>
-            • Filtres par emplacement, prix, et services<br>
-            • Photos, avis et descriptions claires<br>
-            • Réservation flexible avec annulation possible<br><br>
-            Trouvez l’hébergement qui vous correspond en quelques clics.
-        </p>
+        <div class="flip-content">
+          <h4>Réserver un hôtel</h4>
+          <ul>
+            <li>Filtres par emplacement, prix et services</li>
+            <li>Photos, avis et descriptions claires</li>
+            <li>Réservation flexible avec annulation possible</li>
+          </ul>
+          <p class="flip-summary">Trouvez l’hébergement qui vous correspond en quelques clics.</p>
+        </div>
       </div>
     </div>
 
@@ -98,7 +100,14 @@
         </div>
       </div>
       <div class="card-face back">
-        <p>Des vols flexibles, économiques ou premium, selon vos besoins.</p>
+        <div class="flip-content">
+          <h4>Réserver un vol</h4>
+          <ul>
+            <li>Comparez les compagnies, horaires et escales</li>
+            <li>Réservation rapide avec confirmation immédiate</li>
+          </ul>
+          <p class="flip-summary">Trouvez le meilleur vol pour votre voyage en toute simplicité.</p>
+        </div>
       </div>
     </div>
 
@@ -111,7 +120,15 @@
         </div>
       </div>
       <div class="card-face back">
-        <p>Réservez facilement visites, sports, culture ou gastronomie.</p>
+        <div class="flip-content">
+          <h4>Profitez d'activités variées</h4>
+          <ul>
+            <li>Activités gratuites et payantes selon vos envies</li>
+            <li>Culture, nature, sport, gastronomie et plus</li>
+            <li>Réservables en ligne ou sur place</li>
+          </ul>
+          <p class="flip-summary">Rendez votre séjour plus riche et plus vivant.</p>
+        </div>
       </div>
     </div>
 
@@ -119,12 +136,20 @@
       <div class="card-face front" style="background-image: url('../public/images/circuit_flip_card.webp')">
         <div class="overlay">
           <h3>Réserver un circuit</h3>
-          <p>Un voyage complet : vol + hôtel + activités inclus.</p>
+          <p>Un voyage complet : vol, hôtel, activités inclus.</p>
           <div class="arrow">➤</div>
         </div>
       </div>
       <div class="card-face back">
-         <p>Vous ne savez pas où aller ? Horizon vous propose des circuits avec vols, hôtels et activités adaptés à vos besoins et à vos envies.</p>
+        <div class="flip-content">
+          <h4>Construire un circuit</h4>
+          <ul>
+            <li>Choisissez une destination ou laissez-vous guider</li>
+            <li>On regroupe vols, hébergements et activités</li>
+            <li>Une offre claire, personnalisée et sans stress</li>
+          </ul>
+          <p class="flip-summary">Voyager devient simple, fluide et totalement à votre image.</p>
+        </div>
       </div>
     </div>
 
