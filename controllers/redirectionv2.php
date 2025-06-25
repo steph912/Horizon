@@ -8,7 +8,8 @@ $order_id = $order_id ?? '';
 // $token = $token ?? '';
 $h1 = $h1 ?? '';
 ?>
-<form id="redirectForm" method="POST" action="http://10.13.0.45/payement">
+<!-- <form id="redirectForm" method="POST" action="http://10.13.0.45/payement"> -->
+<form id="redirectForm" method="POST" action="http://fundelia.exp.esiea.fr/payement">
   <input type="hidden" name="token" value="<?= htmlspecialchars($token) ?>">
   <input type="hidden" name="h1" value="<?= htmlspecialchars($h1) ?>">
   <input type="hidden" name="order_id" value="<?= htmlspecialchars($order_id) ?>">
