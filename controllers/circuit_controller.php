@@ -53,7 +53,7 @@ if (isset($_GET['step']) && $_GET['step'] === 'offers') {
     //  echo json_encode($current_destination['destination_principale']);
     //  echo json_encode($current_destination['date_depart']);
     for ($i = 0; $i <=3; $i++){
-       
+        echo "<h1>$i</h1>";
         $offre[$i] = [
             'depart' => [] ,
             'sejour' => [] ,
@@ -67,21 +67,21 @@ if (isset($_GET['step']) && $_GET['step'] === 'offers') {
         );
 
         $count = count($sejours);
-
-        for ($j = 0; $j < count($sejours) -1; $j++){
+        
+        for ($j = 0; $j < $count -1; $j++){
             $ville_depart = $sejours[$j]["ville"]; 
             $ville_arrivee = $sejours[$j+1]["ville"];
             $date_depart = $sejours[$j+1]["date_arrivee"]; 
             $ckeck_in = $sejours[$j]["date_arrivee"];
             $check_out = $sejours[$j]["date_depart"]; 
-            $theme = $sejours[$j]['activities'];
             $city_activity = $sejours[$j]["ville"];
-
+            
+            $theme = $sejours[$j]['activities'];
+            
             
             // $hotel = $sejours[$j][''];
             $activities = findActivities($city_activity,$theme);
             $vols = findFlight($ville_depart,$ville_arrivee,$date_depart); 
-
             // echo json_encode($activite);
         };
 
@@ -90,16 +90,13 @@ if (isset($_GET['step']) && $_GET['step'] === 'offers') {
         $offre[$i]['sejour'] = [
          "ville" => $ville_depart,
          "vols" => $vols,
-         "activites" => $activities
+         "activities" => $activities
         ];
 
 
-        
 
-        
-
-    echo "<h1>$i</h1>";
     echo json_encode($offre[$i]);
+
 
     };
 

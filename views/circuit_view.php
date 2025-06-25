@@ -317,7 +317,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             });
 
             // Validation du formulaire activité : au moins une case cochée, et pas de conflit
-            let activityForm = document.querySelector('form[method="post"]');
+            let activityForm = document.querySelector('form[method="get"]');
             if (activityForm) {
                 activityForm.addEventListener('submit', function (e) {
                     let valid = true;
@@ -692,18 +692,12 @@ $currentIndex = array_search($step, $steps);
                 <?= ($sejour['date_arrivee']) ?> au
                 <?= ($sejour['date_depart']) ?>)
             </legend>
-            <label><input type="checkbox" name="activities[<?= $index ?>][]" value="Culture" <?=in_array('Culture',
-                    $checked) ? 'checked' : '' ?>> Culture</label><br>
-            <label><input type="checkbox" name="activities[<?= $index ?>][]" value="Aventure" <?=in_array('Aventure',
-                    $checked) ? 'checked' : '' ?>> Aventure</label><br>
-            <label><input type="checkbox" name="activities[<?= $index ?>][]" value="Gastronomie"
-                    <?=in_array('Gastronomie', $checked) ? 'checked' : '' ?>> Gastronomie</label><br>
-            <label><input type="checkbox" name="activities[<?= $index ?>][]" value="Détente" <?=in_array('Détente',
-                    $checked) ? 'checked' : '' ?>> Détente</label><br>
-            <label><input type="checkbox" name="activities[<?= $index ?>][]" value="Sport" <?=in_array('Sport',
-                    $checked) ? 'checked' : '' ?>> Sport</label><br>
-            <label><input type="checkbox" name="activities[<?= $index ?>][]" value="Aucune activité" <?=in_array('Aucune
-                    activité', $checked) ? 'checked' : '' ?>> Aucune activité</label><br>
+            <label><input type="radio" name="activities[<?= $index ?>]" value="Culture" <?= (isset($activities) && $activities == 'Culture') ? 'checked' : '' ?>> Culture</label><br>
+            <label><input type="radio" name="activities[<?= $index ?>]" value="Aventure" <?= (isset($activities) && $activities == 'Aventure') ? 'checked' : '' ?>> Aventure</label><br>
+            <label><input type="radio" name="activities[<?= $index ?>]" value="Gastronomie" <?= (isset($activities) && $activities == 'Gastronomie') ? 'checked' : '' ?>> Gastronomie</label><br>
+            <label><input type="radio" name="activities[<?= $index ?>]" value="Détente" <?= (isset($activities) && $activities == 'Détente') ? 'checked' : '' ?>> Détente</label><br>
+            <label><input type="radio" name="activities[<?= $index ?>]" value="Sport" <?= (isset($activities) && $activities == 'Sport') ? 'checked' : '' ?>> Sport</label><br>
+            <label><input type="radio" name="activities[<?= $index ?>]" value="Aucune activité" <?= (isset($activities) && $activities == 'Aucune activité') ? 'checked' : '' ?>> Aucune activité</label><br>
         </fieldset>
         <br>
         <?php endfor; ?>
@@ -832,8 +826,7 @@ $currentIndex = array_search($step, $steps);
             foreach ($allActivities as $act):
             ?>
                 <label>
-                    <input type="checkbox" name="activities[<?= $index ?>][]" value="<?= $act ?>" <?=in_array($act,
-                        $activities) ? 'checked' : '' ?>>
+                    <input type="radio" name="activities[<?= $index ?>]" value="<?= $act ?>" <?= (isset($activities) && $activities == $act) ? 'checked' : '' ?>>
                     <?= $act ?>
                 </label>
                 <?php endforeach; ?>
@@ -857,7 +850,6 @@ $currentIndex = array_search($step, $steps);
     <?php if (!empty($offre['vols']) || !empty($offre['hotels']) || !empty($offre['activities'])): ?>
         <div class ="offre-container">
     <div id="offres-list">
-        <a href="./circuit_details_controller.php">Offre n°1</a>
     </div>
     <?php else: ?>
     <p>Aucune offre trouvée pour votre circuit.</p>
