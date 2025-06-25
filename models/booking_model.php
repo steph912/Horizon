@@ -178,3 +178,16 @@ function ChangeOrderStatus($user_id) {
     $stmt->execute([$user_id]);
 }
 
+function clearPanierByUser($userId) {
+    global $db;
+    try {
+        $stmt1 = $db->prepare("DELETE FROM hotel_booking WHERE user_id = ?");
+        $stmt1->execute([$userId]);
+
+        $stmt2 = $db->prepare("DELETE FROM flight_booking WHERE user_id = ?");
+        $stmt2->execute([$userId]);
+
+    } catch (PDOException $e) {
+        die("Erreur lors de la suppression du panier : " . $e->getMessage());
+    }
+}

@@ -9,6 +9,10 @@ $status = $_GET['order_status'];
 $total = getTotalBookingAmountByUser($userId);
 $StatusChange = ChangeOrderStatus($userId);
 
+if ($status == 1) {
+    clearPanierByUser($userId);
+}
+
 //header("Location: http://horizon/controllers/bookingconfirm_controller?user_id={$userId}&order_status=1");
 exit;
 
