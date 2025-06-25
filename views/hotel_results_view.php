@@ -12,7 +12,10 @@
 <body>
 <?php require_once __DIR__ . '/header.php'; ?>
 <?php include __DIR__ . '/infoUser_section.php' ?>
-    <h1>Résultats de recherche d'hôtels (<?php echo (count($results)) ?>)</h1>
+
+<section class= "hero">
+    <h1><strong>Résultats de recherche d'hôtels (<?php echo (count($results)) ?>)</strong></h1>
+    <a href="hotel_find_controller.php" class="btn-retour">Retour</a>
 <div class="main-container">
 
     <?php if (count($results) > 0){ ?>
@@ -24,7 +27,7 @@
                 <div class="hotel-offer-content">
                     <div class="hotel-offer-header">
                         <h2>
-                            <?= htmlspecialchars($hotel['hotel_name']) ?>
+                            <strong><?= htmlspecialchars($hotel['hotel_name']) ?></strong>
                         </h2>
                         <span class="hotel-offer-price"><?= $hotel['hotel_price'] ?>€</span>
                     </div>
@@ -44,6 +47,8 @@
         <p>Aucun hôtel trouvé.</p>
     <?php }; ?>
 </div>
+
+</section>
 <?php require_once __DIR__ . '/footer.php'; ?>
 </body>
 </html>

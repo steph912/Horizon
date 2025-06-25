@@ -13,21 +13,49 @@
 <?php require_once __DIR__ . '/header.php'; ?>
 <?php include __DIR__ . '/infoUser_section.php' ?>
 
-<h1><?= $hotel['hotel_name'] ?></h1>
+<section class="hero">
+    <a href="hotel_results_controller.php" class="btn-retour">Retour</a>
+    <section class="hotel-detail-container">
+    <div class="left-column">
+        <h1 class="hotel-name"><?= $hotel['hotel_name'] ?></h1>
+        <div class="info-row">
+            <div class="hotel-rating">
+                <span class="score"><?= $hotel['hotel_rating'] ?></span>
+                <?php
+            $rating = $hotel['hotel_rating'];
+            if ($rating < 2) {
+                echo "<p class='rating-comment'>C'est tellement horrible! Je reviens plus jamais! C'est pas propre est tellement plus petit que dans les images!</p>";
+            } elseif ($rating >= 2 && $rating < 4) {
+                echo "<p class='rating-comment'>C'est correct, rien d'extra ordinaire mais ça fait l'affaire pour quelques nuit, il y ale nécessaire pour passez les vacances</p>";
+            } else {
+                echo "<p class='rating-comment'>Super bien l'hôtel, je reviendrais dans le future avec mes amies et ma famille. Plein de choses a faire même dans l'hôtel, super propre et le staff étaients tous très simpa, je conceil fortement!</p>";
+            }
+            ?>
+        <div class="spacer"></div>
+        <p class="hotel-meta"><strong>📍<?= $hotel['city_name']?> </strong></p>
+        <p class="hotel-meta"><strong>Description :</strong> <?= $hotel['hotel_description'] ?></p>
+        </div>
 
-<div class = "main-container">
-<?php if ($hotel) { ?>
-    <p>Description : <?= $hotel['hotel_description'] ?></p>
-    <p>Ville : <?= ($hotel['city_name']) ?></p>
-    <p>Prix : <?= $hotel['hotel_price'] ?> €</p>
-    <p>Disponibilité : <?= $hotel['hotel_availability'] ? 'Disponible' : 'Indisponible' ?></p>
-<?php } else {?>
-    <p>Détails non disponibles pour cet hôtel.</p>
-<?php } ;?>
-</div>
+        <div class="hotel-tags">
+            <span class="tag">Prix : <?= $hotel['hotel_price'] ?> €</span>
+            <span class="tag <?= $hotel['hotel_availability'] ? 'available' : 'unavailable' ?>">
+            <?= $hotel['hotel_availability'] ? 'Disponible' : 'Indisponible' ?>
+            </span>
+        </div>
+        </div>
 
-    <div class = "button"> <a href="room_check_controller.php?id=<?= $hotel['hotel_id'] ?>">Choisir cet hôtel</a> 
+        <section class="image-gallery">
+            <!-- IMAGES DES HOTELS-->
+        </section>
+
     </div>
+
+    <div class="button-container">
+    <a class="button-reserve" href="room_check_controller.php?id=<?= $hotel['hotel_id'] ?>">Choisir cet hôtel</a>
+    </div>
+    </section>
+</section>
+
 <?php require_once __DIR__ . '/footer.php'; ?>
 </body>
 </html>
