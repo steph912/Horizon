@@ -82,9 +82,8 @@
         <div class="flip-content">
           <h4>Réserver un hôtel</h4>
           <ul>
-            <li>Filtres par emplacement, prix et services</li>
+            <li>Filtres par emplacement et prix</li>
             <li>Photos, avis et descriptions claires</li>
-            <li>Réservation flexible avec annulation possible</li>
           </ul>
           <p class="flip-summary">Trouvez l’hébergement qui vous correspond en quelques clics.</p>
         </div>
@@ -103,7 +102,7 @@
         <div class="flip-content">
           <h4>Réserver un vol</h4>
           <ul>
-            <li>Comparez les compagnies, horaires et escales</li>
+            <li>Comparez les compagnies, horaires et prix</li>
             <li>Réservation rapide avec confirmation immédiate</li>
           </ul>
           <p class="flip-summary">Trouvez le meilleur vol pour votre voyage en toute simplicité.</p>
@@ -144,7 +143,7 @@
         <div class="flip-content">
           <h4>Construire un circuit</h4>
           <ul>
-            <li>Choisissez une destination ou laissez-vous guider</li>
+            <li>Choisissez une ou plusieurs destinations ou laissez-vous guider</li>
             <li>On regroupe vols, hébergements et activités</li>
             <li>Une offre claire, personnalisée et sans stress</li>
           </ul>
