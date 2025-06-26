@@ -12,7 +12,7 @@ function insertHotel($db, $data) {
         $data['hotel_availability'],
         $data['hotel_type'],
         $data['hotel_capacity'],
-        $data['hotel_rating'],
+        $data['hotel_rating'] . ' étoiles',
         $data['hotel_description'],
         (float)$data['hotel_price'],
         $data['city_id']

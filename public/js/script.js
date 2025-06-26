@@ -30,3 +30,25 @@ window.onload = function () {
     showPopup(popupType, popupMessage);
   }
 };
+
+let roomIndex = 1;
+function addRoomBlock() {
+  const container = document.getElementById('rooms-container');
+  const div = document.createElement('div');
+  div.className = 'room-block';
+  div.innerHTML = `
+    <hr>
+    <label>Nombre total de chambres : <input type="number" name="rooms[${roomIndex}][total_room]" min="1" required></label><br>
+    <label>Occupation max : <input type="number" name="rooms[${roomIndex}][room_occupancy]" min="1" required></label><br>
+    <label>Nom de la chambre : <input type="text" name="rooms[${roomIndex}][room_name]" required></label><br>
+    <label>Description : <input type="text" name="rooms[${roomIndex}][room_description]"></label><br>
+    <label>Prix : <input type="number" name="rooms[${roomIndex}][room_price]" min="0" required></label><br>
+    <button type="button" class="remove-room-btn" onclick="removeRoomBlock(this)">Supprimer ce type de chambre</button>
+  `;
+  container.appendChild(div);
+  roomIndex++;
+}
+
+function removeRoomBlock(btn) {
+  btn.parentNode.remove();
+}

@@ -9,6 +9,7 @@
 </head>
 <body>
 <?php require_once __DIR__ . '/company_header.php'; ?>
+<script src="../public//js/script.js"></script>
 <div class = "main-container">
 <div id="popup-message"></div>
 
@@ -55,8 +56,10 @@
         <label>Nom de la chambre : <input type="text" name="rooms[0][room_name]" required></label><br>
         <label>Description : <input type="text" name="rooms[0][room_description]"></label><br>
         <label>Prix : <input type="number" name="rooms[0][room_price]" min="0" required></label><br>
+      </div>
     </div>
-    </div>
+    <button type="button" onclick="addRoomBlock()">Ajouter un type de chambre supplémentaire</button>
+    <br><br>
     <button type="submit">Ajouter l'hôtel et ses chambres</button>
   </form>
 </div>    
@@ -177,7 +180,6 @@
   </form>
 </div>
 </div>
-<script src="../public//js/script.js"></script>
 
 <script>
   const popupMessage = <?= json_encode($popupMessage) ?>;
