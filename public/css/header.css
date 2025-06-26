@@ -1,8 +1,9 @@
 /* HEADER */
-
 header {
   display: flex;
   justify-content: space-between;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 100%;
   width: 100vw;
   height: 15vh;
 }
@@ -10,10 +11,14 @@ header {
 .logo {
   display: flex;
   width: 17vw;
-  background-size: contain;
-  background-position: center;
+  height: 100%;
   justify-content: center;
-  background-repeat: no-repeat;
+  align-items: center;
+}
+
+.logo img {
+  height: 100%;
+  object-fit: contain;
 }
 
 
@@ -21,7 +26,6 @@ nav {
   width: 83vw;
   height: 100%;
   display: flex;
-
 }
 
 nav ul {
@@ -32,13 +36,29 @@ nav ul {
   justify-content: space-evenly;
   align-items: center;
   margin: 0;
+  padding: 0;
 }
 
-nav>ul>li>a {
+nav > ul > li {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+nav > ul > li > a {
   text-decoration: none;
   color: #273755;
-  height: 100%;
-  width: 100%;
+  padding: 0.5rem 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease;
+  border-radius: 9999px;
+}
+
+nav > ul > li > a:hover {
+  background-color: #f2be7a;
+  border-radius: 9999px;
 }
 
 
@@ -50,7 +70,7 @@ nav>ul>li>a {
 .has-menu .menu {
   display: none;
   position: absolute;
-  top: 0;
+  top: 70%;
   left: 0;
   background-color: white;
   padding: 10px;
@@ -70,24 +90,24 @@ nav>ul>li>a {
   color: black;
   text-decoration: none;
   display: block;
-  padding: 5px 10px;
+  padding: 10px 18px;
+  border-radius: 20px;
 }
 
 .menu a:hover {
-  background-color: red;
+  background-color: rgba(255, 174, 66, 0.8);
 }
 
-a.login{
+a.login {
   text-decoration: none;
-  color:black;
+  color: black;
   border: 1px #c8c4c3 solid;
-  padding : 1vw;
+  padding: 1vw;
   border-radius: 7%;
   background-color: white;
-
 }
 
-a.login:hover{
+a.login:hover {
   background-color: #E7721E;
   transition: 1s;
 }
