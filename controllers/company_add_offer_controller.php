@@ -1,8 +1,35 @@
 <?php
 session_start();
 require_once '../models/company_add_offer_model.php';
-extract(getFormData($db));
 
+$last_hotel_id = null;
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (isset($_POST['type']) && $_POST['type'] === 'hotel') {
+        // Ajout hôtel
+        $last_hotel_id = insertHotel($db, $_POST);
+        $_SESSION['popup_message'] = "Hôtel ajouté. Ajoutez maintenant les chambres.";
+        $_SESSION['popup_type'] = "success";
+    } elseif (isset($_POST['type']) && $_POST['type'] === 'room') {
+        // Ajout chambre
+        insertRoom($db, $_POST);
+        $_SESSION['popup_message'] = "Chambre ajoutée à l'hôtel.";
+        $_SESSION['popup_type'] = "success";
+        $last_hotel_id = $_POST['hotel_id'];
+    } elseif (isset($_POST['type']) && $_POST['type'] === 'hotel_with_rooms') {
+        // Ajout hôtel
+        $last_hotel_id = insertHotel($db, $_POST);
+        // Ajout des chambres
+        if (!empty($_POST['rooms']) && is_array($_POST['rooms'])) {
+            foreach ($_POST['rooms'] as $room) {
+                $room['hotel_id'] = $last_hotel_id;
+                insertRoom($db, $room);
+            }
+        }
+        $_SESSION['popup_message'] = "Hôtel et chambres ajoutés avec succès.";
+        $_SESSION['popup_type'] = "success";
+    }
+}
 
 $popupMessage = $_SESSION['popup_message'] ?? '';
 $popupType = $_SESSION['popup_type'] ?? '';
@@ -29,5 +56,11 @@ if (isset($_GET['error']) && isset($_GET['from']) && $_GET['from'] === 'controll
     }
 }
 
+$last_hotel_name = '';
+if (!empty($last_hotel_id)) {
+    $last_hotel_name = getHotelNameById($db, $last_hotel_id);
+}
+
+$hotel_cities = getAllCities($db);
 
 require_once __DIR__."/../views/company_add_offer_view.php";

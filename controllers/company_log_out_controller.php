@@ -2,4 +2,4 @@
 
 session_destroy();
 
-header('Location: ../controllers/company_connection_controller.php');
+header('Location: ../controllers/company_connection_controllers.php');
