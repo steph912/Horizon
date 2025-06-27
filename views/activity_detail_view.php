@@ -13,8 +13,9 @@
 
 <div class="title"><?= htmlspecialchars($activity['activity_name']) ?></div>
 <div class="description"><?= (htmlspecialchars($activity['description'])) ?></div>
-<p>Prix : <?= $activity['price'] ?>€ </p>
-
+<?php if (!is_null($activity['price'])): ?>
+    <p>Prix : <?= htmlspecialchars($activity['price']) ?>€</p>
+<?php endif; ?>
 
 <!-- handle display of opening and closing hours for musées, restaurants, etc. -->
 <?php if ($activity['activity_type'] === 'venue'){ ?>
@@ -22,7 +23,7 @@
     <strong>Opening Hours</strong><br>
     <?php
         $daysOpen = array_column($activity['timeslots'], 'day');
-        foreach (['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'] as $day) {
+        foreach (['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'] as $day) {
             $found = false;
                 foreach ($activity['timeslots'] as $slot) {
                     if ($slot['day'] === $day) {
@@ -112,180 +113,180 @@
 </script>
 
 <script>
-    const PRICING = <?= $activity['price'] ?>;
-    let currentMonth = 5; // June
-    let currentYear = 2025;
-    let dayOfWeekSlots = new Set();
-    let dateRanges = [];
-    let selectedDate = new Date(currentYear, currentMonth, 18); //default
+        const PRICING = <?= $activity['price'] ?>;
+        let currentMonth = 5; // June
+        let currentYear = 2025;
+        let dayOfWeekSlots = new Set();
+        let dateRanges = [];
+        let selectedDate = new Date(currentYear, currentMonth, 18); //default
 
-    const calendarWrapper = document.getElementById('calendar-wrapper');
-    const selectedDateDisplay = document.getElementById('selected-date');
-    const selectedDateInput = document.getElementById('selectedDateInput');
+        const calendarWrapper = document.getElementById('calendar-wrapper');
+        const selectedDateDisplay = document.getElementById('selected-date');
+        const selectedDateInput = document.getElementById('selectedDateInput');
 
-    function formatDateLocalISO(date) {
-        // Ensures date string is in yyyy-mm-dd using local time
-        const offsetDate = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
-        return offsetDate.toISOString().split('T')[0];
-    }
-
-    document.getElementById('date-picker-toggle').addEventListener('click', (e) => {
-        e.stopPropagation();
-        calendarWrapper.style.display = calendarWrapper.style.display === 'block' ? 'none' : 'block';
-    });
-
-    document.addEventListener('click', function (e) {
-        if (!document.getElementById('date-picker-toggle').contains(e.target)) {
-            calendarWrapper.style.display = 'none';
+        function formatDateLocalISO(date) {
+            // Ensures date string is in yyyy-mm-dd using local time
+            const offsetDate = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+            return offsetDate.toISOString().split('T')[0];
         }
-    });
 
-    document.getElementById('prev-month').addEventListener('click', (e) => {
-        e.stopPropagation();
-        updateCalendar(-1);
-    });
-
-    document.getElementById('next-month').addEventListener('click', (e) => {
-        e.stopPropagation();
-        updateCalendar(1);
-    });
-
-    function formatDateLabel(date) {
-        return date.toLocaleDateString('fr-FR', {
-            weekday: 'short',
-            month: 'short',
-            day: 'numeric'
-        });
-    }
-
-    function formatMonth(month, year) {
-        return new Date(year, month).toLocaleString('default', { month: 'long', year: 'numeric' });
-    }
-
-    function isDateAvailable(date) {
-        const dow = date.getDay();
-        if (dayOfWeekSlots.has(dow)) return true;
-
-        return dateRanges.some(range => {
-            const start = new Date(range.start_date);
-            const end = new Date(range.end_date);
-            return date >= start && date <= end;
-        });
-    }
-
-    function generateCalendar(month, year) {
-        const container = document.getElementById('calendar-days');
-        const header = document.getElementById('calendar-month');
-        container.innerHTML = '';
-        header.textContent = formatMonth(month, year);
-
-        const firstDay = new Date(year, month, 1).getDay();
-        const totalDays = new Date(year, month + 1, 0).getDate();
-
-        const weekdayNames = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
-        weekdayNames.forEach(day => {
-            const label = document.createElement('div');
-            label.className = 'calendar-day';
-            label.textContent = day;
-            container.appendChild(label);
+        document.getElementById('date-picker-toggle').addEventListener('click', (e) => {
+            e.stopPropagation();
+            calendarWrapper.style.display = calendarWrapper.style.display === 'block' ? 'none' : 'block';
         });
 
-        for (let i = 0; i < firstDay; i++) {
-            const blank = document.createElement('div');
-            container.appendChild(blank);
-        }
-
-        for (let day = 1; day <= totalDays; day++) {
-            const date = new Date(year, month, day);
-            const isAvailable = isDateAvailable(date);
-
-            const div = document.createElement('div');
-            div.className = 'day';
-            if (!isAvailable) {
-                div.classList.add('inactive');
-            } else {
-                div.classList.add('available');
-                div.addEventListener('click', () => {
-                    selectedDate = date;
-                    selectedDateDisplay.textContent = formatDateLabel(date);
-                    selectedDateInput.value = formatDateLocalISO(date);
-                    calendarWrapper.style.display = 'none';
-                    generateCalendar(month, year);
-                });
+        document.addEventListener('click', function (e) {
+            if (!document.getElementById('date-picker-toggle').contains(e.target)) {
+                calendarWrapper.style.display = 'none';
             }
+        });
 
-            if (
-                selectedDate &&
-                selectedDate.getDate() === day &&
-                selectedDate.getMonth() === month &&
-                selectedDate.getFullYear() === year
-            ) {
-                div.classList.add('selected');
-            }
+        document.getElementById('prev-month').addEventListener('click', (e) => {
+            e.stopPropagation();
+            updateCalendar(-1);
+        });
 
-            div.innerHTML = `${day}<br/>${isAvailable ? '$' + PRICING : ''}`;
-            container.appendChild(div);
-        }
-    }
+        document.getElementById('next-month').addEventListener('click', (e) => {
+            e.stopPropagation();
+            updateCalendar(1);
+        });
 
-    function updateCalendar(direction) {
-        currentMonth += direction;
-        if (currentMonth > 11) {
-            currentMonth = 0;
-            currentYear++;
-        } else if (currentMonth < 0) {
-            currentMonth = 11;
-            currentYear--;
-        }
-        generateCalendar(currentMonth, currentYear);
-    }
-
-    // Initialize available slots and ranges
-    dayOfWeekSlots.clear();
-    dateRanges = [];
-
-    timeslots.forEach(slot => {
-        if (slot.day !== undefined && typeof slot.day === 'string') {
-            const dayMap = {
-                'Lundi': 0, 'Mardi': 1, 'Mercredi': 2, 'Jeudi': 3, 'Vendredi': 4, 'Samedi': 5, 'Dimanche': 6
-            };
-            if (dayMap[slot.day] !== undefined) {
-                dayOfWeekSlots.add(dayMap[slot.day]);
-            }
-        }
-
-        if (slot.start_date && slot.end_date) {
-            dateRanges.push({
-                start_date: slot.start_date,
-                end_date: slot.end_date
+        function formatDateLabel(date) {
+            return date.toLocaleDateString('fr-FR', {
+                weekday: 'short',
+                month: 'short',
+                day: 'numeric'
             });
         }
-    });
 
-    // Initial render
-    selectedDateDisplay.textContent = formatDateLabel(selectedDate);
-    selectedDateInput.value = formatDateLocalISO(selectedDate);
-    generateCalendar(currentMonth, currentYear);
+        function formatMonth(month, year) {
+            return new Date(year, month).toLocaleString('default', { month: 'long', year: 'numeric' });
+        }
 
-document.getElementById('availabilityForm').addEventListener('submit', function(event) {
-    event.preventDefault();
+        function isDateAvailable(date) {
+            const dow = date.getDay() === 0 ? 7 : date.getDay();            
+            if (dayOfWeekSlots.has(dow)) return true;
 
-    const form = event.target;
-    const formData = new FormData(form);
-    const params = new URLSearchParams(formData).toString();
-    const resultDiv = document.getElementById('availabilityResults');
+            return dateRanges.some(range => {
+                const start = new Date(range.start_date);
+                const end = new Date(range.end_date);
+                return date >= start && date <= end;
+            });
+        }
 
-    fetch(form.action + '?' + params)
-        .then(response => response.text())
-        .then(html => {
-            resultDiv.innerHTML = html;
-            resultDiv.style.display = 'block';
-        })
-        .catch(() => {
-            resultDiv.innerHTML = "<p>Error fetching availability.</p>";
-            resultDiv.style.display = 'block';
+        function generateCalendar(month, year) {
+            const container = document.getElementById('calendar-days');
+            const header = document.getElementById('calendar-month');
+            container.innerHTML = '';
+            header.textContent = formatMonth(month, year);
+
+            const firstDay = new Date(year, month, 1).getDay();
+            const totalDays = new Date(year, month + 1, 0).getDate();
+
+            const weekdayNames = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
+            weekdayNames.forEach(day => {
+                const label = document.createElement('div');
+                label.className = 'calendar-day';
+                label.textContent = day;
+                container.appendChild(label);
+            });
+
+            for (let i = 0; i < firstDay; i++) {
+                const blank = document.createElement('div');
+                container.appendChild(blank);
+            }
+
+            for (let day = 1; day <= totalDays; day++) {
+                const date = new Date(year, month, day);
+                const isAvailable = isDateAvailable(date);
+
+                const div = document.createElement('div');
+                div.className = 'day';
+                if (!isAvailable) {
+                    div.classList.add('inactive');
+                } else {
+                    div.classList.add('available');
+                    div.addEventListener('click', () => {
+                        selectedDate = date;
+                        selectedDateDisplay.textContent = formatDateLabel(date);
+                        selectedDateInput.value = formatDateLocalISO(date);
+                        calendarWrapper.style.display = 'none';
+                        generateCalendar(month, year);
+                    });
+                }
+
+                if (
+                    selectedDate &&
+                    selectedDate.getDate() === day &&
+                    selectedDate.getMonth() === month &&
+                    selectedDate.getFullYear() === year
+                ) {
+                    div.classList.add('selected');
+                }
+
+                div.innerHTML = `${day}<br/>${isAvailable ? '$' + PRICING : ''}`;
+                container.appendChild(div);
+            }
+        }
+
+        function updateCalendar(direction) {
+            currentMonth += direction;
+            if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            } else if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            }
+            generateCalendar(currentMonth, currentYear);
+        }
+
+        // Initialize available slots and ranges
+        dayOfWeekSlots.clear();
+        dateRanges = [];
+
+        timeslots.forEach(slot => {
+            if (slot.day !== undefined && typeof slot.day === 'string') {
+                const dayMap = {
+                    'Lundi': 1, 'Mardi': 2, 'Mercredi': 3, 'Jeudi': 4, 'Vendredi': 5, 'Samedi': 6, 'Dimanche': 7
+                };
+                if (dayMap[slot.day] !== undefined) {
+                    dayOfWeekSlots.add(dayMap[slot.day]);
+                }
+            }
+
+            if (slot.start_date && slot.end_date) {
+                dateRanges.push({
+                    start_date: slot.start_date,
+                    end_date: slot.end_date
+                });
+            }
         });
-});
+
+        // Initial render
+        selectedDateDisplay.textContent = formatDateLabel(selectedDate);
+        selectedDateInput.value = formatDateLocalISO(selectedDate);
+        generateCalendar(currentMonth, currentYear);
+
+    document.getElementById('availabilityForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        const form = event.target;
+        const formData = new FormData(form);
+        const params = new URLSearchParams(formData).toString();
+        const resultDiv = document.getElementById('availabilityResults');
+
+        fetch(form.action + '?' + params)
+            .then(response => response.text())
+            .then(html => {
+                resultDiv.innerHTML = html;
+                resultDiv.style.display = 'block';
+            })
+            .catch(() => {
+                resultDiv.innerHTML = "<p>Error fetching availability.</p>";
+                resultDiv.style.display = 'block';
+            });
+    });
 </script>
 
 </html>
