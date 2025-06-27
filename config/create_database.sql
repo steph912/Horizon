@@ -27,7 +27,7 @@ CREATE TABLE country (
 );
 
 CREATE TABLE city (
-    city_id INT PRIMARY KEY,
+    city_id INT PRIMARY KEY AUTO_INCREMENT,
     city_name VARCHAR(255) NOT NULL,
     country_id INT NOT NULL,
     FOREIGN KEY (country_id) REFERENCES country(country_id)
@@ -35,7 +35,7 @@ CREATE TABLE city (
 
 
 CREATE TABLE flight_company (
-    flight_company_id INT PRIMARY KEY,
+    flight_company_id INT PRIMARY KEY AUTO_INCREMENT,
     flight_company_name VARCHAR(255) NOT NULL
 );
 
@@ -161,6 +161,7 @@ CREATE TABLE theme (
 CREATE TABLE activity (
     activity_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     activity_name VARCHAR(255) NOT NULL,
+    activity_type ENUM('venue', 'scheduled_event', 'flexible'),
     city_id INT NOT NULL,
     description TEXT,
     is_reservable BOOLEAN NOT NULL,
