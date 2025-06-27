@@ -134,8 +134,6 @@ function getTotalBookingAmountByUser($userId) {
                 SELECT total_amount AS total FROM hotel_booking WHERE user_id = ?
                 UNION ALL
                 SELECT price AS total FROM flight_booking WHERE user_id = ?
-                UNION ALL
-                SELECT price AS total FROM activity_booking WHERE user_id = ?
             ) AS combined_totals
         ";
 
@@ -189,24 +187,11 @@ function clearPanierByUser($userId) {
         $stmt2 = $db->prepare("DELETE FROM flight_booking WHERE user_id = ?");
         $stmt2->execute([$userId]);
 
-        $stmt3 = $db->prepare("DELETE FROM activity_booking WHERE user_id = ?");
-        $stmt3->execute([$userId]);
+        // $stmt3 = $db->prepare("DELETE FROM activity_booking WHERE user_id = ?");
+        // $stmt3->execute([$userId]);
 
     } catch (PDOException $e) {
         die("Erreur lors de la suppression du panier : " . $e->getMessage());
     }
 }
 
-function isValidToken($userId, $token) {
-    global $db;
-
-    $stmt = $db->prepare("SELECT token FROM order_summary WHERE user_id = ?");
-    $stmt->execute([$userId]);
-    $row = $stmt->fetch(PDO::FETCH_ASSOC);
-
-    if (!$row) {
-        return false;
-    }
-
-    return hash_equals($row['token'], $token);
-}
