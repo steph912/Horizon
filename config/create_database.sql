@@ -206,5 +206,13 @@ CREATE TABLE activity_booking (
     FOREIGN KEY (user_id) REFERENCES users(id),
     FOREIGN KEY (activity_id) REFERENCES activity(activity_id),
     FOREIGN KEY (timeslot_id) REFERENCES timeslot(timeslot_id)
-
 );
+
+CREATE TABLE activity_image (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    activity_id INT NOT NULL, 
+    img_URL VARCHAR(255),
+    is_main BOOLEAN DEFAULT FALSE,
+
+    FOREIGN KEY (activity_id) REFERENCES activity(activity_id)
+)

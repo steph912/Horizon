@@ -1,12 +1,70 @@
 USE horizon; 
 
-INSERT INTO theme (theme_name) VALUES
-('Musée'),
-('Galerie d\'art'),
-('Restaurant'),
-('Visite guidée'),
-('Lieu emblématique'),
-('Expérience locale');
+INSERT INTO theme (theme_id, theme_name) VALUES
+(1, 'Culture locale'),
+(2, 'Musées et expositions'),
+(3, 'Galeries d’art'),
+(4, 'Histoire et patrimoine'),
+(5, 'Monuments et statues'),
+(6, 'Architecture'),
+(7, 'Temples'),
+(8, 'Quartiers historiques'),
+(9, 'Lieux emblématiques'),
+(10, 'Visites culturelles guidées'),
+(11, 'Restaurants et spécialités locales'),
+(12, 'Dégustations'),
+(13, 'Street food'),
+(14, 'Ateliers de cuisine'),
+(15, 'Cafés et bars typiques'),
+(16, 'Concerts'),
+(17, 'Fêtes locales'),
+(18, 'Culturels et artistiques'),
+(19, 'Spectacles de rue'),
+(20, 'Représentations théâtrales'),
+(21, 'Soirées à thème'),
+(22, 'Cinéma en plein air'),
+(23, 'Animations de quartier'),
+(24, 'Événements saisonniers'),
+(25, 'Parcs et jardins'),
+(26, 'Espaces verts'),
+(27, 'Points de vue naturels'),
+(28, 'Pique-nique'),
+(29, 'Randonnées douces'),
+(30, 'Bords de mer ou de lacs'),
+(31, 'Activités de plein air'),
+(32, 'Sites naturels accessibles'),
+(33, 'Balades urbaines'),
+(34, 'Circuits à pied'),
+(35, 'Patrimoine médiéval'),
+(36, 'Châteaux'),
+(37, 'Itinéraires thématiques'),
+(38, 'Marchés artisanaux'),
+(39, 'Boutiques de souvenirs'),
+(40, 'Créateurs locaux'),
+(41, 'Librairies'),
+(42, 'Antiquaires et brocantes'),
+(43, 'Spas et thermes'),
+(44, 'Activités relaxantes'),
+(45, 'Yoga et méditation'),
+(46, 'Jardins calmes'),
+(47, 'Espaces de contemplation'),
+(48, 'Activités pour enfants'),
+(49, 'Parcs'),
+(50, 'Espaces familiaux'),
+(51, 'Ateliers pour tous âges'),
+(52, 'Bars et rooftops'),
+(53, 'Ambiances festives'),
+(54, 'Lieux pour sortir le soir'),
+(55, 'Promenades nocturnes'),
+(56, 'Concerts en plein air'),
+(57, 'Expériences locales'),
+(58, 'Lieux méconnus'),
+(59, 'Activités insolites'),
+(60, 'Visites hors des sentiers battus'),
+(61, 'Festivals'), 
+(62, 'Musique live'),
+(63, 'Promenades')
+;
 INSERT INTO activity (
     activity_name, city_id, description, is_reservable, activity_type, availability, price
 ) VALUES
@@ -31,27 +89,77 @@ INSERT INTO activity (
 ('Busan Night Market Food Tour', 238, 'Discover the flavors of Busan at night with a food-savvy guide.', TRUE, 'scheduled_event', TRUE, 25),
 ('Tokyo Shrine & Temple Tour', 226, 'Visit ancient shrines and temples with cultural commentary.', TRUE, 'scheduled_event', TRUE, 40);
 
+
+INSERT INTO activity (activity_id, activity_name, city_id, description, is_reservable, activity_type, price, availability) VALUES
+(1, 'Musée du Louvre', 147, 'Le plus grand musée d\'art du monde.', FALSE, 'venue', 17, TRUE),
+(2, 'Tour guidé du quartier Montmartre', 147, 'Balade culturelle à travers le quartier des artistes.', TRUE, 'scheduled_event', 25, TRUE),
+(3, 'Croisière sur la Seine', 147, 'Découvrez Paris depuis la Seine avec commentaires audio.', TRUE, 'scheduled_event', 20, TRUE),
+(4, 'Pique-nique au Jardin du Luxembourg', 147, 'Moment de détente dans l’un des plus beaux parcs parisiens.', FALSE, 'flexible', 0, TRUE),
+(5, 'Atelier de fabrication de croissants', 147, 'Apprenez à faire des croissants avec un chef parisien.', TRUE, 'scheduled_event', 45, TRUE),
+(6, 'Concert de musique classique à la Sainte-Chapelle', 147, 'Une performance unique dans un lieu historique.', TRUE, 'scheduled_event', 35, TRUE),
+(7, 'Découverte du street art dans le 13e', 147, 'Balade artistique autour des fresques murales.', TRUE, 'scheduled_event', 18, TRUE),
+(8, 'Marché artisanal du Marais', 147, 'Produits locaux et créations artisanales à découvrir.', FALSE, 'venue', 0, TRUE),
+(9, 'Jardin des Plantes', 147, 'Jardin botanique avec musée et ménagerie.', FALSE, 'flexible', 0, TRUE),
+(10, 'Visite nocturne de la Tour Eiffel', 147, 'Découvrez la Dame de fer illuminée la nuit.', TRUE, 'scheduled_event', 30, TRUE),
+(11, 'Dîner sur un rooftop avec vue', 147, 'Cuisine française avec vue panoramique sur Paris.', TRUE, 'scheduled_event', 70, TRUE),
+(12, 'Temple bouddhiste du Bois de Vincennes', 147, 'Lieu de paix et de méditation à Paris.', FALSE, 'venue', 0, TRUE),
+(13, 'Librairie Shakespeare', 147, 'Librairie historique anglophone face à Notre-Dame.', FALSE, 'venue', 0, TRUE),
+(14, 'Atelier de peinture pour enfants', 147, 'Activité créative et ludique pour les plus jeunes.', TRUE, 'scheduled_event', 22, TRUE),
+(15, 'Festival de jazz à Saint-Germain-des-Prés', 147, 'Événement musical emblématique de la scène parisienne.', TRUE, 'scheduled_event', 40, TRUE);
+
 INSERT INTO activity_theme (activity_id, theme_id) VALUES
-(1, 1), (1, 2),
-(2, 4), (2, 6),
-(3, 3), (3, 5),
-(4, 5), (4, 6),
-(5, 1),
-(6, 3), (6, 6),
-(7, 4), (7, 5),
-(8, 3), (8, 6),
-(9, 5),
-(10, 1), (10, 4),
-(11, 5),
-(12, 3),
-(13, 5), (13, 6),
-(14, 5),
-(15, 3), (15, 6),
-(16, 4), (16, 5),
-(17, 4), (17, 5),
-(18, 4), (18, 6),
-(19, 4), (19, 3), (19, 6),
-(20, 4), (20, 5);
+-- Musée du Louvre
+(1, 2), (1, 4), (1, 5),
+-- Tour Montmartre
+(2, 4), (2, 10), (2, 9),
+-- Croisière Seine
+(3, 9), (3, 10), (3, 5),
+-- Jardin Luxembourg
+(4, 25), (4, 48),
+-- Atelier croissants
+(5, 14), (5, 12), (5, 11),
+-- Concert Sainte-Chapelle
+(6, 16), (6, 4),
+-- Street art 13e
+(7, 18), (7, 10), (7, 9),
+-- Marché du Marais
+(8, 12), (8, 11),
+-- Jardin des Plantes
+(9, 25), (9, 48),
+-- Tour Eiffel nuit
+(10, 9), (10, 5),
+-- Dîner rooftop
+(11, 11), (11, 9),
+-- Temple bouddhiste
+(12, 4), (12, 10),
+-- Librairie Shakespeare
+(13, 4), (13, 2),
+-- Atelier enfants
+(14, 48), (14, 18),
+-- Festival de jazz
+(15, 16), (15, 18);
+
+-- INSERT INTO activity_theme (activity_id, theme_id) VALUES
+-- (1, 1), (1, 2),
+-- (2, 4), (2, 6),
+-- (3, 3), (3, 5),
+-- (4, 5), (4, 6),
+-- (5, 1),
+-- (6, 3), (6, 6),
+-- (7, 4), (7, 5),
+-- (8, 3), (8, 6),
+-- (9, 5),
+-- (10, 1), (10, 4),
+-- (11, 5),
+-- (12, 3),
+-- (13, 5), (13, 6),
+-- (14, 5),
+-- (15, 3), (15, 6),
+-- (16, 4), (16, 5),
+-- (17, 4), (17, 5),
+-- (18, 4), (18, 6),
+-- (19, 4), (19, 3), (19, 6),
+-- (20, 4), (20, 5);
 
 -- Musée du Louvre: Mon–Sat 09:00–18:00 (9h = 540 minutes)
 INSERT INTO timeslot (activity_id, day_of_week, start_time, end_time, duration_minutes)
@@ -140,3 +248,5 @@ VALUES (19, 5, '18:00', 180, 10), (19, 6, '18:00', 180, 10);
 -- Tokyo Shrine & Temple Tour
 INSERT INTO timeslot (activity_id, day_of_week, start_time, duration_minutes, capacity)
 VALUES (20, 1, '10:00', 180, 16), (20, 3, '10:00', 180, 16), (20, 5, '10:00', 180, 16);
+
+
