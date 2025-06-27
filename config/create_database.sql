@@ -73,11 +73,7 @@ CREATE TABLE airport (
 
 -- VOLS POUR CIRCUIT
 CREATE TABLE flight (
-<<<<<<< HEAD
-    flight_id INT PRIMARY KEY AUTO_INCREMENT,
-=======
     flight_id INT AUTO_INCREMENT PRIMARY KEY,
->>>>>>> feature/hrz-99
     flight_number VARCHAR(6) UNIQUE NOT NULL,
     flight_depart_time DATETIME NOT NULL,
     flight_arrive_time DATETIME NOT NULL,
