@@ -3,84 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <title>Recherche d'hôtels</title>
+    <link rel="stylesheet" href="../public/css/flight_find.css">
     <link rel="stylesheet" href="../public/css/header.css">
     <link rel="stylesheet" href="../public/css/footer.css">
-<style>
-  body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-  }
-
-  h1 {
-    text-align: center;
-    font-size: 28px;
-  }
-
-  .container {
-    display: flex;
-    flex-wrap : wrap;
-    justify-content: center;
-    gap: 20px;
-    margin: 40px auto;
-  }
-
-  .form-group {
-    width: 400px;
-    padding: 16px;
-    margin: 15px;
-    border: 1px solid #ccc;
-    border-radius: 12px;
-    box-sizing: border-box;
-    background-color:rgb(139, 185, 237);
-  }
-
-  label {
-    display: block;
-    margin-bottom: 6px;
-    font-size: 16px;
-    font-weight: bold;
-  }
-
-  input,
-  select {
-    width: 95%;
-    padding: 10px;
-    font-size: 15px;
-    border-radius: 6px;
-    border: 1px solid #aaa;
-  }
-
-  button[type="submit"] {
-    width: 200px;
-    margin-top: 20px ;
-    margin-bottom: 20px ;
-
-    padding: 12px 20px;
-    font-size: 16px;
-    border: 1px solid #444;
-    background-color: white;
-    border-radius: 8px;
-    cursor: pointer;
-    display: block;
-    transition: background 0.2s;
-  }
-
-  button[type="submit"]:hover {
-    background: #f3f3f3;
-  }
-</style>
-
-
 </head>
-<body>
+<body >
     <?php require_once __DIR__ . '/header.php'; ?>
-    <h1>Recherche de vols</h1>
 
-    <form action="flight_results_controller.php" method="GET" onSubmit="return validateForm(this);">
-    <div class="container">
+<div class="hero">
+    <h1><strong>Envie de vous envoler ?</strong> Allez, on vous emmène</h1>
+    <p>où vous le voulez, vraiment.</p>
 
-    <div class="form-group">
+    <form class="flight-search-form" action="flight_results_controller.php" method="GET" onSubmit="return validateForm(this);">
+
+    <div class="inputs-row">
+
     <select name="type_flight" id="type_flight" required>
             <option value="1">Aller-Retour</option>
             <option value="2">Aller simple</option>
@@ -88,49 +25,49 @@
         </select>
     </div>
 
+
     <datalist id="airport-list">
-  <?php foreach ($airports as $airport) { ?>
-    <option value="<?= $airport['city_name'] ?>, <?= $airport['airport_name'] ?> - <?= $airport['iata_code'] ?> | <?= $airport['country_name'] ?>">
-  <?php } ?>
-</datalist>
+    <?php foreach ($airports as $airport) { ?>
+        <option value="<?= $airport['city_name'] ?>, <?= $airport['airport_name'] ?> - <?= $airport['iata_code'] ?> | <?= $airport['country_name'] ?>">
+    <?php } ?>
+    </datalist>
 
-    <div class="form-group">  
-    <input list="airport-list" name="airport_depart" placeholder="Départ">
-    </div>
-    <div class="form-group">  
-    <input list="airport-list" name="airport_arrive" placeholder="Arrivée">
+    <div class="inputs-row">
+        <input list="airport-list" name="airport_depart" placeholder="Point de départ">
+        <input list="airport-list" name="airport_arrive" placeholder="Point d'arrivée">
     </div>
 
+    <div class="inputs-row">
+        <div class="input-block">
+            <label for="date_aller">Date de départ</label>
+            <input name="date_aller" id="date_aller" type="date" required />
+        </div>
 
-
-    <div class="form-group">
-        <label for="date_aller">Aller</label>
-        <input name="date_aller" id="date_aller" type="date" required />
+        <div class="input-block" id="retour-block">
+            <label for="date_retour" id="retour-label">Date d'arrivée</label>
+            <input name="date_retour" id="date_retour" type="date" required />
+        </div>
     </div>
 
-     <div class="form-group" id="retour-label">
-        <label for="date_retour" >Retour</label>
-        <input name="date_retour" id="date_retour" type="date" required />
-    </div>
 
-    <div class="form-group">
-        <label for="guests">Voyageurs</label>
+    <div class="inputs-row">
+    <label for="guests"></label>
         <select name="guests" id="guests" required>
-            <option value="0">0</option>
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-            <option value="4">4</option>
-            <option value="5">5</option>
-            <option value="6">6</option>
-            <option value="7">7</option>
-            <option value="8">8</option>
-            <option value="9">9</option>
-            <option value="10">10</option>
+                <option value="" disabled selected hidden>Voyageurs ?</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
         </select>
     </div>
-  
-    <div class="form-group">
+
+    <div class="inputs-row">
         <select name="sort" >
             <option value="">-- Trier par --</option>
             <option value="prix_asc">Prix croissant</option>
@@ -139,18 +76,17 @@
     </div>
 
     <button type="submit">Rechercher</button>
-
-    </div>
-
-        
-
 </form>
-
 <a href="../controllers/home_controller.php">Retour</a>
 
 
-    <script>
+</div>
 
+
+<?php require_once __DIR__ . '/footer.php'; ?>
+
+
+<script>
 //bloque l'utilisateur de choisir le passé - on vous emmène où vous le voulez mais pas jusqu'à là quoi
 document.addEventListener("DOMContentLoaded", function() {
     const startDate = document.getElementById("date_aller");
@@ -165,7 +101,7 @@ document.addEventListener("DOMContentLoaded", function() {
 //faire disparaitre date d'arrivée si l'utilisateur choisi aller-simple
 function toggleRetourDate() {
     const flightType = document.getElementById("type_flight").value;
-    const retourLabel = document.getElementById("retour-label");
+    const retourLabel = document.getElementById("retour-block");
     const retourInput = document.getElementById("date_retour");
 
     if (flightType === "2") { //aller simple -> non retour
@@ -220,6 +156,8 @@ function toggleRetourDate() {
     }
     </script>
 
-    <?php require_once __DIR__ . '/footer.php'; ?>
+
+
 </body>
+
 </html>

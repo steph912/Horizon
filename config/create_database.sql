@@ -73,7 +73,11 @@ CREATE TABLE airport (
 
 -- VOLS POUR CIRCUIT
 CREATE TABLE flight (
+<<<<<<< HEAD
     flight_id INT PRIMARY KEY AUTO_INCREMENT,
+=======
+    flight_id INT AUTO_INCREMENT PRIMARY KEY,
+>>>>>>> feature/hrz-99
     flight_number VARCHAR(6) UNIQUE NOT NULL,
     flight_depart_time DATETIME NOT NULL,
     flight_arrive_time DATETIME NOT NULL,
@@ -180,11 +184,28 @@ CREATE TABLE activity_theme (
 CREATE TABLE timeslot (
     timeslot_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     activity_id INT NOT NULL,
-    day_of_week TINYINT, -- 0 (Sunday) to 6 (Saturday), NULL if not applicable
-    start_time TIME,     -- NULL for activities with no specific time
-    end_time TIME,       -- NULL for activities with no specific time
-    start_date DATE,     -- Optional: for one-off events or date-specific tours
-    end_date DATE,       -- Optional: for multi-day events
-    note VARCHAR(255),   -- Optional field like “Only on public holidays”, “Evenings only”, etc.
+    day_of_week TINYINT,           -- 0 (Sunday) to 6 (Saturday), NULL if date-based
+    start_time TIME,-- NULL for flexible events
+    end_time TIME DEFAULT NULL,               
+    duration_minutes INT,          -- Use INT instead of TIME for simplicity
+    start_date DATE,               -- For one-off or seasonal events
+    end_date DATE,                 -- For multi-day or repeating over a range
+    note VARCHAR(255),             -- e.g., “Only on public holidays”
+    capacity INT DEFAULT NULL,     -- For reservable events
+
     FOREIGN KEY (activity_id) REFERENCES activity(activity_id)
+);
+
+CREATE TABLE activity_booking (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    activity_id INT NOT NULL,
+    timeslot_id INT NOT NULL,
+    guests INT NOT NULL,
+    price INT NOT NULL,
+
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (activity_id) REFERENCES activity(activity_id),
+    FOREIGN KEY (timeslot_id) REFERENCES timeslot(timeslot_id)
+
 );

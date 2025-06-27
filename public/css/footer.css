@@ -5,6 +5,7 @@ footer {
   justify-content: space-evenly;
   height: fit-content;
   padding-bottom: 2vh;
+  background-color: #eaeded;
 }
 
 footer > section {
