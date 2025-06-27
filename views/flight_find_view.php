@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <title>Recherche d'hôtels</title>
-    <link rel="stylesheet" href="../public/css/flight_find.css">
     <link rel="stylesheet" href="../public/css/header.css">
+    <link rel="stylesheet" href="../public/css/flight_find.css">
     <link rel="stylesheet" href="../public/css/footer.css">
 </head>
 <body >
