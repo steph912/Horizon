@@ -146,8 +146,6 @@ CREATE TABLE flight_booking (
 
 );
 
-
-
 CREATE TABLE roombook(
     roombook_id INT AUTO_INCREMENT PRIMARY KEY,
     room_id INT NOT NULL, 

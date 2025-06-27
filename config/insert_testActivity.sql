@@ -30,6 +30,7 @@ INSERT INTO activity (
 ('Historic Venice Walking Tour', 212, 'A journey through the alleys and canals of Venice with local insights.', TRUE, 'scheduled_event', TRUE, 35),
 ('Busan Night Market Food Tour', 238, 'Discover the flavors of Busan at night with a food-savvy guide.', TRUE, 'scheduled_event', TRUE, 25),
 ('Tokyo Shrine & Temple Tour', 226, 'Visit ancient shrines and temples with cultural commentary.', TRUE, 'scheduled_event', TRUE, 40);
+
 INSERT INTO activity_theme (activity_id, theme_id) VALUES
 (1, 1), (1, 2),
 (2, 4), (2, 6),
@@ -55,14 +56,14 @@ INSERT INTO activity_theme (activity_id, theme_id) VALUES
 -- Musée du Louvre: Mon–Sat 09:00–18:00 (9h = 540 minutes)
 INSERT INTO timeslot (activity_id, day_of_week, start_time, end_time, duration_minutes)
 SELECT 1, d, '09:00','19:00', NULL
-FROM (SELECT 1 AS d UNION SELECT 2 UNION SELECT 3 UNION SELECT 4 UNION SELECT 5 UNION SELECT 6) days;
+FROM (SELECT 1 AS d UNION SELECT 2 UNION SELECT 4 UNION SELECT 5 UNION SELECT 6) days;
 
 -- Tour de Montmartre
 INSERT INTO timeslot (activity_id, day_of_week, start_time, duration_minutes, capacity)
 VALUES (2, 3, '10:00', 120, 20), (2, 3, '14:00', 120, 20), (2, 3, '18:00', 120, 20),
  (2, 6, '10:00', 120, 20), (2, 6, '13:00', 120, 20), (2, 6, '17:00', 120, 20);
 
--- Jules Verne Restaurant: Every day 12:00–22:00 (10h = 600 minutes)
+-- Jules Verne Restaurant: Every day 12:00–22:00 
 INSERT INTO timeslot (activity_id, day_of_week, start_time, end_time, duration_minutes, capacity)
 SELECT 3, d, '12:00','22:00', NULL, 50
 FROM (SELECT 0 AS d UNION SELECT 1 UNION SELECT 2 UNION SELECT 3 UNION SELECT 4 UNION SELECT 5 UNION SELECT 6) days;
@@ -74,7 +75,7 @@ INSERT INTO timeslot (activity_id, day_of_week, start_time, end_time, duration_m
 SELECT 5, d, '10:00','19:00', NULL
 FROM (SELECT 1 AS d UNION SELECT 2 UNION SELECT 3 UNION SELECT 4 UNION SELECT 5 UNION SELECT 6) days;
 
--- Mercado de San Miguel: Every day 11:00–23:00 (12h = 720 minutes)
+-- Mercado de San Miguel: Every day 11:00–23:00 
 INSERT INTO timeslot (activity_id, day_of_week, start_time, end_time, duration_minutes)
 SELECT 6, d, '11:00','23:00', NULL FROM (SELECT 0 AS d UNION SELECT 1 UNION SELECT 2 UNION SELECT 3 UNION SELECT 4 UNION SELECT 5 UNION SELECT 6) days;
 
