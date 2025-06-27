@@ -11,100 +11,106 @@
 <body>
 <?php require_once __DIR__ . '/header.php'; ?>
 
-<div class="title"><?= htmlspecialchars($activity['activity_name']) ?></div>
-<div class="description"><?= (htmlspecialchars($activity['description'])) ?></div>
-<?php if (!is_null($activity['price'])): ?>
-    <p>Prix : <?= htmlspecialchars($activity['price']) ?>€</p>
-<?php endif; ?>
+<div class="activity-main-container">
+    <div class="activity-main-grid">
+        <!-- LEFT SIDE -->
+        <div class="activity-info-column">
+            <div class="title"><?= htmlspecialchars($activity['activity_name']) ?></div>
+            <div class="description"><?= htmlspecialchars($activity['description']) ?></div>
+            <?php if (!is_null($activity['price'])): ?>
+                <p class="price">Prix : <?= htmlspecialchars($activity['price']) ?>€</p>
+            <?php endif; ?>
 
-<!-- handle display of opening and closing hours for musées, restaurants, etc. -->
-<?php if ($activity['activity_type'] === 'venue'){ ?>
-    <div class="hours">
-    <strong>Opening Hours</strong><br>
-    <?php
-        $daysOpen = array_column($activity['timeslots'], 'day');
-        foreach (['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'] as $day) {
-            $found = false;
-                foreach ($activity['timeslots'] as $slot) {
-                    if ($slot['day'] === $day) {
-                        echo "$day: {$slot['start']} - {$slot['end']}<br>";
-                        $found = true;
-                    }
-                }
-            if (!$found) {
-                echo "$day: Closed<br>";
-            }
-        }
-    ?>
-    </div>
-
-    <!-- handle display of scheduled activities like tours, classes, ateliers, etc. -->
-    <?php } elseif ($activity['activity_type'] === 'scheduled_event'){ ?>
-        <div class="duration-section">
-        <strong>Duration:</strong>
-        <?php
-            if (!empty($activity['timeslots'])) {
-            $minutes = isset($activity['timeslots'][0]['duration_minutes']) ? (int) $activity['timeslots'][0]['duration_minutes'] : 0;                $hours = floor($minutes / 60);
-            $mins = $minutes % 60;
-            $formatted = $hours . 'h' . ($mins > 0 ? ' ' . $mins . 'm' : '');
-            echo htmlspecialchars($formatted);
-            } else {
-                echo "N/A";
-            }
-        ?>
-        </div>
-        
-        <div class="availability-bar">
-            <div class="availability-title">Select date and travelers</div>
-
-            <form id="availabilityForm" class="availability-form" action="activity_checkAvailability_controller.php" method="GET">
-                <input type="hidden" name="date" id="selectedDateInput">
-
-                <div class="input-wrapper" id="date-picker-toggle">
-                    <span class="icon">📅</span>
-                    <div class="date-display" id="selected-date"></div>
-
-                    <div class="calendar-dropdown" id="calendar-wrapper" style="display: none;">
-                        <div class="calendar-container">
-                            <div class="calendar-header">
-                                <span class="nav" id="prev-month">&#8592;</span>
-                                <span id="calendar-month"></span>
-                                <span class="nav" id="next-month">&#8594;</span>
-                            </div>
-                            <div class="calendar-grid" id="calendar-days"></div>
-
-                        </div>
-                    </div>
+            <?php if ($activity['activity_type'] === 'venue'){ ?>
+                <div class="hours">
+                    <strong>Horaires d'ouverture</strong><br>
+                    <?php
+                        $daysOpen = array_column($activity['timeslots'], 'day');
+                        foreach (['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'] as $day) {
+                            $found = false;
+                            foreach ($activity['timeslots'] as $slot) {
+                                if ($slot['day'] === $day) {
+                                    echo "$day : {$slot['start']} - {$slot['end']}<br>";
+                                    $found = true;
+                                }
+                            }
+                            if (!$found) {
+                                echo "$day : Fermé<br>";
+                            }
+                        }
+                    ?>
                 </div>
-                <!-- Guests -->
-                <div class="input-wrapper">
-                    <span class="icon">👥</span>
-                    <input type="number" name="guests" value="2" min="1" max="20" required>
+
+            <?php } elseif ($activity['activity_type'] === 'scheduled_event'){ ?>
+                <div class="duration-section">
+                    <strong>Durée :</strong>
+                    <?php
+                        if (!empty($activity['timeslots'])) {
+                            $minutes = isset($activity['timeslots'][0]['duration_minutes']) ? (int) $activity['timeslots'][0]['duration_minutes'] : 0;
+                            $hours = floor($minutes / 60);
+                            $mins = $minutes % 60;
+                            $formatted = $hours . 'h' . ($mins > 0 ? ' ' . $mins . 'm' : '');
+                            echo htmlspecialchars($formatted);
+                        } else {
+                            echo "N/A";
+                        }
+                    ?>
                 </div>
-                <input type="hidden" name="activity_id" value="<?php echo htmlspecialchars($activity['activity_id']); ?>">
-                <!-- Button -->
-                <button type="submit" class="check-btn">Check availability</button>
-            </form>
-        </div>
-
-       <div id="availabilityResults" style="display: none;"></div>
-
-
-    <!-- handle display of YOLO free activities -->
-    <?php } elseif ($activity['activity_type'] === 'flexible'){  ?>
-        <div class="note-section">
-            <strong>Note</strong><br>
-            <?php foreach ($activity['notes'] as $note){ ?>
-                <div><?= htmlspecialchars($note) ?></div>
             <?php } ?>
         </div>
-    <?php } ?>
 
-    <?php if ($activity['is_reservable']){  ?>
-        <button class="reserve-btn">Reserve</button>
-    <?php } ?>
+        <!-- RIGHT SIDE: availability -->
+        <?php if ($activity['activity_type'] === 'scheduled_event'){ ?>
+            <div class="availability-column">
+                <div class="availability-card">
+                    <div class="availability-title">Sélectionnez une date</div>
 
-    <?php require_once __DIR__ . '/footer.php'; ?>
+                    <form id="availabilityForm" class="availability-form" action="activity_checkAvailability_controller.php" method="GET">
+                        <input type="hidden" name="date" id="selectedDateInput">
+
+                        <div class="input-wrapper" id="date-picker-toggle">
+                            <span class="icon">📅</span>
+                            <div class="date-display" id="selected-date"></div>
+
+                            <div class="calendar-dropdown" id="calendar-wrapper" style="display: none;">
+                                <div class="calendar-container">
+                                    <div class="calendar-header">
+                                        <span class="nav" id="prev-month">&#8592;</span>
+                                        <span id="calendar-month"></span>
+                                        <span class="nav" id="next-month">&#8594;</span>
+                                    </div>
+                                    <div class="calendar-grid" id="calendar-days"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-wrapper">
+                            <span class="icon">👥</span>
+                            <input type="number" name="guests" value="2" min="1" max="20" required>
+                        </div>
+
+                        <input type="hidden" name="activity_id" value="<?php echo htmlspecialchars($activity['activity_id']); ?>">
+                        <button type="submit" class="check-btn">Vérifier la disponibilité</button>
+                    </form>
+                </div>
+
+                <div id="availabilityResults" style="display: none;"></div>
+            </div>
+        <?php } ?>
+
+        <!-- Flexible activity notes -->
+        <?php if ($activity['activity_type'] === 'flexible'){ ?>
+            <div class="note-section">
+                <strong>Note</strong><br>
+                <?php foreach ($activity['notes'] as $note){ ?>
+                    <div><?= htmlspecialchars($note) ?></div>
+                <?php } ?>
+            </div>
+        <?php } ?>
+    </div>
+</div>
+
+<?php require_once __DIR__ . '/footer.php'; ?>
 
 </body>
 

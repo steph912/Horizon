@@ -18,4 +18,10 @@ if ($city_id) {
         $activities = getActivitiesInCity($city_id);
     }
 }
+
+foreach ($activities as &$activity) {
+    $activity['main_image'] = getMainActivityImage($activity['activity_id']);
+}
+unset($activity);
+
 require_once __DIR__ . '/../views/activity_results_view.php';

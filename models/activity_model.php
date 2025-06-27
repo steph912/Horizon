@@ -142,3 +142,27 @@ function getThemeByCity($city) {
     $query->execute();
     return $query->fetchAll();
 }
+
+function getMainActivityImage($activity_id) {
+    global $db;
+    $sql = "
+    SELECT img_URL 
+    FROM activity_image 
+    WHERE activity_id = :activity_id 
+    AND is_main = TRUE LIMIT 1";
+    $query = $db->prepare($sql);
+    $query->execute([':activity_id' => $activity_id]);
+    $result = $query->fetch(PDO::FETCH_ASSOC);
+    return $result ? $result['img_URL'] : null;
+}
+
+function getActivityImages($activity_id) {
+    global $db;
+    $sql = "
+    SELECT img_URL, is_main 
+    FROM activity_image 
+    WHERE activity_id = :activity_id";
+    $query = $db->prepare($sql);
+    $query->execute([':activity_id' => $activity_id]);
+    return $query->fetchAll(PDO::FETCH_ASSOC);
+}
