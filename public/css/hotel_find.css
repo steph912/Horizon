@@ -77,10 +77,9 @@ button[type="submit"]:hover {
 }
 
 a {
-    display: inline-block;
-    margin-top: 10px;
-    color: #007BFF;
-    text-decoration: none;
-    font-weight: 500;
-    font-size: 0.9rem;
+  display: inline-block;
+  color: #007BFF;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 100%;
 }
