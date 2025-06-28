@@ -1243,62 +1243,53 @@ INSERT INTO hotel (hotel_id, hotel_name, hotel_availability, hotel_type, hotel_c
 (9, 'Tokyo Grand Séjour', TRUE, 'Luxe', 30, '4 étoiles', 'Confort et tradition au cœur de Tokyo', 280, 226), -- Tokyo
 (10, 'Retraite Zen Kyoto', TRUE, 'Boutique', 10, '3 étoiles', 'Séjour paisible dans le vieux Kyoto', 200, 226), -- Tokyo
 (11, 'Hôtel Sakura', TRUE, 'Ryokan moderne', 12, '5 étoiles', 'Expérience japonaise avec confort moderne', 330, 226), -- Tokyo
-(12, 'Shibuya City Hôtel', TRUE, 'Urbain', 20, '4 étoiles', 'Hôtel branché au centre de Shibuya', 270, 226), -- Tokyo
-(13, 'Hotel Rome', TRUE, 'Hôtels', 20, '2', 'Meilleur Hotel de Rome', 100, 213);
+(12, 'Shibuya City Hôtel', TRUE, 'Urbain', 20, '4 étoiles', 'Hôtel branché au centre de Shibuya', 270, 226); -- Tokyo
 
 INSERT INTO hotel_image (hotel_id, image_url, is_main) VALUES
 (1, '/horizon/public/images/studio-with-eiffel-tower.jpg', TRUE),
 (1, '/horizon/public/images/salle de bain paris.jpg', FALSE),
 (1, '/horizon/public/images/hotel_salon_paris.jpg', FALSE),
-
 (2, '/horizon/public/images/appartement tour eiffel.jpeg', TRUE),
 (2, '/horizon/public/images/salon appart paris.jpg', FALSE),
 (2, '/horizon/public/images/salon appart paris2.jpeg', FALSE),
 (2, '/horizon/public/images/salon appart paris3.jpeg', FALSE),
-
 (3, '/horizon/public/images/hotel opéra.jpeg', TRUE),
 (3, '/horizon/public/images/chambre opéra.jpeg', FALSE),
 (3, '/horizon/public/images/chambre opéra2.jpeg', FALSE),
 (3, '/horizon/public/images/intérieur opéra.jpeg', FALSE),
-
 (4, '/horizon/public/images/paris hotel.jpeg', TRUE),
 (4, '/horizon/public/images/chambre paris hotel 2 étoiles.jpeg', FALSE),
 (4, '/horizon/public/images/chambre paris hotel.jpeg', FALSE),
 (4, '/horizon/public/images/chambre 3 paris.jpeg', FALSE),
-
-(5, '/horizon/', TRUE),
-(5, '/horizon/', FALSE),
-(5, '/horizon/', FALSE),
-(5, '/horizon/', FALSE),
-(6, '/horizon/', TRUE),
-(6, '/horizon/', FALSE),
-(7, '/horizon/', TRUE),
-(7, '/horizon/', FALSE),
-(7, '/horizon/', FALSE),
-(7, '/horizon/', FALSE),
-(8, '/horizon/', TRUE),
-(8, '/horizon/', FALSE),
-(8, '/horizon/', FALSE),
-(9, '/horizon/', TRUE),
-(9, '/horizon/', FALSE),
-(9, '/horizon/', FALSE),
-(10, '/horizon/', TRUE),
-(10, '/horizon/', FALSE),
-(10, '/horizon/', FALSE),
-(10, '/horizon/', FALSE),
-(11, '/horizon/', TRUE),
-(11, '/horizon/', FALSE),
-(11, '/horizon/', FALSE),
-(11, '/horizon/', FALSE),
-(11, '/horizon/', FALSE),
-(12, '/horizon/', TRUE),
-(12, '/horizon/', FALSE),
-(12, '/horizon/', FALSE),
-(13, '/horizon/', TRUE),
-(13, '/horizon/', FALSE),
-(13, '/horizon/', FALSE),
-(13, '/horizon/', FALSE),
-(13, '/horizon/', FALSE);
+(5, '/horizon/public/images/skyline hotel ny.jpeg', TRUE),
+(5, '/horizon/public/images/hotel newyork.jpg', FALSE),
+(5, '/horizon/public/images/NY chambre.jpeg', FALSE),
+(5, '/horizon/public/images/NY chambre2.jpeg', FALSE),
+(6, '/horizon/public/images/auberge ny.jpeg', TRUE),
+(6, '/horizon/public/images/auberge ny 3.jpeg', FALSE),
+(6, '/horizon/public/images/chambre auberge ny2.jpeg', FALSE),
+(6, '/horizon/public/images/chambre ny auberge.jpeg', FALSE),
+(7, '/horizon/public/images/hotel ny.jpeg', TRUE),
+(7, '/horizon/public/images/chambre ny.jpeg', FALSE),
+(7, '/horizon/public/images/chambre ny2.jpeg', FALSE),
+(8, '/horizon/public/images/central park hotel.jpeg', TRUE),
+(8, '/horizon/public/images/central park chaambre 2.jpeg', FALSE),
+(8, '/horizon/public/images/central park chambre.jpeg', FALSE),
+(9, '/horizon/public/images/hotel tokyo.jpeg', TRUE),
+(9, '/horizon/public/images/chambre tokyo.jpeg', FALSE),
+(9, '/horizon/public/images/chambre tokyo2.jpeg', FALSE),
+(10, '/horizon/public/images/hotel zen retraire.jpeg', TRUE),
+(10, '/horizon/public/images/chambre tokyo zen.jpeg', FALSE),
+(10, '/horizon/public/images/chambre tokyo zen2.jpeg', FALSE),
+(10, '/horizon/public/images/chambre tokyo zen3.jpeg', FALSE),
+(11, '/horizon/public/images/sakura hotel.jpeg', TRUE),
+(11, '/horizon/public/images/chambre sakura.jpeg', FALSE),
+(11, '/horizon/public/images/chambre sakura2.jpeg', FALSE),
+(11, '/horizon/public/images/chambre sakura3.jpeg', FALSE),
+(11, '/horizon/public/images/chambre sakura4.jpeg', FALSE),
+(12, '/horizon/public/images/shibuya hotel.jpg', TRUE),
+(12, '/horizon/public/images/chambre shibuya.jpeg', FALSE),
+(12, '/horizon/public/images/chambre shibuya2.jpeg', FALSE);
 
 INSERT INTO room (hotel_id, total_room, room_occupancy, room_name, room_description, room_price) VALUES
 (1, 10, 2, 'Chambre Deluxe', 'Chambre avec vue sur la Tour Eiffel', 180),
@@ -1324,8 +1315,7 @@ INSERT INTO room (hotel_id, total_room, room_occupancy, room_name, room_descript
 (11, 6, 2, 'Chambre Sakura', 'Décor floral avec tatami', 260),
 (11, 3, 3, 'Suite Sakura Deluxe', 'Avec bain japonais privé', 340),
 (12, 8, 2, 'Chambre Urbaine', 'Style moderne en plein centre', 230),
-(12, 4, 1, 'Mini Chambre', 'Parfait pour courts séjours', 170),
-(13, 4, 1, 'Mini Chambre', 'Parfait pour courts séjours', 170);
+(12, 4, 1, 'Mini Chambre', 'Parfait pour courts séjours', 170);
 
 
 -- Vols d'aller retour pour les tests VOLS 

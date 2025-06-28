@@ -110,8 +110,6 @@ CREATE TABLE hotel (
     FOREIGN KEY (city_id) REFERENCES city(city_id)
 );
 
-drop table hotel_image
-
 CREATE TABLE hotel_image (
     image_id INT AUTO_INCREMENT PRIMARY KEY,
     hotel_id INT NOT NULL,
