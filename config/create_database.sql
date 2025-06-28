@@ -166,6 +166,7 @@ CREATE TABLE activity (
     description TEXT,
     is_reservable BOOLEAN NOT NULL,
     availability BOOLEAN NOT NULL DEFAULT TRUE,
+    price INT,
     FOREIGN KEY (city_id) REFERENCES city(city_id)
 );
 
