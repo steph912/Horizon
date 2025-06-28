@@ -1,13 +1,14 @@
 <?php
 // Database connection settings
 $host = '127.0.0.1';  
-$port = 8889;         
+// $port = 8889;         
 $db_user = 'root';
 $db_password = '';
 $dbName = 'horizon';
 
 try {
-    $pdo = new PDO("mysql:host=$host;port=$port;charset=utf8mb4", $db_user, $db_password);
+    //$pdo = new PDO("mysql:host=$host;port=$port;charset=utf8mb4", $db_user, $db_password);
+    $pdo = new PDO("mysql:host=$host;charset=utf8mb4", $db_user, $db_password);
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     
     $pdo->exec("USE `$dbName`");

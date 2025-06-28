@@ -1304,14 +1304,14 @@ INSERT INTO timezone (iata_code, timezone_name) VALUES
 --INSERT CIRCUIT
 INSERT INTO flight (flight_id, flight_number, flight_depart_time, flight_arrive_time, city_depart_id, city_arrive_id, flight_company_id, flight_availability, flight_capacity,  flight_price, airport_depart_id, airport_arrive_id)
 VALUES
-(1, 'AF1001', '2025-06-06 09:00:00', '2025-06-06 11:00:00', 147, 136, 1, TRUE, 150, 135, 149, 138), -- Paris CDG -> Madrid Barajas 
-(2, 'AF1003', '2025-06-09 10:00:00', '2025-06-09 12:30:00', 136, 213, 2, TRUE, 150, 122, 138, 218), -- Madrid Barajas -> Rome Fiumicino
-(3, 'AF1004', '2025-06-13 15:00:00', '2025-06-13 17:00:00', 213, 147, 3, TRUE, 300, 99, 218, 149), -- Rome Fiumicino -> Paris CDG 
-(4, 'AF1009', '2025-06-13 08:00:00', '2025-06-13 10:00:00', 136, 147, 1, TRUE, 150, 135, 138, 149), -- Madrid Barajas -> Paris CDG
-(5, 'AF1005', '2025-06-06 10:00:00', '2025-06-06 12:00:00', 147, 136, 1, TRUE, 150, 130, 149, 138), -- Paris CDG -> Madrid Barajas 
-(6, 'AF1006', '2025-06-09 10:30:00', '2025-06-09 12:30:00', 147, 136, 1, TRUE, 150, 120, 149, 138), -- Paris CDG -> Madrid Barajas 
-(7, 'AF1007', '2025-06-13 15:00:00', '2025-06-13 17:00:00', 136, 147, 1, TRUE, 150, 120, 138, 149), 
-(8, 'AF1008', '2025-06-13 08:00:00', '2025-06-13 10:00:00', 136, 147, 1, TRUE, 150, 135, 138, 149); -- Madrid Barajas -> Paris CDG
+(1, 'AF1001', '2025-07-06 09:00:00', '2025-07-06 11:00:00', 147, 136, 1, TRUE, 150, 135, 149, 138), -- Paris CDG -> Madrid Barajas 
+(2, 'AF1003', '2025-07-09 10:00:00', '2025-07-09 12:30:00', 136, 213, 2, TRUE, 150, 122, 138, 218), -- Madrid Barajas -> Rome Fiumicino
+(3, 'AF1004', '2025-07-13 15:00:00', '2025-07-13 17:00:00', 213, 147, 3, TRUE, 300, 99, 218, 149), -- Rome Fiumicino -> Paris CDG 
+(4, 'AF1009', '2025-07-13 08:00:00', '2025-07-13 10:00:00', 136, 147, 1, TRUE, 150, 135, 138, 149), -- Madrid Barajas -> Paris CDG
+(5, 'AF1005', '2025-07-06 10:00:00', '2025-07-06 12:00:00', 147, 136, 1, TRUE, 150, 130, 149, 138), -- Paris CDG -> Madrid Barajas 
+(6, 'AF1006', '2025-07-09 10:30:00', '2025-07-09 12:30:00', 147, 136, 1, TRUE, 150, 120, 149, 138), -- Paris CDG -> Madrid Barajas 
+(7, 'AF1007', '2025-07-13 15:00:00', '2025-07-13 17:00:00', 136, 147, 1, TRUE, 150, 120, 138, 149), 
+(8, 'AF1008', '2025-07-13 08:00:00', '2025-07-13 10:00:00', 136, 147, 1, TRUE, 150, 135, 138, 149); -- Madrid Barajas -> Paris CDG
 
 INSERT INTO theme (theme_id, theme_name)
 VALUES 
