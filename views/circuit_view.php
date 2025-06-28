@@ -492,7 +492,7 @@ $currentIndex = array_search($step, $steps);
 
 <!-- Hero -->
 <div class="hero">
-    <h1>Envie de vous envoler ? <strong>Allez, on vous emmène</strong></h1>
+    <h1>Construit un circuit! <strong>Allez, on vous emmène</strong></h1>
     <p>où vous le voulez, vraiment.</p>
 </div>
 
@@ -639,7 +639,7 @@ $currentIndex = array_search($step, $steps);
     for ($index = 0; $index < count($sejours) - 1; $index++):
         $sejour = $sejours[$index];
     ?>
-        <fieldset>
+        <fieldset class="hotel-fieldset">
             <legend>
                 <?= ($sejour['ville']) ?> (du
                 <?= ($sejour['date_arrivee']) ?> au
@@ -694,7 +694,7 @@ $currentIndex = array_search($step, $steps);
         $sejour = $sejours[$index];
         $checked = isset($_POST['activities'][$index]) ? $_POST['activities'][$index] : [];
     ?>
-        <fieldset>
+        <fieldset class="activity-fieldset">
             <legend>
                 <?= ($sejour['ville']) ?> (du
                 <?= ($sejour['date_arrivee']) ?> au

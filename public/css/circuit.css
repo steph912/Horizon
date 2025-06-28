@@ -1,7 +1,7 @@
 /* === GLOBAL === */
 body {
     font-family: "Helvetica Neue", sans-serif;
-    background-color: #e3edf8;
+    background-color: #3e4f47;
     margin: 0;
     padding: 0;
 }
@@ -9,26 +9,35 @@ body {
 h1 {
     text-align: center;
     font-size: 24px;
-    color: #1a1a1a;
+    color: white;
     margin: 40px 0 20px;
 }
 
 /* === HERO === */
 .hero {
-    background-color: #d9e7f5;
-    padding: 60px 20px;
+    background-color: #3e4f47;
+    padding: 60px 40px;
     text-align: center;
 }
 
 .hero h1 {
     font-size: 2.5rem;
     font-weight: 700;
-    color: #1a1a1a;
+    margin-top: 0%;;
+    color: white;
 }
 
 .hero p {
     font-size: 1.5rem;
-    color: #666;
+    color: rgb(209, 208, 207);
+}
+
+.step h1 {
+    margin-top: -10%;
+    margin-bottom: 20px;
+    font-size: 24px;
+    color: white;
+    text-align: center;
 }
 
 /* === PROGRESS BAR (unchanged per request) === */
@@ -114,7 +123,10 @@ h1 {
 form {
     display: flex;
     flex-direction: column;
+    margin-top: 0%;
+    margin-bottom: 10%;
     gap: 20px;
+    color:white;
 }
 
 .form-group,
@@ -131,7 +143,7 @@ form {
 
 .form-double {
     flex-direction: row;
-    gap: 20px;
+    gap: 40px;
 }
 
 .form-double label {
@@ -214,4 +226,93 @@ button:hover {
     padding: 15px;
     border-radius: 12px;
     box-shadow: 0 0 5px #0001;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.intermediaire-block button {
+    align-self: center;
+    padding: 10px 24px;
+    background-color: #1a1a1a;
+    color: white;
+    border: none;
+    border-radius: 40px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.intermediaire-block input,
+.intermediaire-block select {
+    width: 100%;
+    max-width: 100%;
+    padding: 12px 18px;
+    font-size: 15px;
+    background-color: #f3f6fa;
+    border: 1px solid #ccc;
+    border-radius: 40px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+/* Hotel form */
+.hotel-fieldset {
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    color:white;
+}
+
+.hotel-fieldset input,
+.hotel-fieldset select {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 12px 18px;
+    font-size: 15px;
+    border-radius: 40px;
+    border: 1px solid #ccc;
+    background-color: #f3f6fa;
+    outline: none;
+}
+
+fieldset {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+}
+
+
+/* activity form */
+.activity-fieldset {
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: white;
+}
+
+.activity-fieldset label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    margin: -1%;
+    line-height: 1.2;
+    white-space: nowrap;
 }
