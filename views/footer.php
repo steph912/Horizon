@@ -1,4 +1,5 @@
 <footer>
+    <link rel="stylesheet" href="../public/css/footer.css?v=1 ">
 
     <section>
         <h2>Contact</h2>
