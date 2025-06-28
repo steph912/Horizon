@@ -107,9 +107,17 @@ CREATE TABLE hotel (
     hotel_description VARCHAR(500),
     hotel_price INT NOT NULL,
     city_id INT NOT NULL,
-
     FOREIGN KEY (city_id) REFERENCES city(city_id)
 );
+
+CREATE TABLE hotel_image (
+    image_id INT AUTO_INCREMENT PRIMARY KEY,
+    hotel_id INT NOT NULL,
+    image_url TEXT NOT NULL,
+    is_main BOOLEAN DEFAULT FALSE,
+    FOREIGN KEY (hotel_id) REFERENCES hotel(hotel_id)
+);
+
 
 CREATE TABLE room (
    room_id INT AUTO_INCREMENT PRIMARY KEY,

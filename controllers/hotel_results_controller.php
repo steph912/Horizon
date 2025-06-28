@@ -24,5 +24,12 @@ $guests = $_SESSION['guests'];
 
 //prendre toutes les infos et les passer dans la fonction searchHotels
 $results = searchHotels($keyword, $place, $sort, $checkin, $checkout, $guests);
+
+// Ajoute l'image principale à chaque hôtel
+foreach ($results as &$hotel) {
+    $hotel['hotel_image'] = getMainHotelImage($hotel['hotel_id']);
+}
+unset($hotel);
+
 require_once __DIR__ . '/../views/hotel_results_view.php';
 

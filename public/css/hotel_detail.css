@@ -1,22 +1,165 @@
-h1 {
-    background-color: #e1b09a;
-    display: flex;
-    justify-content: center;
-    overflow: hidden;
-    margin-top: 0px;
-    margin-bottom:0px;
+body {
+    margin: 0;
+    font-family: "Helvetica Neue", sans-serif;
+    overflow-x: hidden;
 }
 
-.main-container {
-    background-color: #e1b09a;
-    min-height: 50vh;
-    overflow: hidden;
+.hero {
+    background-color: #dcb19c;
+    padding: 60px 20px;
+    min-height: 60px;
 }
 
-.button {
-    background-color: #e1b09a;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap : 5px;
+.hotel-detail-container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 30px;
+  background-color: #fff;
+}
+
+.left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.hotel-name {
+  font-size: 2rem;
+  font-weight: bold;
+  margin: 0;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.hotel-rating {
+  flex: 1;
+  margin-top: -15px;
+}
+
+.score {
+  font-size: 2rem;
+  color: #0071c2;
+  font-weight: bold;
+}
+
+.rating-comment {
+  font-style: italic;
+  margin-top: 5px;
+  color: #333;
+}
+
+.hotel-tags {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tag {
+  background-color: #eee;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #333;
+  display: inline-block;
+  width: fit-content;
+}
+
+.available {
+  background-color: #c8e6c9;
+  color: #2e7d32;
+}
+
+.unavailable {
+  background-color: #ffcdd2;
+  color: #c62828;
+}
+
+.image-gallery {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  margin-top: -10px;
+}
+
+.image-gallery img {
+  border-radius: 15px;
+  width: 220px;
+  height: 150px;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease;
+}
+
+.image-gallery img:hover {
+  transform: scale(1.05);
+}
+
+.button-container {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.button-reserve {
+  background-color: #1a73e8;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.2s ease;
+}
+
+.button-reserve:hover {
+  background-color: #155ecb;
+}
+
+.hotel-meta {
+  font-size: 1rem;
+  color: #444;
+  line-height: 1.5;
+  margin-top: -10px;
+  margin-bottom: 10px;
+}
+
+.hotel-meta strong {
+  font-weight: 600;
+  color: #222;
+}
+
+.rating-comment {
+  font-style: italic;
+  margin-top: 5px;
+  color: #333;
+  max-width: 600px;
+}
+
+.spacer {
+  height: 20px;
+}
+
+.btn-retour {
+    position: absolute;
+    display: inline-block;
+    font-size: 80%;
+    top: 145px;
+    right:14px;
+    padding: 10px 20px;
+    background-color: #888;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    width: fit-content;
+    transition: background 0.3s;
+}
+
+.btn-retour:hover {
+    background-color: #54515c;
 }

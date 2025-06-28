@@ -12,8 +12,8 @@
 <h1>Poster une offre</h1>
 
 <div class="tabs">
-  <div class="tab" id="tab-vol" onclick="showTab('vol')">Vol</div>
   <div class="tab" id="tab-hotel" onclick="showTab('hotel')">Hôtel</div>
+  <div class="tab" id="tab-vol" onclick="showTab('vol')">Vol</div>
   <div class="tab" id="tab-activity" onclick="showTab('activity')">Activité</div>
 </div>
 
