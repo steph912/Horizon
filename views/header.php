@@ -3,7 +3,6 @@
 
     <div class="logo">
         <a href ="../controllers/home_controller.php"><img src="../public/images/Horizon_logo_noir.png"></a>
-        <a href ="../controllers/home_controller.php"><img src="../public/images/Horizon_logo_noir.png"></a>
     </div>
 
     <nav>
