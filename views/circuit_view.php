@@ -514,7 +514,7 @@ $currentIndex = array_search($step, $steps);
         <div class="step step-name">
             <h1>Étape 1 : Donnez un nom à votre circuit</h1>
             <div class="circuit-name">
-                <form method="post">
+                <form method="post" class="centered-form">
                     <div class="form-group" style="display:flex; flex-direction: column; gap:20px;">
                         <input type="text" name="circuit_name" placeholder="Entrez un nom pour votre circuit" required>
                         <input type="number" name="circuit_participant" placeholder="Entrez le nombre de participants" required>

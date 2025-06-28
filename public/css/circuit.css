@@ -40,6 +40,41 @@ h1 {
     text-align: center;
 }
 
+.centered-form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 250px;
+    
+}
+
+input[type="text"],
+input[type="number"] {
+    padding: 10px;
+    font-size: 14px;
+}
+
+.form-buttons {
+    margin-top: 0.5%;
+    text-align: center;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+
 /* === PROGRESS BAR (unchanged per request) === */
 .progress-bar {
     display: flex;
