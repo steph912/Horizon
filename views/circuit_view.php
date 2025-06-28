@@ -719,6 +719,7 @@ $currentIndex = array_search($step, $steps);
     <?php elseif ($step === 'summary'): ?>
     <h1>Voici le résumé de votre circuit, voulez vous le modifier ou le valider pour passer à la recherches d'offres
     </h1>
+    <div class="form-border-box">
     <div class="summary-container">
         <div class="city-date-container">
             <h4>Date et villes de votre circuit :</h4>
@@ -843,12 +844,13 @@ $currentIndex = array_search($step, $steps);
             <?php endfor; ?>
         </div>
     </div>
+    </div>
     <div class="form-btn-row">
         <button type="submit" name="validate_circuit" value="1">Valider</button>
         <a href="?step=activity" class="btn-retour">Retour</a>
     </div>
     </form>
-    <a href="?step=name">Créer un nouveau circuit</a>
+    <a href="?step=name" class="new-circuit-btn">Créer un nouveau circuit</a>
     </div>
     </div>
     </div>
