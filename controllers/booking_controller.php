@@ -25,6 +25,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_flight_booking
     exit;
 }
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_activity_booking_id'])) {
+    $activity_bookingId = $_POST['delete_activity_booking_id'];
+    deleteActivityBooking($activity_bookingId, $userId);
+    header('Location: ../controllers/booking_controller.php');
+    exit;
+}
+
+
 // Handle new booking submission
 if (isset($_POST['submit_hotel'])) {
     $checkin = $_POST['checkin_date'] ?? null;
@@ -53,9 +61,26 @@ if (isset($_POST['submit_flight'])) {
     exit;
 }
 
+if (isset($_POST['submit_activity'])) {
+    $selectedIndex = $_POST['selected_index'];
+    $activityId = (int) $_POST['activity_id'][$selectedIndex];
+    $timeslotId = (int) $_POST['timeslot_id'][$selectedIndex];
+    $price = (int) $_POST['price'][$selectedIndex];
+    $guests = (int) $_POST['guests'];
+
+    addActivityBooking($userId, $activityId, $timeslotId, $guests, $price);
+
+    header('Location: ../controllers/booking_controller.php');
+    exit;
+}
+
+
+
 // Load bookings for display
 $bookings = getBookingsByUser($userId);
 $flightBookings = getFlightBookingByUser($userId);
+$activityBookings = getActivityBookingsByUser($userId);
+
 
 
 require_once __DIR__ . '/../views/booking_view.php';

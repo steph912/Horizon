@@ -27,7 +27,7 @@ CREATE TABLE country (
 );
 
 CREATE TABLE city (
-    city_id INT PRIMARY KEY,
+    city_id INT PRIMARY KEY AUTO_INCREMENT,
     city_name VARCHAR(255) NOT NULL,
     country_id INT NOT NULL,
     FOREIGN KEY (country_id) REFERENCES country(country_id)
@@ -35,7 +35,7 @@ CREATE TABLE city (
 
 
 CREATE TABLE flight_company (
-    flight_company_id INT PRIMARY KEY,
+    flight_company_id INT PRIMARY KEY AUTO_INCREMENT,
     flight_company_name VARCHAR(255) NOT NULL
 );
 
@@ -73,7 +73,7 @@ CREATE TABLE airport (
 
 -- VOLS POUR CIRCUIT
 CREATE TABLE flight (
-    flight_id INT PRIMARY KEY,
+    flight_id INT AUTO_INCREMENT PRIMARY KEY,
     flight_number VARCHAR(6) UNIQUE NOT NULL,
     flight_depart_time DATETIME NOT NULL,
     flight_arrive_time DATETIME NOT NULL,
@@ -85,7 +85,6 @@ CREATE TABLE flight (
     flight_price INT NOT NULL,
     city_depart_id INT NOT NULL,
     city_arrive_id INT NOT NULL,
-    
     FOREIGN KEY (city_depart_id) REFERENCES city(city_id),
     FOREIGN KEY (city_arrive_id) REFERENCES city(city_id),
     FOREIGN KEY (airport_depart_id) REFERENCES airport(airport_id),
@@ -162,23 +161,47 @@ CREATE TABLE theme (
 CREATE TABLE activity (
     activity_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     activity_name VARCHAR(255) NOT NULL,
+    activity_type ENUM('venue', 'scheduled_event', 'flexible'),
     city_id INT NOT NULL,
     description TEXT,
-    capacity INT DEFAULT NULL,
-    start_time TIME DEFAULT NULL,
-    end_time TIME DEFAULT NULL,
     is_reservable BOOLEAN NOT NULL,
-    price INT DEFAULT NULL,
-    theme_id INT NOT NULL,
     availability BOOLEAN NOT NULL DEFAULT TRUE,
-    FOREIGN KEY (city_id) REFERENCES city(city_id),
-    FOREIGN KEY (theme_id) REFERENCES theme(theme_id)
+    FOREIGN KEY (city_id) REFERENCES city(city_id)
 );
 
 CREATE TABLE activity_theme (
     activity_id INT NOT NULL,
     theme_id INT NOT NULL,
     PRIMARY KEY (activity_id, theme_id),
+    FOREIGN KEY (activity_id) REFERENCES activity(activity_id) ON DELETE CASCADE,
+    FOREIGN KEY (theme_id) REFERENCES theme(theme_id) ON DELETE CASCADE
+);
+
+CREATE TABLE timeslot (
+    timeslot_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    activity_id INT NOT NULL,
+    day_of_week TINYINT,           -- 0 (Sunday) to 6 (Saturday), NULL if date-based
+    start_time TIME,-- NULL for flexible events
+    end_time TIME DEFAULT NULL,               
+    duration_minutes INT,          -- Use INT instead of TIME for simplicity
+    start_date DATE,               -- For one-off or seasonal events
+    end_date DATE,                 -- For multi-day or repeating over a range
+    note VARCHAR(255),             -- e.g., “Only on public holidays”
+    capacity INT DEFAULT NULL,     -- For reservable events
+
+    FOREIGN KEY (activity_id) REFERENCES activity(activity_id)
+);
+
+CREATE TABLE activity_booking (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    activity_id INT NOT NULL,
+    timeslot_id INT NOT NULL,
+    guests INT NOT NULL,
+    price INT NOT NULL,
+
+    FOREIGN KEY (user_id) REFERENCES users(id),
     FOREIGN KEY (activity_id) REFERENCES activity(activity_id),
-    FOREIGN KEY (theme_id) REFERENCES theme(theme_id)
+    FOREIGN KEY (timeslot_id) REFERENCES timeslot(timeslot_id)
+
 );

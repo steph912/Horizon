@@ -1,0 +1,107 @@
+<?php
+require_once 'connection_db.php';
+
+function getAllActivities() {
+    global $db;
+    $sql = "
+    SELECT * 
+    FROM activity 
+    ORDER BY RAND() 
+    LIMIT 10";
+    $query = $db->prepare($sql);
+    $query->execute();
+    return $query->fetchAll();
+}
+
+function getActivitiesInCity($city) {
+    global $db;
+    $sql = "
+    SELECT * 
+    FROM activity 
+    JOIN city ON city.city_id = activity.city_id
+    WHERE LOWER(city.city_name) LIKE :city
+    AND availability = TRUE";
+
+    $query = $db->prepare($sql);
+    $query->bindValue(':city', '%' . strtolower($city) . '%', PDO::PARAM_STR);
+    $query->execute();
+    return $query->fetchAll();
+}
+
+function getActivityById($activity_id) {
+    global $db;
+
+    $sql = "
+        SELECT 
+            activity.*,
+            timeslot.*
+        FROM activity 
+        LEFT JOIN timeslot ON activity.activity_id = timeslot.activity_id
+        WHERE activity.activity_id = :activity_id
+        ORDER BY timeslot.day_of_week, timeslot.start_time
+    ";
+
+    $query = $db->prepare($sql);
+    $query->bindValue(':activity_id', $activity_id, PDO::PARAM_INT);
+    $query->execute();
+    return $query->fetchAll(PDO::FETCH_ASSOC);
+}
+
+function getTimeslotById($activity_id) {
+    global $db;
+
+    $sql = " 
+    SELECT day_of_week, start_time, duration_minutes, start_date, end_date
+    FROM timeslot
+    WHERE activity_id = :activity_id
+    ";
+    
+    $query = $db->prepare($sql);
+    $query->bindValue(':activity_id', $activity_id, PDO::PARAM_INT);
+    $query->execute();
+    return $query->fetchAll(PDO::FETCH_ASSOC);
+}
+
+function getAvailableTimeslots($activity_id, $date, $guests) {
+    global $db;
+
+    $dayOfWeek = date('w', strtotime($date));
+
+    $sql = "
+        SELECT timeslot.*, activity.*
+        FROM timeslot
+        JOIN activity ON activity.activity_id = timeslot.activity_id
+        WHERE timeslot.activity_id = :activity_id
+        AND day_of_week = :day_of_week
+        AND capacity >= :guests
+        AND EXISTS (
+            SELECT 1 FROM activity 
+            WHERE activity.activity_id = :activity_id AND availability = TRUE
+        )
+        ORDER BY start_time
+    ";
+
+    $query = $db->prepare($sql);
+    $query->bindValue(':activity_id', $activity_id, PDO::PARAM_INT);
+    $query->bindValue(':day_of_week', $dayOfWeek, PDO::PARAM_INT);
+    $query->bindValue(':guests', $guests, PDO::PARAM_INT);
+    $query->execute();
+
+    return $query->fetchAll(PDO::FETCH_ASSOC);
+}
+
+function getThemeByCity($city) {
+    global $db;
+    $sql = "
+    SELECT DISTINCT theme.*
+    FROM theme
+    JOIN activity_theme ON theme.theme_id = activity_theme.theme_id
+    JOIN activity ON activity.activity_id = activity_theme.activity_id
+    JOIN city ON activity.city_id = city.city_id
+    WHERE LOWER(city.city_name) LIKE :city";
+
+    $query = $db->prepare($sql);
+    $query->bindValue(':city', '%' . strtolower($city) . '%', PDO::PARAM_STR);
+    $query->execute();
+    return $query->fetchAll();
+}
