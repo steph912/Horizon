@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <title>Mes Réservations</title>
-      <link rel="stylesheet" href="../public/css/home.css">
-  <link rel="stylesheet" href="../public/css/header.css">
-  <link rel="stylesheet" href="../public/css/footer.css">
-  <link rel="stylesheet" href="../public/css/booking.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="../public/css/home.css">
+    <link rel="stylesheet" href="../public/css/header.css">
+    <link rel="stylesheet" href="../public/css/footer.css">
+    <link rel="stylesheet" href="../public/css/booking.css?v=<?= time() ?>">
 </head>
 <body>
   <?php require_once __DIR__ . '/header.php'; ?>
@@ -52,6 +52,28 @@
     <?php endforeach; ?>
 <?php else: ?>
     <p>Aucune réservation de vol pour le moment.</p>
+<?php endif; ?>
+
+
+<?php if (!empty($activityBookings)): ?>
+    <h2>Réservations d'activités</h2>
+    <?php foreach ($activityBookings as $booking): 
+        $start = date('d/m/Y H:i', strtotime($booking['start_time']));
+    ?>
+        <div class="booking">
+            <p><strong>Activité :</strong> <?= htmlspecialchars($booking['activity_name']) ?></p>
+            <p><strong>Date & heure :</strong> <?= $start ?></p>
+            <p><strong>Voyageurs :</strong> <?= htmlspecialchars($booking['guests']) ?></p>
+            <p><strong>Prix :</strong> <?= htmlspecialchars($booking['price']) ?> €</p>
+
+            <form method="post" onsubmit="return confirm('Supprimer cette réservation d’activité ?');">
+                <input type="hidden" name="delete_activity_booking_id" value="<?= $booking['id'] ?>">
+                <button type="submit" class="delete-button">Supprimer</button>
+            </form>
+        </div>
+    <?php endforeach; ?>
+<?php else: ?>
+    <p>Aucune réservation d’activité pour le moment.</p>
 <?php endif; ?>
 
 </div>

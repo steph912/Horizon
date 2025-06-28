@@ -4,56 +4,72 @@
     <meta charset="utf-8">
     <title>Résumé de réservation</title>
     <link rel="stylesheet" href="../public/css/home.css">
-  <link rel="stylesheet" href="../public/css/header.css">
-  <link rel="stylesheet" href="../public/css/footer.css">
-  <link rel="stylesheet" href="../public/css/room_book.css">
+    <link rel="stylesheet" href="../public/css/header.css">
+    <link rel="stylesheet" href="../public/css/footer.css">
+    <link rel="stylesheet" href="../public/css/room_book.css?v=<?= time() ?>">
 </head>
 <body>
 <?php require_once __DIR__ . '/header.php'; ?>
-<h1>Votre Réservation</h1>
-<div class= "main-container">
-<form name="roombook-info" action="../controllers/booking_controller.php" method="post">
+<div class="hero">
+    <h1 class="hero-title">Votre Réservation</h1>
 
-    <p>Check-in: <?= $_SESSION['checkin_date'] ?? 'Non spécifié' ?></p>
-    <p>Check-out: <?= $_SESSION['checkout_date'] ?? 'Non spécifié' ?></p>
-    <p>Voyageurs: <?= $_SESSION['guests'] ?></p>
-    <p>Nombre de nuit(s): <?= $_SESSION['total_night'] ?></p>
+    <div class="main-container reservation-summary">
+        <form name="roombook-info" action="../controllers/booking_controller.php" method="post">
 
-    <h3>Chambres sélectionnées :</h3>
-    <ul>
-    <?php
-    $roomNames = $_SESSION['room_name'] ?? [];
-    $roomQtys = $_SESSION['room_qty'] ?? [];
-    $roomPrice = $_SESSION['room_price'] ?? [];
-    $roomIds = $_SESSION['room_id'] ?? [];
-    $totalNights = (int) ($_SESSION['total_night'] ?? 1);
+            <section class="booking-details">
+                <h2>Détails de votre séjour</h2>
+                <p><strong>Check-in:</strong> <?= $_SESSION['checkin_date'] ?? 'Non spécifié' ?></p>
+                <p><strong>Check-out:</strong> <?= $_SESSION['checkout_date'] ?? 'Non spécifié' ?></p>
+                <p><strong>Voyageurs:</strong> <?= $_SESSION['guests'] ?></p>
+                <p><strong>Nombre de nuit(s):</strong> <?= $_SESSION['total_night'] ?></p>
+            </section>
 
-    for ($i = 0; $i < count($roomNames); $i++) {
-        $totalPrice = $roomQtys[$i] * $roomPrice[$i] * $totalNights;
-    ?>
-        <li>
-            <?= htmlspecialchars($roomNames[$i]) ?> — Quantité: <?= $roomQtys[$i] ?> — Prix total: <?= $totalPrice ?>€
-        </li>
+            <section class="room-selection">
+                <h2>Chambres sélectionnées</h2>
+                <ul class="room-list">
+                    <?php
+                    $roomNames = $_SESSION['room_name'] ?? [];
+                    $roomQtys = $_SESSION['room_qty'] ?? [];
+                    $roomPrice = $_SESSION['room_price'] ?? [];
+                    $roomIds = $_SESSION['room_id'] ?? [];
+                    $totalNights = (int) ($_SESSION['total_night'] ?? 1);
 
-        <input type="hidden" name="room_id[]" value="<?= $roomIds[$i] ?>">
-        <input type="hidden" name="room_name[]" value="<?= htmlspecialchars($roomNames[$i]) ?>">
-        <input type="hidden" name="room_qty[]" value="<?= $roomQtys[$i] ?>">
-        <input type="hidden" name="room_price[]" value="<?= $roomPrice[$i] ?>">
-    <?php } ?>
-    </ul>
+                    for ($i = 0; $i < count($roomNames); $i++) {
+                        $totalPrice = $roomQtys[$i] * $roomPrice[$i] * $totalNights;
+                    ?>
+                        <li class="room-item">
+                            <span class="room-name"><?= htmlspecialchars($roomNames[$i]) ?></span> — 
+                            <span class="room-qty">Quantité: <?= $roomQtys[$i] ?></span> — 
+                            <span class="room-total">Prix total: <?= $totalPrice ?> €</span>
+                        </li>
 
-    <p><strong>Montant total à payer: <?= $_SESSION['total_amount'] ?> €</strong></p>
+                        <input type="hidden" name="room_id[]" value="<?= $roomIds[$i] ?>">
+                        <input type="hidden" name="room_name[]" value="<?= htmlspecialchars($roomNames[$i]) ?>">
+                        <input type="hidden" name="room_qty[]" value="<?= $roomQtys[$i] ?>">
+                        <input type="hidden" name="room_price[]" value="<?= $roomPrice[$i] ?>">
+                    <?php } ?>
+                </ul>
+            </section>
 
-    <input type="hidden" name="checkin_date" value="<?= $_SESSION['checkin_db'] ?? '' ?>">
-    <input type="hidden" name="checkout_date" value="<?= $_SESSION['checkout_db'] ?? '' ?>">
-    <input type="hidden" name="total_night" value="<?= $_SESSION['total_night'] ?? 1 ?>">
-    <input type="hidden" name="guests" value="<?= $_SESSION['guests'] ?? 0 ?>">
+            <section class="total-amount">
+                <p><strong>Montant total à payer:</strong> <?= $_SESSION['total_amount'] ?> €</p>
+            </section>
 
-    <button name="submit_hotel" type="submit">Ajouter au panier</button>
-</form>
+            <input type="hidden" name="checkin_date" value="<?= $_SESSION['checkin_db'] ?? '' ?>">
+            <input type="hidden" name="checkout_date" value="<?= $_SESSION['checkout_db'] ?? '' ?>">
+            <input type="hidden" name="total_night" value="<?= $_SESSION['total_night'] ?? 1 ?>">
+            <input type="hidden" name="guests" value="<?= $_SESSION['guests'] ?? 0 ?>">
+
+            <div class="form-actions">
+                <button name="submit_hotel" type="submit" class="btn">Ajouter au panier</button>
+            </div>
+        </form>
+
+        <div class="back-button">
+            <a href="../controllers/home_controller.php" class="btn btn-secondary">Retour</a>
+        </div>
     </div>
-    <div class = "button">
-<a href="../controllers/home_controller.php">Retour</a> </div>
+</div>
 <?php require_once __DIR__ . '/footer.php'; ?>
 </body>
 </html>

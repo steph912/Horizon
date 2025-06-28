@@ -9,6 +9,9 @@ if (!isset($_GET['id'])) {
 $id = $_GET['id'];
 $hotel = getHotelById($id);
 
+$hotel = getHotelById($_GET['id']);
+$hotel_images = getHotelImages($hotel['hotel_id']);
+
 require_once __DIR__ . '/../views/hotel_detail_view.php';
 
 
