@@ -1301,8 +1301,11 @@ INSERT INTO timezone (iata_code, timezone_name) VALUES
 ('CDG', 'Europe/Paris');
 
 
---INSERT CIRCUIT
-INSERT INTO flight (flight_id, flight_number, flight_depart_time, flight_arrive_time, city_depart_id, city_arrive_id, flight_company_id, flight_availability, flight_capacity,  flight_price, airport_depart_id, airport_arrive_id)
+INSERT INTO flight (
+  flight_id, flight_number, flight_depart_time, flight_arrive_time, 
+  city_depart_id, city_arrive_id, flight_company_id, flight_availability, 
+  flight_capacity, flight_price, airport_depart_id, airport_arrive_id
+)
 VALUES
 (1, 'AF1001', '2025-07-06 09:00:00', '2025-07-06 11:00:00', 147, 136, 1, TRUE, 150, 135, 149, 138), -- Paris CDG -> Madrid Barajas 
 (2, 'AF1003', '2025-07-09 10:00:00', '2025-07-09 12:30:00', 136, 213, 2, TRUE, 150, 122, 138, 218), -- Madrid Barajas -> Rome Fiumicino
@@ -1313,19 +1316,68 @@ VALUES
 (7, 'AF1007', '2025-07-13 15:00:00', '2025-07-13 17:00:00', 136, 147, 1, TRUE, 150, 120, 138, 149), 
 (8, 'AF1008', '2025-07-13 08:00:00', '2025-07-13 10:00:00', 136, 147, 1, TRUE, 150, 135, 138, 149); -- Madrid Barajas -> Paris CDG
 
-INSERT INTO theme (theme_id, theme_name)
-VALUES 
-(1, 'Culture'),
-(2, 'Aventure'),
-(3, 'Gastronomie'),
-(4, 'Détente'),
-(5, 'Sport');
-
-INSERT INTO activity (activity_id, activity_name, city_id, description, capacity, start_time, end_time, is_reservable, price, theme_id, availability) 
-VALUES 
-(1, 'Rome Tour', 213, 'Tour de Rome en 9h.', 20, '2025-05-29 09:00:00', '2025-05-29 18:00:00', TRUE, 15, 1, TRUE);
-
--- Insert data into activities_theme
-INSERT INTO activity_theme (activity_id, theme_id)
-VALUES
-(1, 1);
+INSERT INTO theme (theme_id, theme_name) VALUES
+(1, 'Culture locale'),
+(2, 'Musées et expositions'),
+(3, 'Galeries d’art'),
+(4, 'Histoire et patrimoine'),
+(5, 'Monuments et statues'),
+(6, 'Architecture'),
+(7, 'Temples'),
+(8, 'Quartiers historiques'),
+(9, 'Lieux emblématiques'),
+(10, 'Visites culturelles guidées'),
+(11, 'Restaurants et spécialités locales'),
+(12, 'Dégustations'),
+(13, 'Street food'),
+(14, 'Ateliers de cuisine'),
+(15, 'Cafés et bars typiques'),
+(16, 'Concerts'),
+(17, 'Fêtes locales'),
+(18, 'Culturels et artistiques'),
+(19, 'Spectacles de rue'),
+(20, 'Représentations théâtrales'),
+(21, 'Soirées à thème'),
+(22, 'Cinéma en plein air'),
+(23, 'Animations de quartier'),
+(24, 'Événements saisonniers'),
+(25, 'Parcs et jardins'),
+(26, 'Espaces verts'),
+(27, 'Points de vue naturels'),
+(28, 'Pique-nique'),
+(29, 'Randonnées douces'),
+(30, 'Bords de mer ou de lacs'),
+(31, 'Activités de plein air'),
+(32, 'Sites naturels accessibles'),
+(33, 'Balades urbaines'),
+(34, 'Circuits à pied'),
+(35, 'Patrimoine médiéval'),
+(36, 'Châteaux'),
+(37, 'Itinéraires thématiques'),
+(38, 'Marchés artisanaux'),
+(39, 'Boutiques de souvenirs'),
+(40, 'Créateurs locaux'),
+(41, 'Librairies'),
+(42, 'Antiquaires et brocantes'),
+(43, 'Spas et thermes'),
+(44, 'Activités relaxantes'),
+(45, 'Yoga et méditation'),
+(46, 'Jardins calmes'),
+(47, 'Espaces de contemplation'),
+(48, 'Activités pour enfants'),
+(49, 'Parcs'),
+(50, 'Espaces familiaux'),
+(51, 'Ateliers pour tous âges'),
+(52, 'Bars et rooftops'),
+(53, 'Ambiances festives'),
+(54, 'Lieux pour sortir le soir'),
+(55, 'Promenades nocturnes'),
+(56, 'Concerts en plein air'),
+(57, 'Expériences locales'),
+(58, 'Lieux méconnus'),
+(59, 'Activités insolites'),
+(60, 'Visites hors des sentiers battus'),
+(61, 'Festivals'), 
+(62, 'Musique live'),
+(63, 'Promenades')
+;

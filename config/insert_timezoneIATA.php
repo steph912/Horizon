@@ -1,5 +1,5 @@
 <?php
-// Database connection settings
+// Database connection settings MAMP
 $host = '127.0.0.1';  
 // $port = 8889;         
 $db_user = 'root';
@@ -12,37 +12,32 @@ try {
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     
     $pdo->exec("USE `$dbName`");
-    $stmt = $pdo->prepare("INSERT INTO timezone (iata_code, timezone_name) VALUES (?, ?)");
+    $query = $pdo->prepare("INSERT INTO timezone (iata_code, timezone_name) VALUES (?, ?)");
 
-    //open timezone file
-    $file = fopen("timezoneIATA2", "r");
-    if (!$file) {
-        throw new Exception("Unable to open timezoneIATA2");
+    if (!file_exists("timezoneIATA2")){
+        throw new Exception("timezoneIATA2 n'existe pas");
     }
+    $lines = file("timezoneIATA2");
 
-    while (($line = fgets($file)) !== false) {
+    foreach($lines as $line){
         $line = trim($line);
-        if ($line === '') continue; // skip empty lines
-
+        if ($line === '') continue;
         $parts = explode("\t", $line);
-
-        if (count($parts) !== 2) {
-            echo "Skipping malformed line: $line\n";
+        if (count($parts) !== 2){
+            echo "skip malformed line : $line \n";
             continue;
         }
-
         [$iata_code, $timezone_name] = $parts;
 
-        try {
-            $stmt->execute([$iata_code, $timezone_name]);
+    try { 
+        $query->execute([$iata_code, $timezone_name]);
+        echo "Inserted: $iata_code - $timezone_name\n";
         } catch (PDOException $e) {
-            // Handle duplicates or errors (due to UNIQUE constraint)
-            echo "Skipping $iata_code ($timezone_name): " . $e->getMessage() . "\n";
+            echo "Skipping $iata_code - " . $e->getMessage() . "\n";
         }
     }
 
-    fclose($file);
-    echo "Import completed.\n";
+        echo "Import completed 100%.\n";
 
 } catch (Exception $e) {
     echo "Error: " . $e->getMessage();
