@@ -1254,57 +1254,47 @@ INSERT INTO hotel_image (hotel_id, image_url, is_main) VALUES
 (2, '/horizon/public/images/appartement tour eiffel.jpeg', TRUE),
 (2, '/horizon/public/images/salon appart paris.jpg', FALSE),
 (2, '/horizon/public/images/salon appart paris2.jpeg', FALSE),
-(2, '/horizon/public/images/salon appart paris3.jpeg', FALSE);
+(2, '/horizon/public/images/salon appart paris3.jpeg', FALSE),
 
-(3, '/horizon/', TRUE),
-(3, '/horizon/', FALSE),
-(3, '/horizon/', FALSE),
-(3, '/horizon/', FALSE),
-(3, '/horizon/', FALSE),
+(3, '/horizon/public/images/hotel opéra.jpeg', TRUE),
+(3, '/horizon/public/images/chambre opéra.jpeg', FALSE),
+(3, '/horizon/public/images/chambre opéra2.jpeg', FALSE),
+(3, '/horizon/public/images/intérieur opéra.jpeg', FALSE),
 
-(4, '/horizon/', TRUE),
-(4, '/horizon/', FALSE),
-(4, '/horizon/', FALSE),
-(4, '/horizon/', FALSE),
+(4, '/horizon/public/images/paris hotel.jpeg', TRUE),
+(4, '/horizon/public/images/chambre paris hotel 2 étoiles.jpeg', FALSE),
+(4, '/horizon/public/images/chambre paris hotel.jpeg', FALSE),
+(4, '/horizon/public/images/chambre 3 paris.jpeg', FALSE),
 
 (5, '/horizon/', TRUE),
 (5, '/horizon/', FALSE),
 (5, '/horizon/', FALSE),
 (5, '/horizon/', FALSE),
-
 (6, '/horizon/', TRUE),
 (6, '/horizon/', FALSE),
-
 (7, '/horizon/', TRUE),
 (7, '/horizon/', FALSE),
 (7, '/horizon/', FALSE),
 (7, '/horizon/', FALSE),
-
 (8, '/horizon/', TRUE),
 (8, '/horizon/', FALSE),
 (8, '/horizon/', FALSE),
-
 (9, '/horizon/', TRUE),
 (9, '/horizon/', FALSE),
 (9, '/horizon/', FALSE),
-
 (10, '/horizon/', TRUE),
 (10, '/horizon/', FALSE),
 (10, '/horizon/', FALSE),
 (10, '/horizon/', FALSE),
-
 (11, '/horizon/', TRUE),
 (11, '/horizon/', FALSE),
 (11, '/horizon/', FALSE),
 (11, '/horizon/', FALSE),
 (11, '/horizon/', FALSE),
-
 (12, '/horizon/', TRUE),
 (12, '/horizon/', FALSE),
 (12, '/horizon/', FALSE),
-
 (13, '/horizon/', TRUE),
-(13, '/horizon/', FALSE),
 (13, '/horizon/', FALSE),
 (13, '/horizon/', FALSE),
 (13, '/horizon/', FALSE),
