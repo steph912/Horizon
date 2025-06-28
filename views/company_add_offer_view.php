@@ -7,7 +7,15 @@
   <link rel="stylesheet" href="../public/css/company_header.css">
     <link rel="stylesheet" href="../public/css/footer.css">
 </head>
+
 <body>
+
+<script>
+  const popupMessage = <?= json_encode($popupMessage) ?>;
+  const popupType = <?= json_encode($popupType) ?>;
+  const airportsByCity = <?= json_encode($airports_by_city) ?>;
+</script>
+
 <?php require_once __DIR__ . '/company_header.php'; ?>
 <script src="../public//js/script.js"></script>
 <div class = "main-container">
@@ -67,77 +75,51 @@
 <!-- VOL -->
 <div class="form-section" id="vol">
   <h2>Vol</h2>
-  <form method="POST" action="">
-    <div class="inline-group">
-      <label>Pays de départ :
-        <select name="vol_country_id" onchange="this.form.submit()" required>
-          <option value="">-- Pays --</option>
-          <?php foreach ($countries as $c): ?>
-            <option value="<?= $c['country_id'] ?>" <?= ($vol_country_id == $c['country_id']) ? 'selected' : '' ?>>
-              <?= htmlspecialchars($c['country_name']) ?>
-            </option>
-          <?php endforeach; ?>
-        </select>
-      </label>
-
-      <label>Pays d’arrivée :
-        <select name="arrival_country_id" onchange="this.form.submit()" required>
-          <option value="">-- Pays --</option>
-          <?php foreach ($countries as $c): ?>
-            <option value="<?= $c['country_id'] ?>" <?= ($arrival_country_id == $c['country_id']) ? 'selected' : '' ?>>
-              <?= htmlspecialchars($c['country_name']) ?>
-            </option>
-          <?php endforeach; ?>
-        </select>
-      </label>
-    </div>
-  </form>
-
   <form method="POST" action="../controllers/company_add_offer_controller.php">
     <input type="hidden" name="type" value="flight">
-    <input type="hidden" name="vol_country_id" value="<?= $vol_country_id ?>">
-    <input type="hidden" name="arrival_country_id" value="<?= $arrival_country_id ?>">
-
-    <div class="inline-group">
-      <label>Ville de départ :
-        <select name="city_depart_id" required>
-          <option value="">-- Ville --</option>
-          <?php foreach ($vol_cities as $city): ?>
-            <option value="<?= $city['city_id'] ?>" <?= ($city['city_id'] == $city_depart_id) ? 'selected' : '' ?>>
-              <?= htmlspecialchars($city['city_name']) ?>
-            </option>
-          <?php endforeach; ?>
-        </select>
-      </label>
-
-      <label>Ville d’arrivée :
-        <select name="city_arrive_id" required>
-          <option value="">-- Ville --</option>
-          <?php foreach ($arrival_cities as $city): ?>
-            <option value="<?= $city['city_id'] ?>" <?= ($city['city_id'] == $city_arrive_id) ? 'selected' : '' ?>>
-              <?= htmlspecialchars($city['city_name']) ?>
-            </option>
-          <?php endforeach; ?>
-        </select>
-      </label>
-    </div>
-
-    <label>Compagnie :
-      <select name="flight_company_name" required>
-        <option value="">-- Compagnie --</option>
-        <?php foreach ($flightCompanies as $fc): ?>
-          <option value="<?= htmlspecialchars($fc['flight_company_name']) ?>" <?= ($fc['flight_company_name'] == $flight_company_name) ? 'selected' : '' ?>>
-            <?= htmlspecialchars($fc['flight_company_name']) ?>
-          </option>
+    <label>Numéro de vol : <input type="text" name="flight_number" required></label><br>
+    <label>Départ : <input type="datetime-local" name="flight_depart_time" required></label><br>
+    <label>Arrivée : <input type="datetime-local" name="flight_arrive_time" required></label><br>
+    <label>Ville de départ :
+      <select name="city_depart_id" id="city_depart_id" required>
+        <?php foreach ($flight_cities as $city): ?>
+          <option value="<?= $city['city_id'] ?>"><?= htmlspecialchars($city['city_name']) ?></option>
         <?php endforeach; ?>
       </select>
     </label><br>
-
-    <label>Départ : <input type="datetime-local" name="flight_depart_time" value="<?= $flight_depart_time ?>" required></label><br>
-    <label>Arrivée : <input type="datetime-local" name="flight_arrive_time" value="<?= $flight_arrive_time ?>" required></label><br>
-    <label>Capacité : <input type="number" name="flight_capacity" value="<?= $flight_capacity ?>" min="1" max="300" required></label><br>
-
-    <button type="submit">Envoyer l'offre</button>
+    <label>Aéroport de départ :
+      <select name="airport_depart_id" id="airport_depart_id" required>
+        <option value="">-- Sélectionnez une ville d'abord --</option>
+      </select>
+    </label><br>
+    <label>Ville d'arrivée :
+      <select name="city_arrive_id" id="city_arrive_id" required>
+        <?php foreach ($flight_cities as $city): ?>
+          <option value="<?= $city['city_id'] ?>"><?= htmlspecialchars($city['city_name']) ?></option>
+        <?php endforeach; ?>
+      </select>
+    </label><br>
+    <label>Aéroport d'arrivée :
+      <select name="airport_arrive_id" id="airport_arrive_id" required>
+        <option value="">-- Sélectionnez une ville d'abord --</option>
+      </select>
+    </label><br>
+    <label>Compagnie :
+      <select name="flight_company_id" required>
+        <?php foreach ($flight_companies as $company): ?>
+          <option value="<?= $company['flight_company_id'] ?>"><?= htmlspecialchars($company['flight_company_name']) ?></option>
+        <?php endforeach; ?>
+      </select>
+    </label><br>
+    <label>Disponibilité :
+      <select name="flight_availability" required>
+        <option value="1">Oui</option>
+        <option value="0">Non</option>
+      </select>
+    </label><br>
+    <label>Capacité : <input type="number" name="flight_capacity" min="1" required></label><br>
+    <label>Prix : <input type="number" name="flight_price" min="0" required></label><br>
+    <button type="submit">Ajouter le vol</button>
   </form>
 </div>
 
@@ -180,12 +162,6 @@
   </form>
 </div>
 </div>
-
-<script>
-  const popupMessage = <?= json_encode($popupMessage) ?>;
-  const popupType = <?= json_encode($popupType) ?>;
-</script>
-
 
 <?php require_once __DIR__ . '/footer.php'; ?>
 </body>

@@ -44,3 +44,35 @@ function getHotelNameById($db, $hotel_id) {
     $stmt->execute([$hotel_id]);
     return $stmt->fetchColumn();
 }
+
+function insertFlight($db, $data) {
+    $stmt = $db->prepare("INSERT INTO flight (
+        flight_number, flight_depart_time, flight_arrive_time,
+        city_depart_id, city_arrive_id, flight_company_id,
+        flight_availability, flight_capacity, flight_price,
+        airport_depart_id, airport_arrive_id
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+    $stmt->execute([
+        $data['flight_number'],
+        $data['flight_depart_time'],
+        $data['flight_arrive_time'],
+        $data['city_depart_id'],
+        $data['city_arrive_id'],
+        $data['flight_company_id'],
+        $data['flight_availability'],
+        $data['flight_capacity'],
+        $data['flight_price'],
+        $data['airport_depart_id'],
+        $data['airport_arrive_id']
+    ]);
+}
+
+function getAllFlightCompanies($db) {
+    $stmt = $db->query("SELECT flight_company_id, flight_company_name FROM flight_company ORDER BY flight_company_name ASC");
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+function getAllAirports($db) {
+    $stmt = $db->query("SELECT airport_id, airport_name, city_id FROM airport ORDER BY airport_name ASC");
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}

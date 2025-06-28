@@ -52,3 +52,42 @@ function addRoomBlock() {
 function removeRoomBlock(btn) {
   btn.parentNode.remove();
 }
+
+
+document.addEventListener('DOMContentLoaded', function() {
+  // Départ
+  const cityDepartSelect = document.getElementById('city_depart_id');
+  const airportDepartSelect = document.getElementById('airport_depart_id');
+  // Arrivée
+  const cityArriveSelect = document.getElementById('city_arrive_id');
+  const airportArriveSelect = document.getElementById('airport_arrive_id');
+
+  function updateAirports(citySelect, airportSelect) {
+    const cityId = citySelect.value;
+    airportSelect.innerHTML = '';
+    if (airportsByCity[cityId]) {
+      airportsByCity[cityId].forEach(function(airport) {
+        const opt = document.createElement('option');
+        opt.value = airport.airport_id;
+        opt.textContent = airport.airport_name;
+        airportSelect.appendChild(opt);
+      });
+    } else {
+      const opt = document.createElement('option');
+      opt.value = '';
+      opt.textContent = '-- Aucun aéroport --';
+      airportSelect.appendChild(opt);
+    }
+  }
+
+  cityDepartSelect.addEventListener('change', function() {
+    updateAirports(cityDepartSelect, airportDepartSelect);
+  });
+  cityArriveSelect.addEventListener('change', function() {
+    updateAirports(cityArriveSelect, airportArriveSelect);
+  });
+
+  // Initialisation si une ville est déjà sélectionnée
+  updateAirports(cityDepartSelect, airportDepartSelect);
+  updateAirports(cityArriveSelect, airportArriveSelect);
+});

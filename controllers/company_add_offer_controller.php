@@ -28,6 +28,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         $_SESSION['popup_message'] = "Hôtel et chambres ajoutés avec succès.";
         $_SESSION['popup_type'] = "success";
+    } elseif (isset($_POST['type']) && $_POST['type'] === 'flight') {
+        insertFlight($db, $_POST);
+        $_SESSION['popup_message'] = "Vol ajouté avec succès.";
+        $_SESSION['popup_type'] = "success";
     }
 }
 
@@ -62,5 +66,16 @@ if (!empty($last_hotel_id)) {
 }
 
 $hotel_cities = getAllCities($db);
+$flight_cities = getAllCities($db);
+$flight_companies = getAllFlightCompanies($db);
+$airports = getAllAirports($db);
+
+$airports_by_city = [];
+foreach ($airports as $airport) {
+    $airports_by_city[$airport['city_id']][] = [
+        'airport_id' => $airport['airport_id'],
+        'airport_name' => $airport['airport_name']
+    ];
+}
 
 require_once __DIR__."/../views/company_add_offer_view.php";
