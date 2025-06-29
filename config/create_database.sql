@@ -11,6 +11,9 @@ CREATE TABLE companies (
     password_company VARCHAR(255) NOT NULL
 );
 
+INSERT INTO companies (company_name, siret, email_company, password_company) VALUES
+('Google','01234567891234','google@gmail.com','Pokemon.12345');
+
 CREATE TABLE IF NOT EXISTS users(
     id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     email VARCHAR(255) NOT NULL UNIQUE,
