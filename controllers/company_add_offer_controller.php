@@ -32,6 +32,40 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         insertFlight($db, $_POST);
         $_SESSION['popup_message'] = "Vol ajouté avec succès.";
         $_SESSION['popup_type'] = "success";
+    } elseif (isset($_POST['type']) && $_POST['type'] === 'activity') {
+        try {
+            $activity_id = insertActivity($db, $_POST);
+
+            // Thèmes multiples
+            if (!empty($_POST['themes']) && is_array($_POST['themes'])) {
+                foreach ($_POST['themes'] as $theme_id) {
+                    insertActivityTheme($db, $activity_id, $theme_id);
+                }
+            }
+
+            // Image principale
+            if (isset($_FILES['activity_image']) && $_FILES['activity_image']['error'] === UPLOAD_ERR_OK) {
+                $img_name = uniqid('activity_') . '_' . basename($_FILES['activity_image']['name']);
+                $img_path = '/horizon/public/images/activités/' . $img_name;
+                move_uploaded_file($_FILES['activity_image']['tmp_name'], $_SERVER['DOCUMENT_ROOT'] . $img_path);
+                insertActivityImage($db, $activity_id, $img_path, true);
+            }
+
+            // Créneaux horaires
+            if (!empty($_POST['timeslots']) && is_array($_POST['timeslots'])) {
+                foreach ($_POST['timeslots'] as $slot) {
+                    insertTimeslot($db, $activity_id, $slot);
+                }
+            }
+
+            $_SESSION['popup_message'] = "Activité ajoutée avec succès.";
+            $_SESSION['popup_type'] = "success";
+        } catch (Exception $e) {
+            $_SESSION['popup_message'] = "Erreur lors de l'ajout de l'activité : " . $e->getMessage();
+            $_SESSION['popup_type'] = "error";
+        }
+        header('Location: ../controllers/company_add_offer_controller.php');
+        exit;
     }
 }
 
@@ -77,5 +111,9 @@ foreach ($airports as $airport) {
         'airport_name' => $airport['airport_name']
     ];
 }
+
+// Charger les données pour le formulaire
+$themes = getAllThemes($db);
+$activity_cities = getAllCities($db);
 
 require_once __DIR__."/../views/company_add_offer_view.php";

@@ -91,3 +91,30 @@ document.addEventListener('DOMContentLoaded', function() {
   updateAirports(cityDepartSelect, airportDepartSelect);
   updateAirports(cityArriveSelect, airportArriveSelect);
 });
+
+let timeslotIndex = 1; // Commence à 1 car 0 est déjà dans le HTML
+
+function addTimeslotBlock() {
+  const container = document.getElementById('timeslots-container');
+  const index = timeslotIndex++;
+  const block = document.createElement('div');
+  block.className = 'timeslot-block';
+  block.style.border = "1px solid #ccc";
+  block.style.padding = "10px";
+  block.style.margin = "10px 0";
+  block.innerHTML = `
+    <label>Jour de la semaine (0=Dim, 6=Sam) : <input type="number" name="timeslots[${index}][day_of_week]" min="0" max="6" required></label><br>
+    <label>Heure de début : <input type="time" name="timeslots[${index}][start_time]" required></label><br>
+    <label>Heure de fin : <input type="time" name="timeslots[${index}][end_time]"></label><br>
+    <label>Durée (minutes) : <input type="number" name="timeslots[${index}][duration_minutes]"></label><br>
+    <label>Capacité : <input type="number" name="timeslots[${index}][capacity]"></label><br>
+    <label>Note : <input type="text" name="timeslots[${index}][note]"></label><br>
+    <div style="clear:both"></div>
+    <button type="button" class="remove-timeslot-btn" style="margin-top:10px;" onclick="removeTimeslotBlock(this)">Supprimer ce créneau</button>
+  `;
+  container.appendChild(block);
+}
+
+function removeTimeslotBlock(btn) {
+  btn.parentNode.remove();
+}

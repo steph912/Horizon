@@ -76,3 +76,49 @@ function getAllAirports($db) {
     $stmt = $db->query("SELECT airport_id, airport_name, city_id FROM airport ORDER BY airport_name ASC");
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
+
+function insertActivity($db, $data) {
+    $stmt = $db->prepare("INSERT INTO activity (
+        activity_name, city_id, description, is_reservable, activity_type, price, availability
+    ) VALUES (?, ?, ?, ?, ?, ?, ?)");
+    $stmt->execute([
+        $data['activity_name'],
+        $data['city_id'],
+        $data['description'],
+        $data['is_reservable'],
+        $data['activity_type'],
+        $data['price'],
+        $data['availability']
+    ]);
+    return $db->lastInsertId();
+}
+
+function insertActivityTheme($db, $activity_id, $theme_id) {
+    $stmt = $db->prepare("INSERT INTO activity_theme (activity_id, theme_id) VALUES (?, ?)");
+    $stmt->execute([$activity_id, $theme_id]);
+}
+
+function insertActivityImage($db, $activity_id, $img_URL, $is_main = true) {
+    $stmt = $db->prepare("INSERT INTO activity_image (activity_id, img_URL, is_main) VALUES (?, ?, ?)");
+    $stmt->execute([$activity_id, $img_URL, $is_main ? 1 : 0]);
+}
+
+function insertTimeslot($db, $activity_id, $slot) {
+    $stmt = $db->prepare("INSERT INTO timeslot (
+        activity_id, day_of_week, start_time, end_time, duration_minutes, capacity, note
+    ) VALUES (?, ?, ?, ?, ?, ?, ?)");
+    $stmt->execute([
+        $activity_id,
+        $slot['day_of_week'] ?? null,
+        $slot['start_time'] ?? null,
+        $slot['end_time'] ?? null,
+        $slot['duration_minutes'] ?? null,
+        $slot['capacity'] ?? null,
+        $slot['note'] ?? null
+    ]);
+}
+
+function getAllThemes($db) {
+    $stmt = $db->query("SELECT theme_id, theme_name FROM theme ORDER BY theme_name ASC");
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}

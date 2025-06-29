@@ -74,8 +74,6 @@ CREATE TABLE airport (
 --     FOREIGN KEY (flight_company_id) REFERENCES flight_company(flight_company_id)
 -- );
 
-drop table flight
-
 -- VOLS POUR CIRCUIT
 CREATE TABLE flight (
     flight_id INT AUTO_INCREMENT PRIMARY KEY,

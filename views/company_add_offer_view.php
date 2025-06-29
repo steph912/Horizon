@@ -126,22 +126,8 @@
 <!-- ACTIVITÉ -->
 <div class="form-section" id="activity">
   <h2>Activité</h2>
-  <form method="POST" action="">
-    <label>Pays :
-      <select name="activity_country_id" onchange="this.form.submit()" required>
-        <option value="">-- Pays --</option>
-        <?php foreach ($countries as $c): ?>
-          <option value="<?= $c['country_id'] ?>" <?= ($activity_country_id == $c['country_id']) ? 'selected' : '' ?>>
-            <?= htmlspecialchars($c['country_name']) ?>
-          </option>
-        <?php endforeach; ?>
-      </select>
-    </label>
-  </form>
-
-  <form method="POST" action="../controllers/company_add_offer_controller.php">
+  <form method="POST" action="../controllers/company_add_offer_controller.php" enctype="multipart/form-data">
     <input type="hidden" name="type" value="activity">
-    <input type="hidden" name="activity_country_id" value="<?= $activity_country_id ?>">
 
     <label>Ville :
       <select name="city_id" required>
@@ -153,12 +139,56 @@
     </label><br>
 
     <label>Nom : <input type="text" name="activity_name" required></label><br>
-    <label>Description : <br><textarea name="activity_description"></textarea></label><br>
-    <label>Début : <input type="datetime-local" name="activity_start_time" required></label><br>
-    <label>Fin : <input type="datetime-local" name="activity_end_time"></label><br>
-    <label>Prix : <input type="text" name="activity_price" required></label><br>
+    <label>Description : <br><textarea name="description"></textarea></label><br>
+    <label>Réservable :
+      <select name="is_reservable" required>
+        <option value="1">Oui</option>
+        <option value="0">Non</option>
+      </select>
+    </label><br>
+    <label>Type :
+      <select name="activity_type" required>
+        <option value="venue">Lieu</option>
+        <option value="scheduled_event">Événement programmé</option>
+        <option value="flexible">Flexible</option>
+      </select>
+    </label><br>
+    <label>Prix : <input type="number" name="price" min="0" required></label><br>
+    <label>Disponible :
+      <select name="availability" required>
+        <option value="1">Oui</option>
+        <option value="0">Non</option>
+      </select>
+    </label><br>
 
-    <button type="submit">Envoyer l'offre</button>
+    <label>Thèmes :
+      <select name="themes[]" multiple required>
+        <?php foreach ($themes as $theme): ?>
+          <option value="<?= $theme['theme_id'] ?>"><?= htmlspecialchars($theme['theme_name']) ?></option>
+        <?php endforeach; ?>
+      </select>
+      <small>(Ctrl+clic pour sélectionner plusieurs)</small>
+    </label><br>
+
+    <label>Image principale :
+      <input type="file" name="activity_image" accept="image/*" required>
+    </label><br>
+
+    <h3>Créneaux horaires (timeslots)</h3>
+    <div id="timeslots-container">
+      <div class="timeslot-block" style="border:1px solid #ccc; padding:10px; margin:10px 0;">
+        <label>Jour de la semaine (0=Dim, 6=Sam) : <input type="number" name="timeslots[0][day_of_week]" min="0" max="6" required></label><br>
+        <label>Heure de début : <input type="time" name="timeslots[0][start_time]" required></label><br>
+        <label>Heure de fin : <input type="time" name="timeslots[0][end_time]"></label><br>
+        <label>Durée (minutes) : <input type="number" name="timeslots[0][duration_minutes]"></label><br>
+        <label>Capacité : <input type="number" name="timeslots[0][capacity]"></label><br>
+        <label>Note : <input type="text" name="timeslots[0][note]"></label><br>
+        <div style="clear:both"></div>
+      </div>
+    </div>
+    <button type="button" onclick="addTimeslotBlock()">Ajouter un créneau</button>
+    <br><br>
+    <button type="submit">Ajouter l'activité</button>
   </form>
 </div>
 </div>
