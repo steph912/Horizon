@@ -4,8 +4,9 @@
   <meta charset="UTF-8">
   <title>Poster une offre</title>
   <link rel="stylesheet" href="../public/css/company_style.css">
-  <link rel="stylesheet" href="../public/css/company_header.css">
-    <link rel="stylesheet" href="../public/css/footer.css">
+  <link rel="stylesheet" href="../public/css/footer.css">
+  <link rel="stylesheet" href="../public/css/header.css">
+
 </head>
 
 <body>
