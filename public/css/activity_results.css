@@ -1,3 +1,14 @@
+.hero {
+    background-color: #D6EAD1;
+    padding: 50px 50px;
+}
+h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    text-align: center;
+}
+
 .theme-filter-container {
     display: flex;
     flex-wrap: wrap;
@@ -10,6 +21,8 @@
     align-items: center;
     gap: 8px;
     padding: 10px 16px;
+    margin-right: 7px;
+    margin-bottom: 7px;
     border: 2px solid #000;
     border-radius: 30px;
     text-decoration: none;

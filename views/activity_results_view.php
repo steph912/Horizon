@@ -12,8 +12,9 @@
 </head>
 <body>
     <?php require_once __DIR__ . '/header.php'; ?>
+<div class= "hero">
 
-<h1>Results of activities</h1>
+<h1>Explorez les lieux incontournables de votre destination</h1>
 
 <?php foreach ($themes as $theme) {
     $isActive = isset($_GET['theme_id']) && $_GET['theme_id'] == $theme['theme_id'];
@@ -43,7 +44,7 @@
     <?php } ?>
     
 </ul>
-
+    </div>
     <?php require_once __DIR__ . '/footer.php'; ?>
 
 </body>

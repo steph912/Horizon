@@ -226,7 +226,7 @@ CREATE TABLE activity_image (
     is_main BOOLEAN DEFAULT FALSE,
 
     FOREIGN KEY (activity_id) REFERENCES activity(activity_id)
-)
+);
 
 CREATE TABLE order_summary (
     user_id INT PRIMARY KEY,
