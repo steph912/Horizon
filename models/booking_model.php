@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/connection_db_model.php';
+require_once __DIR__ . '/connection_db.php';
 $userId = $_SESSION['user']['id'];
 
 //HOTELS

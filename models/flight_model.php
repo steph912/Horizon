@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ . '/connection_db_model.php';
+require_once 'connection_db.php';
 
 //afficher un menu de villes pour recommander aux users les villes disponible (?)
 function getAllAirports(){
