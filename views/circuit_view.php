@@ -490,6 +490,8 @@ $currentIndex = array_search($step, $steps);
         <?php endforeach; ?>
     </div>
     <div class="circuit-container">
+        <div class="blur-overlay"></div>
+        <div class="coming-soon-banner">Fonctionnalité à venir pour le Techday</div>
 
         <!-- Timeline du circuit -->
         <?php if ($step !== 'offers'): ?>

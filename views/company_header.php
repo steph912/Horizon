@@ -1,10 +1,6 @@
-<?php
-session_start()
-?>
 <header>
     <div class="logo">
-        <a href="index.php" aria-label="Accueil">
-        </a>
+        <a href ="../controllers/company_index_controller.php"><img src="../public/images/Horizon_logo_noir.png"></a>
     </div>
 
     <nav>
@@ -19,7 +15,7 @@ session_start()
                         Bonjour <?= htmlspecialchars($_SESSION['company_name']) ?> ▼
                     </a>
                     <ul class="menu" role="menu" aria-label="Menu utilisateur">
-                        <li role="none"><a role="menuitem" href="../controllers/company_log_out_controller.php">Déconnexion</a></li>
+                        <li role="none"><a role="menuitem" href="company_log_out_controller.php">Déconnexion</a></li>
                     </ul>
                 </li>
             <?php else: ?>

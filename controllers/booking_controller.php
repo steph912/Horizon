@@ -25,6 +25,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_flight_booking
     exit;
 }
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_activity_booking_id'])) {
+    $activity_bookingId = $_POST['delete_activity_booking_id'];
+    deleteActivityBooking($activity_bookingId, $userId);
+    header('Location: ../controllers/booking_controller.php');
+    exit;
+}
+
+
 // Handle new booking submission
 if (isset($_POST['submit_hotel'])) {
     $checkin = $_POST['checkin_date'] ?? null;
@@ -53,9 +61,48 @@ if (isset($_POST['submit_flight'])) {
     exit;
 }
 
+if (isset($_POST['submit_activity'])) {
+    $guests = isset($_POST['guests']) ? (int) $_POST['guests'] : 1;
+
+    if (
+        isset($_POST['selected_index']) &&
+        isset($_POST['activity_id']) && is_array($_POST['activity_id']) &&
+        isset($_POST['timeslot_id']) && is_array($_POST['timeslot_id']) &&
+        isset($_POST['price']) && is_array($_POST['price'])
+    ) {
+        $selectedIndex = (int) $_POST['selected_index'];
+
+        // Vérification que l’index existe dans les tableaux
+        if (
+            isset($_POST['activity_id'][$selectedIndex]) &&
+            isset($_POST['timeslot_id'][$selectedIndex]) &&
+            isset($_POST['price'][$selectedIndex])
+        ) {
+            $activityId = (int) $_POST['activity_id'][$selectedIndex];
+            $timeslotId = (int) $_POST['timeslot_id'][$selectedIndex];
+            $price = (int) $_POST['price'][$selectedIndex];
+
+            addActivityBooking($userId, $activityId, $timeslotId, $guests, $price);
+
+            header('Location: ../controllers/booking_controller.php');
+            exit;
+        } else {
+            die("Erreur : index sélectionné invalide.");
+        }
+    } else {
+        die("Erreur : données d'activité incomplètes.");
+    }
+}
+
+
+
 // Load bookings for display
 $bookings = getBookingsByUser($userId);
 $flightBookings = getFlightBookingByUser($userId);
+$totalAmount = getTotalBookingAmountByUser($userId);
+$order_summary = ['total_amount' => $totalAmount];
+$activityBookings = getActivityBookingsByUser($userId);
+
 
 
 require_once __DIR__ . '/../views/booking_view.php';

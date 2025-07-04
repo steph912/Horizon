@@ -187,3 +187,20 @@ function getAllRooms(){
     return $roomMap;
 }
 
+function getMainHotelImage($hotel_id) {
+    global $db;
+    $sql = "SELECT image_url FROM hotel_image WHERE hotel_id = :hotel_id AND is_main = TRUE LIMIT 1";
+    $query = $db->prepare($sql);
+    $query->execute([':hotel_id' => $hotel_id]);
+    $result = $query->fetch(PDO::FETCH_ASSOC);
+    return $result ? $result['image_url'] : null;
+}
+
+// Récupère toutes les images d'un hôtel
+function getHotelImages($hotel_id) {
+    global $db;
+    $sql = "SELECT image_url, is_main FROM hotel_image WHERE hotel_id = :hotel_id";
+    $query = $db->prepare($sql);
+    $query->execute([':hotel_id' => $hotel_id]);
+    return $query->fetchAll(PDO::FETCH_ASSOC);
+}

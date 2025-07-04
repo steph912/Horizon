@@ -27,14 +27,14 @@
       <div class="accueil-content">
         <p>On vous emmène où vous le voulez, vraiment</p>
         <div class="accueil-buttons">
-          <a href="#">Découvrez-nous</a>
-          <a href="#">Partez avec nous</a>
+          <a href="#" id="discover-btn">Découvrez-nous</a>
+          <a href="#" id="features-btn">Partez avec nous</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="info-trip-section">
+  <section class="info-trip-section" id="info-section">
     <h2>Concrètement, que se passe-t-il pendant un voyage Horizon ?</h2>
     <div class="info-trip-cards">
       <div class="info-card">
@@ -65,7 +65,100 @@
     </div>
   </section>
 
+
+<section class="image-flip-section" id="features-section">
+  <h2>Que pouvez-vous faire avec Horizon&nbsp;?</h2>
+  <div class="image-flip-grid">
+
+    <div class="image-flip-card">
+      <div class="card-face front" style="background-image: url('../public/images/hotel_flip_card.jpeg')">
+        <div class="overlay">
+          <h3>Réserver un hôtel</h3>
+          <p>Choisissez parmi des hébergements adaptés à vos envies.</p>
+          <div class="arrow">➤</div>
+        </div>
+      </div>
+      <div class="card-face back">
+        <div class="flip-content">
+          <h4>Réserver un hôtel</h4>
+          <ul>
+            <li>Filtres par emplacement et prix</li>
+            <li>Photos, avis et descriptions claires</li>
+          </ul>
+          <p class="flip-summary">Trouvez l’hébergement qui vous correspond en quelques clics.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="image-flip-card">
+      <div class="card-face front" style="background-image: url('../public/images/flight_flip_card.jpg')">
+        <div class="overlay">
+          <h3>Réserver un vol</h3>
+          <p>Comparez, choisissez et partez en quelques clics.</p>
+          <div class="arrow">➤</div>
+        </div>
+      </div>
+      <div class="card-face back">
+        <div class="flip-content">
+          <h4>Réserver un vol</h4>
+          <ul>
+            <li>Comparez les compagnies, horaires et prix</li>
+            <li>Réservation rapide avec confirmation immédiate</li>
+          </ul>
+          <p class="flip-summary">Trouvez le meilleur vol pour votre voyage en toute simplicité.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="image-flip-card">
+      <div class="card-face front" style="background-image: url('../public/images/activity_flip_card.jpg')">
+        <div class="overlay">
+          <h3>Activités sur place</h3>
+          <p>Ajoutez des excursions ou des expériences locales.</p>
+          <div class="arrow">➤</div>
+        </div>
+      </div>
+      <div class="card-face back">
+        <div class="flip-content">
+          <h4>Profitez d'activités variées</h4>
+          <ul>
+            <li>Activités gratuites et payantes selon vos envies</li>
+            <li>Culture, nature, sport, gastronomie et plus</li>
+            <li>Réservables en ligne ou sur place</li>
+          </ul>
+          <p class="flip-summary">Rendez votre séjour plus riche et plus vivant.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="image-flip-card">
+      <div class="card-face front" style="background-image: url('../public/images/circuit_flip_card.webp')">
+        <div class="overlay">
+          <h3>Réserver un circuit</h3>
+          <p>Un voyage complet : vol, hôtel, activités inclus.</p>
+          <div class="arrow">➤</div>
+        </div>
+      </div>
+      <div class="card-face back">
+        <div class="flip-content">
+          <h4>Construire un circuit</h4>
+          <ul>
+            <li>Choisissez une ou plusieurs destinations ou laissez-vous guider</li>
+            <li>On regroupe vols, hébergements et activités</li>
+            <li>Une offre claire, personnalisée et sans stress</li>
+          </ul>
+          <p class="flip-summary">Voyager devient simple, fluide et totalement à votre image.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
   <section class="testimonials-section">
+    <div class="blur-overlay"></div>
+    <div class="coming-soon-banner">Fonctionnalité à venir</div>
     <h2>Nos Offres</h2>
     <p class="testimonials-subtitle">Les mieux notés chez nous</p>
     <div class="testimonials-grid">
@@ -178,6 +271,6 @@
 
   <?php require_once __DIR__ . '/footer.php'; ?>
 
+<script src="../public/js/home.js"></script>
 </body>
-
 </html>

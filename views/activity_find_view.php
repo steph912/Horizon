@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Recherche d'Activités</title>
+    <link rel="stylesheet" href="../public/css/home.css">
+    <link rel="stylesheet" href="../public/css/activity_find.css">
+    <link rel="stylesheet" href="../public/css/header.css">
+    <link rel="stylesheet" href="../public/css/footer.css">
+  
+</head>
+<body>
+    <?php require_once __DIR__ . '/header.php'; ?>
+<div class="hero">
+
+    <h1><strong>En manque d’idées ? </strong> On en a plein pour vous</h1>
+    <p>où que vous alliez.</p>
+
+<form id="activityForm" class="search-bar" action="activity_results_controller.php" method="GET">
+    <input list="city-list" name="city" id="cityInput" placeholder="Donne-moi le nom d'une ville" required>
+    
+    <datalist id="city-list">
+        <?php foreach ($cities as $city) { ?>
+            <option value="<?= htmlspecialchars($city['city_name']) ?>" data-id="<?= $city['city_id'] ?>"></option>
+        <?php } ?>
+    </datalist>
+
+    <input type="hidden" name="city_id" id="cityIdInput">
+    
+    <button type="submit">Rechercher 🔍</button>
+</form>
+
+<script>
+document.getElementById('activityForm').addEventListener('submit', function (e) {
+    const input = document.getElementById('cityInput').value;
+    const datalist = document.getElementById('city-list');
+    const options = datalist.options;
+    let cityId = null;
+
+    for (let i = 0; i < options.length; i++) {
+        if (options[i].value === input) {
+            cityId = options[i].dataset.id;
+            break;
+        }
+    }
+
+    if (cityId) {
+        document.getElementById('cityIdInput').value = cityId;
+    } else {
+        alert("Veuillez sélectionner une ville valide.");
+        e.preventDefault(); // cancel submit if city not matched
+    }
+});
+</script>
+    <a href="../controllers/home_controller.php">Retour</a>
+</div>
+    
+    <?php require_once __DIR__ . '/footer.php'; ?>
+
+</body>
+</html>
