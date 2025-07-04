@@ -1,4 +1,4 @@
 <?php
 //il faut ultérieurement mettre dans .gitignore
-$db_user = "root"; 
-$db_password = ""; 
+$db_user = "horizon";
+$db_password = "MxmXQqL2";
