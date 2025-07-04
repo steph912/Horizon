@@ -1,4 +1,3 @@
-
 <?php
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['email'], $_POST['password'])) {
@@ -13,12 +12,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['email'], $_POST['pass
     if ($user) {
         session_start();
         $_SESSION['user'] = $user;
-        require_once __DIR__ . '/views/home_view.php';
+        require_once __DIR__ . '/../views/home_view.php';
     } else {
         $error = "Le mot de passe ou l'email est incorrect !";
-        require_once __DIR__ . '/views/user_connection_view.php';
+        require_once __DIR__ . '/../views/user_connection_view.php';
     }
 } else {
     // Show login form if GET request or missing fields
-    require_once __DIR__ . '/views/user_connection_view.php';
+    require_once __DIR__ . '/../views/user_connection_view.php';
 }
