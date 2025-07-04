@@ -14,6 +14,7 @@ try {
     $pdo->exec("USE `$dbName`");
     $query = $pdo->prepare("INSERT INTO timezone (iata_code, timezone_name) VALUES (?, ?)");
 
+
     if (!file_exists("timezoneIATA2")){
         throw new Exception("timezoneIATA2 n'existe pas");
     }
