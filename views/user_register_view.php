@@ -17,7 +17,7 @@
 
         <?php if (!empty($success)): ?>
             <div class="success"> <?= $success ?></div>
-            <a class="link-button" href="/views/user_connection_view.php">Se connecter</a>
+            <a class="link-button" href="/../views/user_connection_view.php">Se connecter</a>
 
         <?php else: ?>
             <form action="/controllers/user_register_controller.php" method="POST">
