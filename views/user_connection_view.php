@@ -12,7 +12,7 @@
     <?php require_once __DIR__ . '/header_form.php'; ?>
         <?php if(!empty($success)) : ?>
         <div class="success"> <?= $success ?></div>
-        <a class="link-button" href="./views/user_connection_view.php">Se connecter</a>
+        <a class="link-button" href="/../views/user_connection_view.php">Se connecter</a>
 
         <?php else : ?>  
         <div class="form-connection">
