@@ -8,4 +8,4 @@ $error_url = 'http://10.13.0.45/fruit_corporation/controller/error.php?';
 
 
 //Pas oublié de changer
-$redirect_url_business_confirm = "http://horizon.exp.esiea.fr/";
+$redirect_url_business_confirm = "http://horizon.exp.esiea.fr/"; //change confirm payment
