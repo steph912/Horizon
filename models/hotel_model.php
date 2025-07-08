@@ -19,6 +19,14 @@ function getAllHotels() {
     return $query->fetchAll();
 }
 
+function getAllHotelTypes() {
+    global $db;
+    $sql = "SELECT DISTINCT hotel.hotel_type FROM hotel";
+    $query = $db->prepare($sql);
+    $query->execute();
+    return $query->fetchAll();
+}
+
 //get le nombre de chambres réservées (roombook) pour chaque room_id
 function getRoombookingSubquery(){
     return " 
@@ -33,7 +41,7 @@ function getRoombookingSubquery(){
     ";
 }
 
-function searchHotels($keyword, $place, $sort, $checkin, $checkout, $guests) {
+function searchHotels($type, $place, $sort, $checkin, $checkout, $guests) {
     global $db;
     $sql = "
     SELECT DISTINCT hotel.*
@@ -46,9 +54,9 @@ function searchHotels($keyword, $place, $sort, $checkin, $checkout, $guests) {
     // une liste vide pour stocker les queries en fonction de filtres
     $params = [];
 
-    if (!empty($keyword)) {
-        $sql .= " AND (hotel.hotel_name LIKE :keyword OR hotel.hotel_description LIKE :keyword)";
-        $params[':keyword'] = '%' . $keyword . '%';
+    if (!empty($type)) {
+        $sql .= " AND LOWER(hotel.hotel_type) LIKE :type";
+        $params[':type'] = strtolower($type) . '%';
     }
 
     //conversion du nom de ville en minuscules strtolower pour une comparaison case insensitive
@@ -85,25 +93,6 @@ function searchHotels($keyword, $place, $sort, $checkin, $checkout, $guests) {
         $sql .= " AND hotel.hotel_capacity >= :guests";
         $params[':guests'] = $guests;
     }
-    // if (!empty($checkin) && !empty($checkout)) {
-    //     $getbookingSubquery = getRoombookingSubquery();
-
-    //     $sql .= "
-    //         AND hotel.hotel_id IN (
-    //             SELECT room.hotel_id
-    //             FROM room
-    //             LEFT JOIN (
-    //                 $getbookingSubquery
-    //             ) AS booked ON booked.room_id = room.room_id
-    //             GROUP BY room.hotel_id
-    //             HAVING SUM((room.total_room - IFNULL(booked.count, 0)) * room.room_occupancy) >= :guests
-    //         )
-    //     ";
-        
-    //     $params[':checkinDate'] = $checkin;
-    //     $params[':checkoutDate'] = $checkout;
-    //     $params[':guests'] = $guests;
-    // }
 
     $sorts = [
         'prix_asc'  => 'hotel.hotel_price ASC',
