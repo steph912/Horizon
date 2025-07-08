@@ -492,7 +492,7 @@ $currentIndex = array_search($step, $steps);
 
 <!-- Hero -->
 <div class="hero">
-    <h1>Construit un circuit! <strong>Allez, on vous emmène</strong></h1>
+    <h1><strong>Construit un circuit!</strong> Allez, on vous emmène</h1>
     <p>où vous le voulez, vraiment.</p>
 </div>
 
