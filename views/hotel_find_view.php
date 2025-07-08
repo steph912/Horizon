@@ -18,12 +18,7 @@
     <form class="hotel-search-form" action="hotel_results_controller.php" method="GET" onSubmit="return validateForm(this);">
 
         <div class="inputs-row">
-            <input list="hotel-list" name="keyword" placeholder="Nom de l'hôtel ou mot-clé">
-            <datalist id="hotel-list">
-                <?php foreach ($hotels as $hotel) { ?>
-                    <option value="<?= $hotel['hotel_name'] ?>">
-                <?php } ?>
-            </datalist>
+            
 
             <input list="city-list" name="place" placeholder="Ville">
             <datalist id="city-list">
