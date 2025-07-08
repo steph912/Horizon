@@ -87,7 +87,7 @@
     <input type="hidden" name="order_amount" value=<?= htmlspecialchars($order_summary['total_amount']) ?>>
     <input type="hidden" name="order_id" value="<?= $userId ?>">
 
-    <button type="submit">Valider le paiement</button>
+    <button type="submit" class="btn-payer">Valider le paiement</button>
   </form>
 </div>
 

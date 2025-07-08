@@ -71,7 +71,7 @@ body {
 
 .btn-payer {
     display: inline-block;
-    background-color: #007bff;
+    background-color: #103d6a;
     color: white;
     padding: 12px 24px;
     font-size: 1rem;
@@ -82,5 +82,5 @@ body {
 }
 
 .btn-payer:hover {
-    background-color: #0a61bd;
+    background-color: #0a2846;
 }
