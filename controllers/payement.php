@@ -19,17 +19,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && !empty($_GET)) {
 
   <form action="" method="get" class="form">
 
-    <!-- Images qui vont entrer dans le panier -->
-    <div class="icon-group">
-      <img src="../public/images/hotel_icon.png" class="icon" alt="hôtel">
-      <img src="../public/images/flight_icon.png" class="icon" alt="avion">
-      <img src="../public/images/activity_icon.png" class="icon" alt="activité">
-    </div>
-
     <!-- Image du panier -->
     <div id="cart">
-      <img src="../public/images/cart.png" alt="Panier">
+      <img src="../public/images/avion_icon.png" alt="Panier">
     </div>
+
+    <div class="cart-line"></div>
+    <a href="../controllers/booking_controller.php" class="btn-close" title="Retour">×</a>
+
 
     <p>Montant de la commande : <?= htmlspecialchars($_POST['order_amount']) ?> €</p>
     <input type="hidden" name="order_amount" value="<?= htmlspecialchars($_POST['order_amount'] ?? '') ?>">
