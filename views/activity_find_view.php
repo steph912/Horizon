@@ -11,11 +11,13 @@
 </head>
 <body>
     <?php require_once __DIR__ . '/header.php'; ?>
+<div class="hero">
 
-   <h1>Activités</h1>
+    <h1><strong>En manque d’idées ? </strong> On en a plein pour vous</h1>
+    <p>où que vous alliez.</p>
 
-<form id="activityForm" action="activity_results_controller.php" method="GET">
-    <input list="city-list" name="city" id="cityInput" placeholder="Search by destination" required>
+<form id="activityForm" class="search-bar" action="activity_results_controller.php" method="GET">
+    <input list="city-list" name="city" id="cityInput" placeholder="Donne-moi le nom d'une ville" required>
     
     <datalist id="city-list">
         <?php foreach ($cities as $city) { ?>
@@ -25,7 +27,7 @@
 
     <input type="hidden" name="city_id" id="cityIdInput">
     
-    <button type="submit">Rechercher</button>
+    <button type="submit">Rechercher 🔍</button>
 </form>
 
 <script>
@@ -50,6 +52,9 @@ document.getElementById('activityForm').addEventListener('submit', function (e) 
     }
 });
 </script>
+    <a href="../controllers/home_controller.php">Retour</a>
+</div>
+    
     <?php require_once __DIR__ . '/footer.php'; ?>
 
 </body>

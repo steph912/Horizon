@@ -14,10 +14,10 @@
 
     <section>
         <h2>Authors</h2>
-        <a href="https://github.com">AN Stephane</a>
-        <a href="https://github.com">BUI Hong Dung</a>
+        <a href="https://github.com/Steph-an-e">AN Stephane</a>
+        <a href="https://github.com/buihoccode">BUI Hong Dung</a>
         <a href="https://github.com/xRainStars">HUANG Eric</a>
-        <a href="https://github.com">NGUYEN Angéline</a>
+        <a href="https://github.com/Nguyen-ClaraAngeline">NGUYEN Angéline</a>
     </section>
 
 

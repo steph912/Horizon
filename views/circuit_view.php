@@ -645,12 +645,11 @@ $currentIndex = array_search($step, $steps);
                 <?= ($sejour['date_arrivee']) ?> au
                 <?= ($sejour['date_depart']) ?>)
             </legend>
-            <label>
-                <input type="checkbox" name="hotels[<?= $index ?>][aucun]" value="1" <?php if
-                    (!empty($_POST['hotels'][$index]['aucun'])) echo 'checked' ; ?>>
-                Aucun hôtel
-            </label>
-            <br>
+            <div class="checkbox-row">
+                <input type="checkbox" name="hotels[<?= $index ?>][aucun]" value="1"
+                    <?php if (!empty($_POST['hotels'][$index]['aucun'])) echo 'checked'; ?>>
+                <label for="aucun">Aucun hôtel</label>
+            </div>
             <select name="hotels[<?= $index ?>][hebergement_type]" <?=!empty($_POST['hotels'][$index]['aucun'])
                 ? 'disabled' : 'required' ?>>
                 <option value="Auberge de jeunesse">Auberge de jeunesse</option> <!-- Chambres privées, dortoirs -->

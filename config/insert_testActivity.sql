@@ -141,3 +141,235 @@ VALUES (4, 'Accessible à toute heure');
 -- Jardin des Plantes
 INSERT INTO timeslot (activity_id, note)
 VALUES (9, 'Accessible à toute heure');
+
+INSERT INTO activity (activity_id, activity_name, city_id, description, is_reservable, activity_type, price, availability) VALUES
+(16, 'Musée du Prado', 136, 'L''un des musées les plus importants d''Europe.', FALSE, 'venue', NULL, TRUE),
+(17, 'Balade dans le quartier de La Latina', 136, 'Explorez les ruelles animées et pleines de charme de La Latina.', FALSE, 'flexible', NULL, TRUE),
+(18, 'Dégustation de tapas et vins espagnols', 136, 'Une expérience gourmande dans le centre historique.', TRUE, 'scheduled_event', 42, TRUE),
+(19, 'Marché de San Miguel', 136, 'Dégustez des spécialités locales dans un marché couvert mythique.', FALSE, 'venue', NULL, TRUE),
+(20, 'Visite guidée du Palais Royal', 136, 'Découvrez l''un des plus grands palais d''Europe.', TRUE, 'scheduled_event', 20, TRUE),
+(21, 'Soirée flamenco dans un tablao', 136, 'Spectacle authentique de flamenco avec dîner.', TRUE, 'scheduled_event', 55, TRUE),
+(22, 'Parc du Retiro', 136, 'Le poumon vert de Madrid, parfait pour se promener et se détendre.', FALSE, 'flexible', NULL, TRUE),
+(23, 'Atelier de cuisine espagnole', 136, 'Apprenez à préparer une paella traditionnelle.', TRUE, 'scheduled_event', 48, TRUE),
+(24, 'Temple de Debod', 136, 'Un temple égyptien antique au cœur de Madrid.', FALSE, 'venue', NULL, TRUE),
+(25, 'Festival de musique à Matadero', 136, 'Musique live dans un centre culturel alternatif.', TRUE, 'scheduled_event', 38, TRUE),
+(26, 'Biblioteca Nacional', 136, 'Un lieu emblématique du savoir et de l''histoire espagnole.', FALSE, 'venue', NULL, TRUE),
+(27, 'Jardins de Sabatini', 136, 'Magnifiques jardins au pied du Palais Royal.', FALSE, 'flexible', NULL, TRUE),
+(28, 'Colisée', 213, 'Symbole emblématique de Rome antique.', FALSE, 'venue', NULL, TRUE),
+(29, 'Forum Romain', 213, 'Vestiges impressionnants de la Rome antique.', FALSE, 'venue', NULL, TRUE),
+(30, 'Musées du Vatican', 213, 'Collection d''art parmi les plus riches au monde.', FALSE, 'venue', NULL, TRUE),
+(31, 'Tour guidé de la Rome baroque', 213, 'Découverte des fontaines et places emblématiques.', TRUE, 'scheduled_event', 25, TRUE),
+(32, 'Fontaine de Trevi', 213, 'Lancez une pièce pour faire un vœu !', FALSE, 'venue', NULL, TRUE),
+(33, 'Trastevere en soirée', 213, 'Quartier vivant avec restaurants et ambiance locale.', FALSE, 'flexible', NULL, TRUE),
+(34, 'Dégustation de vins et charcuterie italienne', 213, 'Une découverte savoureuse de produits régionaux.', TRUE, 'scheduled_event', 39, TRUE),
+(35, 'Jardins de la Villa Borghese', 213, 'L''un des plus beaux parcs de Rome.', FALSE, 'flexible', NULL, TRUE),
+(36, 'Atelier de fabrication de pâtes', 213, 'Créez vos propres tagliatelles maison avec un chef.', TRUE, 'scheduled_event', 45, TRUE),
+(37, 'Concert baroque dans une église', 213, 'Musique live dans un cadre sacré.', TRUE, 'scheduled_event', 35, TRUE),
+(38, 'Marché de Campo de'' Fiori', 213, 'L''un des marchés en plein air les plus animés de Rome.', FALSE, 'venue', NULL, TRUE),
+(39, 'Jardin des Orangers', 213, 'Un point de vue paisible et romantique sur Rome.', FALSE, 'flexible', NULL, TRUE);
+
+INSERT INTO activity_theme (activity_id, theme_id) VALUES
+(16, 2),
+(16, 4),
+(17, 1),
+(17, 33),
+(18, 11),
+(18, 12),
+(19, 11),
+(19, 13),
+(20, 4),
+(20, 5),
+(21, 16),
+(21, 18),
+(22, 25),
+(22, 26),
+(23, 14),
+(23, 12),
+(24, 5),
+(24, 7),
+(25, 16),
+(25, 62),
+(26, 4),
+(26, 2),
+(27, 25),
+(27, 46),
+(28, 4),
+(28, 5),
+(29, 4),
+(29, 36),
+(30, 2),
+(30, 4),
+(31, 9),
+(31, 10),
+(32, 5),
+(32, 9),
+(33, 1),
+(33, 15),
+(34, 11),
+(34, 12),
+(35, 25),
+(35, 26),
+(36, 14),
+(36, 12),
+(37, 16),
+(37, 18),
+(38, 13),
+(38, 11),
+(39, 27),
+(39, 46);
+
+INSERT INTO activity_image (activity_id, img_URL, is_main) VALUES
+(16, '/horizon/public/images/activités/136_1.jpg', TRUE),
+(17, '/horizon/public/images/activités/136_2.jpg', TRUE),
+(18, '/horizon/public/images/activités/136_3.jpg', TRUE),
+(19, '/horizon/public/images/activités/136_4.jpg', TRUE),
+(20, '/horizon/public/images/activités/136_5.jpg', TRUE),
+(21, '/horizon/public/images/activités/136_6.jpg', TRUE),
+(22, '/horizon/public/images/activités/136_7.jpg', TRUE),
+(23, '/horizon/public/images/activités/136_8.jpg', TRUE),
+(24, '/horizon/public/images/activités/136_9.jpg', TRUE),
+(25, '/horizon/public/images/activités/136_10.jpg', TRUE),
+(26, '/horizon/public/images/activités/136_11.jpg', TRUE),
+(27, '/horizon/public/images/activités/136_12.jpg', TRUE),
+(28, '/horizon/public/images/activités/213_1.jpg', TRUE),
+(29, '/horizon/public/images/activités/213_2.jpg', TRUE),
+(30, '/horizon/public/images/activités/213_3.jpg', TRUE),
+(31, '/horizon/public/images/activités/213_4.jpg', TRUE),
+(32, '/horizon/public/images/activités/213_5.jpg', TRUE),
+(33, '/horizon/public/images/activités/213_6.jpg', TRUE),
+(34, '/horizon/public/images/activités/213_7.jpg', TRUE),
+(35, '/horizon/public/images/activités/213_8.jpg', TRUE),
+(36, '/horizon/public/images/activités/213_9.jpg', TRUE),
+(37, '/horizon/public/images/activités/213_10.jpg', TRUE),
+(38, '/horizon/public/images/activités/213_11.jpg', TRUE),
+(39, '/horizon/public/images/activités/213_12.jpg', TRUE);
+
+INSERT INTO timeslot (activity_id, day_of_week, start_time, end_time, duration_minutes)
+SELECT 16, d, '09:00','18:00', NULL
+FROM (SELECT 1 AS d UNION SELECT 2 UNION SELECT 3 UNION SELECT 4 UNION SELECT 5 UNION SELECT 6) days;
+
+INSERT INTO timeslot (activity_id, note)
+VALUES (17, 'Accessible à toute heure');
+
+INSERT INTO timeslot (activity_id, day_of_week, start_time, duration_minutes, capacity)
+VALUES
+(18, 2, '10:00', 88, 31),
+(18, 2, '14:00', 110, 30),
+(18, 3, '10:00', 83, 20),
+(18, 3, '14:00', 74, 30),
+(18, 4, '10:00', 63, 34),
+(18, 4, '14:00', 79, 25);
+
+INSERT INTO timeslot (activity_id, day_of_week, start_time, end_time, duration_minutes)
+SELECT 19, d, '09:00','18:00', NULL
+FROM (SELECT 1 AS d UNION SELECT 2 UNION SELECT 3 UNION SELECT 4 UNION SELECT 5 UNION SELECT 6) days;
+
+INSERT INTO timeslot (activity_id, day_of_week, start_time, duration_minutes, capacity)
+VALUES
+(20, 1, '10:00', 69, 39),
+(20, 1, '14:00', 65, 38),
+(20, 5, '10:00', 60, 40),
+(20, 5, '14:00', 100, 25);
+
+INSERT INTO timeslot (activity_id, day_of_week, start_time, duration_minutes, capacity)
+VALUES
+(21, 2, '10:00', 88, 24),
+(21, 2, '14:00', 97, 21),
+(21, 3, '10:00', 85, 40),
+(21, 3, '14:00', 112, 37),
+(21, 3, '18:00', 102, 24);
+
+INSERT INTO timeslot (activity_id, note)
+VALUES (22, 'Accessible à toute heure');
+
+INSERT INTO timeslot (activity_id, day_of_week, start_time, duration_minutes, capacity)
+VALUES
+(23, 1, '10:00', 120, 19),
+(23, 1, '14:00', 71, 28),
+(23, 4, '10:00', 91, 38),
+(23, 4, '14:00', 84, 31),
+(23, 4, '18:00', 101, 18),
+(23, 6, '10:00', 109, 15),
+(23, 6, '14:00', 67, 25);
+
+INSERT INTO timeslot (activity_id, day_of_week, start_time, end_time, duration_minutes)
+SELECT 24, d, '09:00','18:00', NULL
+FROM (SELECT 1 AS d UNION SELECT 2 UNION SELECT 3 UNION SELECT 4 UNION SELECT 5 UNION SELECT 6) days;
+
+INSERT INTO timeslot (activity_id, day_of_week, start_time, duration_minutes, capacity)
+VALUES
+(25, 2, '10:00', 108, 27),
+(25, 2, '14:00', 67, 35),
+(25, 3, '10:00', 106, 26),
+(25, 3, '14:00', 60, 31),
+(25, 5, '10:00', 61, 15),
+(25, 5, '14:00', 119, 27),
+(25, 5, '18:00', 68, 31);
+
+INSERT INTO timeslot (activity_id, day_of_week, start_time, end_time, duration_minutes)
+SELECT 26, d, '09:00','18:00', NULL
+FROM (SELECT 1 AS d UNION SELECT 2 UNION SELECT 3 UNION SELECT 4 UNION SELECT 5 UNION SELECT 6) days;
+
+INSERT INTO timeslot (activity_id, note)
+VALUES (27, 'Accessible à toute heure');
+
+INSERT INTO timeslot (activity_id, day_of_week, start_time, end_time, duration_minutes)
+SELECT 28, d, '09:00','18:00', NULL
+FROM (SELECT 1 AS d UNION SELECT 2 UNION SELECT 3 UNION SELECT 4 UNION SELECT 5 UNION SELECT 6) days;
+
+INSERT INTO timeslot (activity_id, day_of_week, start_time, end_time, duration_minutes)
+SELECT 29, d, '09:00','18:00', NULL
+FROM (SELECT 1 AS d UNION SELECT 2 UNION SELECT 3 UNION SELECT 4 UNION SELECT 5 UNION SELECT 6) days;
+
+INSERT INTO timeslot (activity_id, day_of_week, start_time, end_time, duration_minutes)
+SELECT 30, d, '09:00','18:00', NULL
+FROM (SELECT 1 AS d UNION SELECT 2 UNION SELECT 3 UNION SELECT 4 UNION SELECT 5 UNION SELECT 6) days;
+
+INSERT INTO timeslot (activity_id, day_of_week, start_time, duration_minutes, capacity)
+VALUES
+(31, 6, '10:00', 111, 37),
+(31, 6, '14:00', 72, 28);
+
+INSERT INTO timeslot (activity_id, day_of_week, start_time, end_time, duration_minutes)
+SELECT 32, d, '09:00','18:00', NULL
+FROM (SELECT 1 AS d UNION SELECT 2 UNION SELECT 3 UNION SELECT 4 UNION SELECT 5 UNION SELECT 6) days;
+
+INSERT INTO timeslot (activity_id, note)
+VALUES (33, 'Accessible à toute heure');
+
+INSERT INTO timeslot (activity_id, day_of_week, start_time, duration_minutes, capacity)
+VALUES
+(34, 1, '10:00', 116, 25),
+(34, 1, '14:00', 96, 35),
+(34, 2, '10:00', 112, 39),
+(34, 2, '14:00', 78, 19),
+(34, 3, '10:00', 77, 23),
+(34, 3, '14:00', 83, 32),
+(34, 3, '18:00', 104, 26);
+
+INSERT INTO timeslot (activity_id, note)
+VALUES (35, 'Accessible à toute heure');
+
+INSERT INTO timeslot (activity_id, day_of_week, start_time, duration_minutes, capacity)
+VALUES
+(36, 1, '10:00', 82, 34),
+(36, 1, '14:00', 92, 28),
+(36, 3, '10:00', 63, 17),
+(36, 3, '14:00', 95, 19),
+(36, 4, '10:00', 69, 21),
+(36, 4, '14:00', 71, 29);
+
+INSERT INTO timeslot (activity_id, day_of_week, start_time, duration_minutes, capacity)
+VALUES
+(37, 5, '10:00', 113, 31),
+(37, 5, '14:00', 85, 20),
+(37, 6, '10:00', 69, 20),
+(37, 6, '14:00', 67, 30),
+(37, 6, '18:00', 104, 23);
+
+INSERT INTO timeslot (activity_id, day_of_week, start_time, end_time, duration_minutes)
+SELECT 38, d, '09:00','18:00', NULL
+FROM (SELECT 1 AS d UNION SELECT 2 UNION SELECT 3 UNION SELECT 4 UNION SELECT 5 UNION SELECT 6) days;
+
+INSERT INTO timeslot (activity_id, note)
+VALUES (39, 'Accessible à toute heure');

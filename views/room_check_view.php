@@ -13,10 +13,11 @@
 
 <body>
 <?php require_once __DIR__ . '/header.php'; ?>
-    <div class="main-container">
-        <div class="sidebar">
-            <h3>Your Reservation</h3>
-            <hr>
+<div class="main-container">
+    <div class="sidebar">
+        <h3>Your Reservation</h3>
+        <hr>
+        <div class="form">
             <form action="hotel_find_controller.php" method="post">
                 <p>Check In:<?= $_SESSION['checkin_date'] ?? '' ?></p>
                 <p>Check Out:<?= $_SESSION['checkout_date'] ?? '' ?></p>
@@ -24,8 +25,10 @@
                 <p>No. of Nights:<?= $total_night ?></p>
                 <button type="submit">Edit Reservation</button>
             </form>
-
+            </br>
+            <button type="button" onclick="window.location.href='../controllers/hotel_results_controller.php'">Retour</button>
         </div>
+    </div>
 
         <div class="main">
             <?php if (!empty($rooms)) { ?>

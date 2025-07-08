@@ -6,7 +6,8 @@ footer {
   height: fit-content;
   padding-bottom: 2vh;
   background-color: #ffffff;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  z-index: 100000;
 }
 
 footer > section {

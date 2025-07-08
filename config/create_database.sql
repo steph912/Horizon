@@ -11,6 +11,9 @@ CREATE TABLE companies (
     password_company VARCHAR(255) NOT NULL
 );
 
+INSERT INTO companies (company_name, siret, email_company, password_company) VALUES
+('Google','01234567891234','google@gmail.com','Pokemon.12345');
+
 CREATE TABLE IF NOT EXISTS users(
     id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     email VARCHAR(255) NOT NULL UNIQUE,
@@ -106,9 +109,17 @@ CREATE TABLE hotel (
     hotel_description VARCHAR(500),
     hotel_price INT NOT NULL,
     city_id INT NOT NULL,
-
     FOREIGN KEY (city_id) REFERENCES city(city_id)
 );
+
+CREATE TABLE hotel_image (
+    image_id INT AUTO_INCREMENT PRIMARY KEY,
+    hotel_id INT NOT NULL,
+    image_url TEXT NOT NULL,
+    is_main BOOLEAN DEFAULT FALSE,
+    FOREIGN KEY (hotel_id) REFERENCES hotel(hotel_id)
+);
+
 
 CREATE TABLE room (
    room_id INT AUTO_INCREMENT PRIMARY KEY,
@@ -215,4 +226,11 @@ CREATE TABLE activity_image (
     is_main BOOLEAN DEFAULT FALSE,
 
     FOREIGN KEY (activity_id) REFERENCES activity(activity_id)
-)
+);
+
+CREATE TABLE order_summary (
+    user_id INT PRIMARY KEY,
+    total_amount DECIMAL(10,2) NOT NULL DEFAULT 0,
+    order_status TINYINT(1) DEFAULT 0,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);

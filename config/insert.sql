@@ -1230,22 +1230,66 @@ INSERT INTO flight_company (flight_company_id, flight_company_name) VALUES
 (99, 'Air Tahiti Nui'),
 (100, 'Sky Airline');
 
-
 -- Les hôtels à Paris, New York et Tokyo
 INSERT INTO hotel (hotel_id, hotel_name, hotel_availability, hotel_type, hotel_capacity, hotel_rating, hotel_description, hotel_price, city_id) VALUES
-(1, 'Eiffel 1', TRUE, 'Affaires', 25, '5 étoiles', 'Hôtel avec vue sur la Tour Eiffel 1', 340, 147),
-(2, 'Eiffel 2', TRUE, 'Appartement', 25, '4 étoiles', 'Hôtel avec vue sur la Tour Eiffel 2', 320, 147),
-(3, 'Eiffel 3', TRUE, 'Chambre', 25, '3 étoiles', 'Hôtel avec vue sur la Tour Eiffel', 300, 147),
-(4, 'Eiffel Confort', TRUE, 'Affaires', 25, '2 étoiles', 'Hôtel confortable avec vue sur la Tour Eiffel', 310, 147),
-(5, 'Hôtel Skyline', TRUE, 'Luxe', 20, '4 étoiles', 'Hôtel moderne au cœur de New York', 200, 413),
-(6, 'Auberge Océan', TRUE, 'Boutique', 15, '3 étoiles', 'Hôtel cosy près de la plage', 220, 413),
-(7, 'Empire Stay', TRUE, 'Affaires', 30, '5 étoiles', 'Vue imprenable sur l’Empire State Building', 400, 413),
-(8, 'Central Park Hôtel', TRUE, 'Classique', 18, '4 étoiles', 'Séjour calme près de Central Park', 310, 413),
-(9, 'Tokyo Grand Séjour', TRUE, 'Luxe', 30, '4 étoiles', 'Confort et tradition au cœur de Tokyo', 280, 226),
-(10, 'Retraite Zen Kyoto', TRUE, 'Boutique', 10, '3 étoiles', 'Séjour paisible dans le vieux Kyoto', 200, 226),
-(11, 'Hôtel Sakura', TRUE, 'Ryokan moderne', 12, '5 étoiles', 'Expérience japonaise avec confort moderne', 330, 226),
-(12, 'Shibuya City Hôtel', TRUE, 'Urbain', 20, '4 étoiles', 'Hôtel branché au centre de Shibuya', 270, 226),
-(13, 'Hotel Rome', TRUE, 'Hôtels', 20, '2', 'Meilleur Hotel de Rome', 100, 213);
+(1, 'Super Eiffel', TRUE, 'Hôtel', 25, '5 étoiles', 'Hôtel avec vue sur la Tour Eiffel 1', 340, 147), -- Paris
+(2, 'Appart\'Eiffel', TRUE, 'Appartement', 25, '2 étoiles', 'Appartement avec vue sur la Tour Eiffel', 320, 147), -- Paris
+(3, 'Hôtel de paris Opéra', TRUE, 'Hôtels', 25, '3 étoiles', 'Hôtel au dessus de l\'Opéra', 300, 147), -- Paris
+(4, 'Eiffel Confort', TRUE, 'Affaires', 25, '2 étoiles', 'Hôtel confortable avec vue sur la Tour Eiffel', 310, 147), -- Paris
+(5, 'Hôtel Skyline', TRUE, 'Luxe', 20, '4 étoiles', 'Hôtel moderne au cœur de New York', 200, 413), -- New York
+(6, 'Auberge Océan', TRUE, 'Boutique', 15, '3 étoiles', 'Hôtel cosy près de la plage', 220, 413), -- New York
+(7, 'Empire Stay', TRUE, 'Affaires', 30, '5 étoiles', 'Vue imprenable sur l’Empire State Building', 400, 413), -- New York
+(8, 'Central Park Hôtel', TRUE, 'Classique', 18, '4 étoiles', 'Séjour calme près de Central Park', 310, 413), -- New York
+(9, 'Tokyo Grand Séjour', TRUE, 'Luxe', 30, '4 étoiles', 'Confort et tradition au cœur de Tokyo', 280, 226), -- Tokyo
+(10, 'Retraite Zen Kyoto', TRUE, 'Boutique', 10, '3 étoiles', 'Séjour paisible dans le vieux Kyoto', 200, 226), -- Tokyo
+(11, 'Hôtel Sakura', TRUE, 'Ryokan moderne', 12, '5 étoiles', 'Expérience japonaise avec confort moderne', 330, 226), -- Tokyo
+(12, 'Shibuya City Hôtel', TRUE, 'Urbain', 20, '4 étoiles', 'Hôtel branché au centre de Shibuya', 270, 226); -- Tokyo
+
+INSERT INTO hotel_image (hotel_id, image_url, is_main) VALUES
+(1, '/horizon/public/images/studio-with-eiffel-tower.jpg', TRUE),
+(1, '/horizon/public/images/salle de bain paris.jpg', FALSE),
+(1, '/horizon/public/images/hotel_salon_paris.jpg', FALSE),
+(2, '/horizon/public/images/appartement tour eiffel.jpeg', TRUE),
+(2, '/horizon/public/images/salon appart paris.jpg', FALSE),
+(2, '/horizon/public/images/salon appart paris2.jpeg', FALSE),
+(2, '/horizon/public/images/salon appart paris3.jpeg', FALSE),
+(3, '/horizon/public/images/hotel opéra.jpeg', TRUE),
+(3, '/horizon/public/images/chambre opéra.jpeg', FALSE),
+(3, '/horizon/public/images/chambre opéra2.jpeg', FALSE),
+(3, '/horizon/public/images/intérieur opéra.jpeg', FALSE),
+(4, '/horizon/public/images/paris hotel.jpeg', TRUE),
+(4, '/horizon/public/images/chambre paris hotel 2 étoiles.jpeg', FALSE),
+(4, '/horizon/public/images/chambre paris hotel.jpeg', FALSE),
+(4, '/horizon/public/images/chambre 3 paris.jpeg', FALSE),
+(5, '/horizon/public/images/skyline hotel ny.jpeg', TRUE),
+(5, '/horizon/public/images/hotel newyork.jpg', FALSE),
+(5, '/horizon/public/images/NY chambre.jpeg', FALSE),
+(5, '/horizon/public/images/NY chambre2.jpeg', FALSE),
+(6, '/horizon/public/images/auberge ny.jpeg', TRUE),
+(6, '/horizon/public/images/auberge ny 3.jpeg', FALSE),
+(6, '/horizon/public/images/chambre auberge ny2.jpeg', FALSE),
+(6, '/horizon/public/images/chambre ny auberge.jpeg', FALSE),
+(7, '/horizon/public/images/hotel ny.jpeg', TRUE),
+(7, '/horizon/public/images/chambre ny.jpeg', FALSE),
+(7, '/horizon/public/images/chambre ny2.jpeg', FALSE),
+(8, '/horizon/public/images/central park hotel.jpeg', TRUE),
+(8, '/horizon/public/images/central park chaambre 2.jpeg', FALSE),
+(8, '/horizon/public/images/central park chambre.jpeg', FALSE),
+(9, '/horizon/public/images/hotel tokyo.jpeg', TRUE),
+(9, '/horizon/public/images/chambre tokyo.jpeg', FALSE),
+(9, '/horizon/public/images/chambre tokyo2.jpeg', FALSE),
+(10, '/horizon/public/images/hotel zen retraire.jpeg', TRUE),
+(10, '/horizon/public/images/chambre tokyo zen.jpeg', FALSE),
+(10, '/horizon/public/images/chambre tokyo zen2.jpeg', FALSE),
+(10, '/horizon/public/images/chambre tokyo zen3.jpeg', FALSE),
+(11, '/horizon/public/images/sakura hotel.jpeg', TRUE),
+(11, '/horizon/public/images/chambre sakura.jpeg', FALSE),
+(11, '/horizon/public/images/chambre sakura2.jpeg', FALSE),
+(11, '/horizon/public/images/chambre sakura3.jpeg', FALSE),
+(11, '/horizon/public/images/chambre sakura4.jpeg', FALSE),
+(12, '/horizon/public/images/shibuya hotel.jpg', TRUE),
+(12, '/horizon/public/images/chambre shibuya.jpeg', FALSE),
+(12, '/horizon/public/images/chambre shibuya2.jpeg', FALSE);
 
 INSERT INTO room (hotel_id, total_room, room_occupancy, room_name, room_description, room_price) VALUES
 (1, 10, 2, 'Chambre Deluxe', 'Chambre avec vue sur la Tour Eiffel', 180),
@@ -1271,8 +1315,7 @@ INSERT INTO room (hotel_id, total_room, room_occupancy, room_name, room_descript
 (11, 6, 2, 'Chambre Sakura', 'Décor floral avec tatami', 260),
 (11, 3, 3, 'Suite Sakura Deluxe', 'Avec bain japonais privé', 340),
 (12, 8, 2, 'Chambre Urbaine', 'Style moderne en plein centre', 230),
-(12, 4, 1, 'Mini Chambre', 'Parfait pour courts séjours', 170),
-(13, 4, 1, 'Mini Chambre', 'Parfait pour courts séjours', 170);
+(12, 4, 1, 'Mini Chambre', 'Parfait pour courts séjours', 170);
 
 
 -- Vols daller retour pour les tests VOLS 
@@ -1288,17 +1331,17 @@ INSERT INTO room (hotel_id, total_room, room_occupancy, room_name, room_descript
 -- (5, 'SL3021', '2025-06-20 22:00:00', '2025-06-21 04:30:00', 4, 7, 22, TRUE, 150, 720),
 -- (6, 'SL3022', '2025-06-27 10:00:00', '2025-06-27 18:00:00', 7, 4, 22, TRUE, 150, 720);
 
-INSERT INTO timezone (iata_code, timezone_name) VALUES 
-('AUH', 'Asia/Dubai'),
-('DXB', 'Asia/Dubai'),
-('SHJ', 'Asia/Dubai'),
-('DWC', 'Asia/Dubai'),
-('TIA', 'Europe/Tirane'),
-('EVN', 'Asia/Yerevan'),
-('LAD', 'Africa/Luanda'),
-('MAD', 'Europe/Madrid'),
-('FCO', 'Europe/Rome'),
-('CDG', 'Europe/Paris');
+-- INSERT INTO timezone (iata_code, timezone_name) VALUES 
+-- ('AUH', 'Asia/Dubai'),
+-- ('DXB', 'Asia/Dubai'),
+-- ('SHJ', 'Asia/Dubai'),
+-- ('DWC', 'Asia/Dubai'),
+-- ('TIA', 'Europe/Tirane'),
+-- ('EVN', 'Asia/Yerevan'),
+-- ('LAD', 'Africa/Luanda'),
+-- ('MAD', 'Europe/Madrid'),
+-- ('FCO', 'Europe/Rome'),
+-- ('CDG', 'Europe/Paris');
 
 
 INSERT INTO flight (
@@ -1307,13 +1350,13 @@ INSERT INTO flight (
   flight_capacity, flight_price, airport_depart_id, airport_arrive_id
 )
 VALUES
-(1, 'AF1001', '2025-07-06 09:00:00', '2025-07-06 11:00:00', 147, 136, 1, TRUE, 150, 135, 149, 138),
-(2, 'AF1003', '2025-07-09 10:00:00', '2025-07-09 12:30:00', 136, 213, 2, TRUE, 150, 122, 138, 218),
-(3, 'AF1004', '2025-07-13 15:00:00', '2025-07-13 17:00:00', 213, 147, 3, TRUE, 300, 99, 218, 149),
-(4, 'AF1009', '2025-07-13 08:00:00', '2025-07-13 10:00:00', 136, 147, 1, TRUE, 150, 135, 138, 149),
-(5, 'AF1005', '2025-07-06 10:00:00', '2025-07-06 12:00:00', 147, 136, 1, TRUE, 150, 130, 149, 138),
-(6, 'AF1006', '2025-07-09 10:30:00', '2025-07-09 12:30:00', 147, 136, 1, TRUE, 150, 120, 149, 138),
-(7, 'AF1007', '2025-07-13 15:00:00', '2025-07-13 17:00:00', 136, 147, 1, TRUE, 150, 120, 138, 149),
+(1, 'AF1001', '2025-07-06 09:00:00', '2025-07-06 11:00:00', 147, 136, 1, TRUE, 150, 135, 149, 138), -- Paris CDG -> Madrid Barajas 
+(2, 'AF1003', '2025-07-09 10:00:00', '2025-07-09 12:30:00', 136, 213, 2, TRUE, 150, 122, 138, 218), -- Madrid Barajas -> Rome Fiumicino
+(3, 'AF1004', '2025-07-13 15:00:00', '2025-07-13 17:00:00', 213, 147, 3, TRUE, 300, 99, 218, 149), -- Rome Fiumicino -> Paris CDG 
+(4, 'AF1009', '2025-07-13 08:00:00', '2025-07-13 10:00:00', 136, 147, 1, TRUE, 150, 135, 138, 149), -- Madrid Barajas -> Paris CDG
+(5, 'AF1005', '2025-07-06 10:00:00', '2025-07-06 12:00:00', 147, 136, 1, TRUE, 150, 130, 149, 138), -- Paris CDG -> Madrid Barajas 
+(6, 'AF1006', '2025-07-09 10:30:00', '2025-07-09 12:30:00', 147, 136, 1, TRUE, 150, 120, 149, 138), -- Paris CDG -> Madrid Barajas 
+(7, 'AF1007', '2025-07-13 15:00:00', '2025-07-13 17:00:00', 136, 147, 1, TRUE, 150, 120, 138, 149), 
 (8, 'AF1008', '2025-07-13 08:00:00', '2025-07-13 10:00:00', 136, 147, 1, TRUE, 150, 135, 138, 149); -- Madrid Barajas -> Paris CDG
 
 
