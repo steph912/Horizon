@@ -160,7 +160,7 @@ button {
     max-width: 500px;
     margin: auto;
     padding: 30px 20px;
-    color: rgb(225, 220, 220);
+    color: rgb(56, 53, 53);
 }
 
 /* === FORMS === */
@@ -241,6 +241,7 @@ button:hover {
 
 .btn-retour {
     display: inline-block;
+    margin-top: 2vh;
     text-decoration: none;
     color: #1a1a1a;
     padding: 12px 20px;
@@ -476,4 +477,60 @@ fieldset {
     color: #1c1c1c;
     background-color: #ead9f7;
     box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* Offer circuit */
+.circuit-offer-container {
+    background-color: #f3f8f4;
+    padding: 30px;
+    border-radius: 16px;
+    max-width: 1200px;
+    margin: 20px auto;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.offer-banner img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    object-fit: cover;
+    margin-bottom: 30px;
+}
+
+.offer-banner-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    width: 100%;
+    max-width: 100%;
+    margin-left: -9vh;
+    margin-right: auto;
+    margin-bottom: 5vh;
+    padding-left: 1vh;
+    box-sizing: border-box;
+}
+
+
+.offer-banner-grid img {
+    width: 230px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+.btn-propose {
+    display: block;
+    margin: 10px auto 0;
+    margin-top: 2%;
+    padding: 12px 30px;
+    font-size: 16px;
+    border-radius: 40px;
+    background-color: #1a1a1a;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    width: fit-content;
+    font-weight: 200;
+    margin-bottom: 5%;
 }

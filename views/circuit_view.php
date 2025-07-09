@@ -164,28 +164,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="stylesheet" href="../public/css/circuit.css">
     <link rel="stylesheet" href="../public/css/header.css">
     <link rel="stylesheet" href="../public/css/footer.css">
-    <style>
-        /* Ajoute dans circuit.css ou dans un <style> du <head> */
-        .btn-propose {
-            background: linear-gradient(90deg, #4b86b4 0%, #2a4d69 100%);
-            color: #fff;
-            border: none;
-            border-radius: 25px;
-            padding: 12px 32px;
-            font-size: 1.1em;
-            font-weight: bold;
-            cursor: pointer;
-            margin: 20px auto 0 auto;
-            display: block;
-            box-shadow: 0 2px 8px #b3c6e0;
-            transition: background 0.2s, transform 0.2s;
-        }
-
-        .btn-propose:hover {
-            background: linear-gradient(90deg, #2a4d69 0%, #4b86b4 100%);
-            transform: translateY(-2px) scale(1.04);
-        }
-    </style>
 </head>
 
 <script>
@@ -541,7 +519,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <h1>Étape 1 : Donnez un nom à votre circuit</h1>
             <div class="circuit-name">
                 <form method="post" class="centered-form">
-                    <div class="form-group" style="display:flex; flex-direction: column; gap:20px;">
+                    <div class="form-group">
                         <input type="text" name="circuit_name" placeholder="Entrez un nom pour votre circuit" required>
                         <input type="number" name="circuit_participant" placeholder="Entrez le nombre de participants" required>
                     </div>
@@ -790,19 +768,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <h1>Voici vos offres de circuit</h1>
 
         <!-- Affichage des offres de circuit -->
-        <?php if (!empty($offre)): ?>
-    <div class="offre-summary" style="background:#f9f9f9; border-radius:10px; padding:30px; max-width:700px; margin:30px auto;">
-        <h2 style="text-align:center; color:#2a4d69;">
-            🚗 Voyage de <?= htmlspecialchars($_SESSION['current_destination']['ville_depart']) ?>
-            à <?= htmlspecialchars($_SESSION['current_destination']['ville_retour']) ?>
-        </h2>
-        <p style="text-align:center;">
-            <strong>Date de départ :</strong>
-            <?= date('d F Y', strtotime($_SESSION['current_destination']['date_depart'])) ?>
-        </p>
+<div class="circuit-offer-container">
+    <?php if (!empty($offre)): ?>
+    <div class="offre-summary-container">
+        <div class="offre-header">
+            <h2>
+                🚗 Voyage de <?= htmlspecialchars($_SESSION['current_destination']['ville_depart']) ?>
+                à <?= htmlspecialchars($_SESSION['current_destination']['ville_retour']) ?>
+            </h2>
+            <p>
+                <strong>Date de départ :</strong>
+                <?= date('d F Y', strtotime($_SESSION['current_destination']['date_depart'])) ?>
+            </p>
+        </div>
 
-        <h3 style="margin-top:30px; color:#4b86b4;">Étapes :</h3>
-        <ul style="list-style:none; padding:0;">
+        <h3>Étapes :</h3>
+        <ul class="offre-cards">
             <?php foreach ($offre['sejour'] as $sejour): ?>
                 <?php
                     $hotel = !empty($sejour['hotel'][0]['hotel_name']) ? $sejour['hotel'][0] : null;
@@ -810,57 +791,64 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $date_arrivee = !empty($sejour['date_arrivee']) ? date('d F', strtotime($sejour['date_arrivee'])) : '';
                     $date_depart = !empty($sejour['date_depart']) ? date('d F', strtotime($sejour['date_depart'])) : '';
                 ?>
-                <li style="margin-bottom:30px; background:#fff; border-radius:8px; box-shadow:0 2px 8px #eee; padding:18px;">
-                    <span style="font-size:1.2em;"><strong><?= htmlspecialchars($sejour['ville']) ?></strong></span>
-                    <?php if ($date_arrivee && $date_depart): ?>
-                        <span style="color:#888;">(<?= $date_arrivee ?> au <?= $date_depart ?>)</span>
-                    <?php endif; ?>
-                    <br>
-                    <span style="font-size:1.1em;">🛏 
-                        <?php if ($hotel): ?>
-                            <?= htmlspecialchars($hotel['hotel_type']) ?>
-                            <?= !empty($hotel['hotel_rating']) ? htmlspecialchars($hotel['hotel_rating']) . ' étoiles' : '' ?>
-                            <?= !empty($hotel['room_name']) ? '- ' . htmlspecialchars($hotel['room_name']) : '' ?>
-                        <?php else: ?>
-                            Aucun hôtel
+                <div class="offre-card">
+                    <div class="offer-banner-grid">
+                        <img src="https://via.placeholder.com/300x150?text=Ville+1" alt="Ville 1">
+                        <img src="https://via.placeholder.com/300x150?text=Ville+2" alt="Ville 2">
+                        <img src="https://via.placeholder.com/300x150?text=Ville+3" alt="Ville 3">
+                        <img src="https://via.placeholder.com/300x150?text=Ville+4" alt="Ville 4">
+                    </div>
+                    <div class="offre-card-body">
+                        <span><strong><?= htmlspecialchars($sejour['ville']) ?></strong></span>
+                        <?php if ($date_arrivee && $date_depart): ?>
+                            <span class="card-date">(<?= $date_arrivee ?> au <?= $date_depart ?>)</span>
                         <?php endif; ?>
-                    </span>
-                    <br>
-                    <span style="font-size:1.1em;">🎯 Activités :</span>
-                    <ul style="margin-left:20px;">
-                        <?php if (!empty($activities) && !empty($activities[0]['activity_name'])): ?>
-                            <?php foreach ($activities as $activity): ?>
-                                <li>
-                                    <?= htmlspecialchars($activity['activity_name']) ?>
-                                    <?php if (!empty($activity['start_time']) && !empty($activity['end_time'])): ?>
-                                        (<?= htmlspecialchars($activity['start_time']) ?>-<?= htmlspecialchars($activity['end_time']) ?>)
-                                    <?php endif; ?>
-                                </li>
-                            <?php endforeach; ?>
-                        <?php else: ?>
-                            <li>Aucune activité</li>
-                        <?php endif; ?>
-                    </ul>
-                </li>
+                        <p>🛏 
+                            <?php if ($hotel): ?>
+                                <?= htmlspecialchars($hotel['hotel_type']) ?>
+                                <?= !empty($hotel['hotel_rating']) ? htmlspecialchars($hotel['hotel_rating']) . ' étoiles' : '' ?>
+                                <?= !empty($hotel['room_name']) ? '- ' . htmlspecialchars($hotel['room_name']) : '' ?>
+                            <?php else: ?>
+                                Aucun hôtel
+                            <?php endif; ?>
+                        </p>
+                        <p class="activity-title">🎯 Activités :</p>
+                        <ul class="activity-list">
+                            <?php if (!empty($activities) && !empty($activities[0]['activity_name'])): ?>
+                                <?php foreach ($activities as $activity): ?>
+                                    <li>
+                                        <?= htmlspecialchars($activity['activity_name']) ?>
+                                        <?php if (!empty($activity['start_time']) && !empty($activity['end_time'])): ?>
+                                            (<?= htmlspecialchars($activity['start_time']) ?>-<?= htmlspecialchars($activity['end_time']) ?>)
+                                        <?php endif; ?>
+                                    </li>
+                                <?php endforeach; ?>
+                            <?php else: ?>
+                                <li>Aucune activité</li>
+                            <?php endif; ?>
+                        </ul>
+                    </div>
+                </div>
             <?php endforeach; ?>
         </ul>
 
-        <p style="text-align:center; margin-top:30px;">
+        <p>
             <strong>Retour à :</strong>
             <?= htmlspecialchars($_SESSION['current_destination']['ville_retour']) ?>
             le <?= date('d F Y', strtotime($_SESSION['current_destination']['date_retour'])) ?>
         </p>
     </div>
-            <?php else: ?>
-                <p>Aucune offre trouvée pour votre circuit.</p>
-            <?php endif; ?>
+    <?php else: ?>
+        <p>Aucune offre trouvée pour votre circuit.</p>
+    <?php endif; ?>
+
+    <div class="action-container">
+        <div class="form-btn-row">
+            <a href="?step=summary" class="btn-retour">Retour au résumé</a>
         </div>
-        <div class="action-container">
-            <div class="form-btn-row">
-                <a href="?step=summary" class="btn-retour">Retour au résumé</a>
-            </div>
-            <button class="btn-propose" onclick="location.reload()">🎲 Proposez-moi un autre circuit</button>
-        </div>
+        <button class="btn-propose" onclick="location.reload()">🎲 Proposez-moi un autre circuit</button>
+    </div>
+</div>
     <?php endif; ?>
     </div>
     <?php require_once __DIR__ . '/footer.php'; ?>
