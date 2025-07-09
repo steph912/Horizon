@@ -37,7 +37,7 @@ function addBooking($userId, $checkin, $checkout, $guests, $nights, $amount, $ro
                 $stmtRoom->execute([$roomIds[$i], $bookingId]);
             }
         }
-
+        upsertOrderSummary($userId);
         return $bookingId;
     } catch (PDOException $e) {
         die("Erreur lors de la réservation : " . $e->getMessage());
@@ -53,6 +53,7 @@ function deleteBooking($bookingId, $userId) {
         $stmt2 = $db->prepare("DELETE FROM hotel_booking WHERE booking_id = ? AND user_id = ?");
         $stmt2->execute([$bookingId, $userId]);
 
+        upsertOrderSummary($userId);
         return true;
     } catch (PDOException $e) {
         die("Erreur lors de la suppression : " . $e->getMessage());
@@ -101,6 +102,8 @@ function addFlightBooking($userId, $flightId, $guests, $flight_price) {
                               VALUES (?, ?, ?, ?)");
         $stmt->execute([$userId, $flightId, $guests, $totalPrice]);
 
+        upsertOrderSummary($userId);
+
         return $db->lastInsertId();
     } catch (PDOException $e) {
         die("Erreur lors de la réservation du vol : " . $e->getMessage());
@@ -113,11 +116,86 @@ function deleteFlightBooking($flight_bookingId, $userId) {
         $stmt = $db->prepare("DELETE FROM flight_booking WHERE id = ? AND user_id = ?");
         $stmt->execute([$flight_bookingId, $userId]);
 
+        upsertOrderSummary($userId);
         return true;
     } catch (PDOException $e) {
         die("Erreur lors de la suppression du vol : " . $e->getMessage());
     }
 }
+
+
+//Payment part but still in the booking page
+function getTotalBookingAmountByUser($userId) {
+    global $db;
+    try {
+        $sql = "
+            SELECT SUM(total) AS total_amount FROM (
+                SELECT total_amount AS total FROM hotel_booking WHERE user_id = ?
+                UNION ALL
+                SELECT price AS total FROM flight_booking WHERE user_id = ?
+                UNION ALL
+                SELECT price AS total FROM activity_booking WHERE user_id = ?
+            ) AS combined_totals
+        ";
+
+        $stmt = $db->prepare($sql);
+        $stmt->execute([$userId, $userId, $userId]);
+        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+        return (float)($result['total_amount'] ?? 0);
+    } catch (PDOException $e) {
+        die("Erreur lors du calcul du total : " . $e->getMessage());
+    }
+}
+
+function upsertOrderSummary($userId) {
+    global $db;
+
+    try {
+        // Recalculate total
+        $totalAmount = getTotalBookingAmountByUser($userId);
+
+        // Verification
+        $stmt = $db->prepare("SELECT user_id FROM order_summary WHERE user_id = ?");
+        $stmt->execute([$userId]);
+
+        if ($stmt->fetch()) {
+            // Mise à jour
+            $update = $db->prepare("UPDATE order_summary SET total_amount = ?, order_status = 0 WHERE user_id = ?");
+            $update->execute([$totalAmount, $userId]);
+        } else {
+            // Insertion
+            $insert = $db->prepare("INSERT INTO order_summary (user_id, total_amount, order_status) VALUES (?, ?, 0)");
+            $insert->execute([$userId, $totalAmount]);
+        }
+    } catch (PDOException $e) {
+        die("Erreur dans order_summary : " . $e->getMessage());
+    }
+}
+
+function ChangeOrderStatus($user_id) {
+    global $db;
+
+    $stmt = $db ->prepare("UPDATE order_summary SET order_status = 1 WHERE user_id = ? ");
+    $stmt->execute([$user_id]);
+}
+
+function clearPanierByUser($userId) {
+    global $db;
+    try {
+        $stmt1 = $db->prepare("DELETE FROM hotel_booking WHERE user_id = ?");
+        $stmt1->execute([$userId]);
+
+        $stmt2 = $db->prepare("DELETE FROM flight_booking WHERE user_id = ?");
+        $stmt2->execute([$userId]);
+
+        $stmt3 = $db->prepare("DELETE FROM activity_booking WHERE user_id = ?");
+        $stmt3->execute([$userId]);
+
+    } catch (PDOException $e) {
+        die("Erreur lors de la suppression du panier : " . $e->getMessage());
+    }
+}
+
 
 
 // ACTIVITÉS
@@ -135,6 +213,8 @@ function addActivityBooking($userId, $activityId, $timeslotId, $guests, $price) 
         ':guests' => $guests,
         ':price' => $price
     ]);
+
+        upsertOrderSummary($userId);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
@@ -158,6 +238,7 @@ function deleteActivityBooking($activityBookingId, $userId) {
         $stmt = $db->prepare("DELETE FROM activity_booking WHERE id = ? AND user_id = ?");
         $stmt->execute([$activityBookingId, $userId]);
 
+        upsertOrderSummary($userId);
         return true;
     } catch (PDOException $e) {
         die("Erreur lors de la suppression de l'activité : " . $e->getMessage());

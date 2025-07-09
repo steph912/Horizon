@@ -8,6 +8,7 @@ if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
 }
 
 $id = (int) $_GET['id'];
+
 $rows = getActivityById($id);
 
 if (empty($rows)) {
@@ -27,7 +28,16 @@ $activity = [
     'notes' => []
 ];
 
-$days = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
+// $days = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
+$days = [
+    1 => 'Lundi',
+    2 => 'Mardi',
+    3 => 'Mercredi',
+    4 => 'Jeudi',
+    5 => 'Vendredi',
+    6 => 'Samedi',
+    7 => 'Dimanche'
+];
 
 foreach ($rows as $row) {
     if (!is_null($row['day_of_week'])) {
@@ -44,8 +54,7 @@ foreach ($rows as $row) {
 
         //store newly handled data in activity
         $timeslot = [
-            'day' => $days[$row['day_of_week']],
-            'start' => $startFormatted,
+            'day' => $days[$row['day_of_week']] ?? 'Jour inconnu',            'start' => $startFormatted,
             'duration_minutes' => $minutes,
             'duration' => $formattedDuration,
             'note' => $row['note'] ?? ''
@@ -56,10 +65,13 @@ foreach ($rows as $row) {
             $timeslot['end'] = date('H:i', strtotime($row['end_time']));
         }
         $activity['timeslots'][] = $timeslot;
+        
 
     } elseif (!empty($row['note'])) {
         $activity['notes'][] = $row['note'];
     }
+
+
 }
 
 

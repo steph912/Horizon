@@ -11,72 +11,66 @@
 <body>
     <?php require_once __DIR__ . '/header.php'; ?>
 
-    <h1>Recherche d'hôtels</h1>
+<div class="hero">
+    <h1><strong>Besoin de confort?</strong> Où et quand vous le voulez?</h1>
+    <p>On vous emmène avec nous.</p>
 
-<div class="main-container">
-    <div class="where-container">
-        <p>Où voulez-vous loger ?</p>
-    <!-- pathway may need to be modified accordingly -->
-    <form class = "form-container" action="hotel_results_controller.php" method="GET" onSubmit="return validateForm(this);">
-        <input list="hotel-list" name="keyword" placeholder="Mot-clé">
-        <!-- showing a list of hotels for suggestions while user typing preferences -->
-         <!-- handled with functions getAllHotels in hotel_model-->
-        <datalist id="hotel-list">
-            <?php foreach ($hotels as $hotel) { ?>
-                <option value="<?= $hotel['hotel_name'] ?>">
-            <?php } ?>
-        </datalist>
+    <form class="hotel-search-form" action="hotel_results_controller.php" method="GET" onSubmit="return validateForm(this);">
 
-        <input list="city-list" name="place" placeholder="Ville">
-        <!-- suggesting cities while user typing in 'place', handled by getAllCities -->
-        <datalist id="city-list">
-            <?php foreach ($cities as $city) { ?>
-                <option value="<?= $city['city_name'] ?>">
-            <?php }  ?>
-        </datalist>
-            </div>
+        <div class="inputs-row">
+            <input list="hotel-list" name="keyword" placeholder="Nom de l'hôtel ou mot-clé">
+            <datalist id="hotel-list">
+                <?php foreach ($hotels as $hotel) { ?>
+                    <option value="<?= $hotel['hotel_name'] ?>">
+                <?php } ?>
+            </datalist>
 
-            <div class="when-container">
-        <p>Quand et pendant combien de temps ?</p>
-
-        <label for="checkin">Du :</label>
-        <input name="checkin" id="checkin" type="date" required/>
-
-        <label for="checkout">Au :</label>
-        <input name="checkout" id="checkout" type="date" required/>
-    </div>
-
-        <div class = "who-container">
-        <p>Combien de personnes ?</p>
-        
-        <label for="guests">Nombre de voyageurs :</label>
-        <select name="guests" id="guests" required>
-            <option value="0">0</option>
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-            <option value="4">4</option>
-            <option value="5">5</option>
-            <option value="6">6</option>
-            <option value="7">7</option>
-            <option value="8">8</option>
-            <option value="9">9</option>
-            <option value="10">10</option>
-        </select>
-            
-    </div>
-</div>
-</div>
-
-        <div class = "button">
-            <select name="sort">
-            <option value="">-- Trier par --</option>
-            <option value="prix_asc">Prix croissant</option>
-            <option value="prix_desc">Prix décroissant</option>
-            <option value="étoiles">Étoiles</option>
-        </select>
-        <button type="submit">Rechercher</button>
+            <input list="city-list" name="place" placeholder="Ville">
+            <datalist id="city-list">
+                <?php foreach ($cities as $city) { ?>
+                    <option value="<?= $city['city_name'] ?>">
+                <?php } ?>
+            </datalist>
         </div>
+
+        <div class="inputs-row">
+            <div class="input-block">
+                <label for="checkin">Date d’arrivée</label>
+                <input name="checkin" id="checkin" type="date" required />
+            </div>
+            <div class="input-block">
+                <label for="checkout">Date de départ</label>
+                <input name="checkout" id="checkout" type="date" required />
+            </div>
+        </div>
+
+        <div class="inputs-row">
+            <label for="guests"></label>
+            <select name="guests" id="guests" required>
+                <option value="" disabled selected hidden>Voyageurs ?</option>
+                <?php for ($i = 1; $i <= 10; $i++) { ?>
+                    <option value="<?= $i ?>"><?= $i ?></option>
+                <?php } ?>
+            </select>
+        </div>
+
+        <div class="inputs-row">
+            <select name="sort">
+                <option value="">-- Trier par --</option>
+                <option value="prix_asc">Prix croissant</option>
+                <option value="prix_desc">Prix décroissant</option>
+                <option value="étoiles">Étoiles</option>
+            </select>
+        </div>
+
+        <button type="submit">Rechercher</button>
+    </form>
+
+    <a href="../controllers/home_controller.php">Retour</a>
+</div>
+
+<?php require_once __DIR__ . '/footer.php'; ?>
+
     </form>
     <!-- front-end to verify if number of guest and checkin checkout date are filled/checked -->
     <script>

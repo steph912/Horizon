@@ -13,19 +13,56 @@ function getAllActivities() {
     return $query->fetchAll();
 }
 
-function getActivitiesInCity($city) {
+function getActivitiesInCity($city_id) {
     global $db;
     $sql = "
     SELECT * 
     FROM activity 
     JOIN city ON city.city_id = activity.city_id
-    WHERE LOWER(city.city_name) LIKE :city
+    WHERE city.city_id = :city_id
     AND availability = TRUE";
 
     $query = $db->prepare($sql);
-    $query->bindValue(':city', '%' . strtolower($city) . '%', PDO::PARAM_STR);
+    $query->bindValue(':city_id', $city_id, PDO::PARAM_INT);
     $query->execute();
     return $query->fetchAll();
+}
+
+function getThemesInCity($city_id){
+    global $db;
+    $sql = "
+    SELECT DISTINCT theme.*
+    FROM theme
+    JOIN activity_theme ON activity_theme.theme_id = theme.theme_id
+    JOIN activity ON activity.activity_id = activity_theme.activity_id
+    JOIN city ON city.city_id = activity.city_id
+    WHERE city.city_id = :city_id
+    ";
+
+    $query = $db->prepare($sql);
+    $query->bindValue(':city_id', $city_id, PDO::PARAM_INT);
+    $query->execute();
+    return $query->fetchAll();
+}
+
+function getActivitiesByTheme($city_id, $theme_id){
+    global $db;
+    $sql = "
+    SELECT activity.*
+    FROM activity 
+    JOIN city ON city.city_id = activity.city_id
+    JOIN activity_theme on activity_theme.activity_id = activity.activity_id
+    JOIN theme ON activity_theme.theme_id = theme.theme_id
+    WHERE city.city_id = :city_id
+    AND theme.theme_id = :theme_id
+    AND availability = TRUE
+    ";
+
+    $query = $db->prepare($sql);
+    $query->bindValue(':city_id', $city_id, PDO::PARAM_INT);
+    $query->bindValue(':theme_id', $theme_id, PDO::PARAM_INT);
+    $query->execute();
+    return $query->fetchAll(PDO::FETCH_ASSOC);
 }
 
 function getActivityById($activity_id) {
@@ -104,4 +141,28 @@ function getThemeByCity($city) {
     $query->bindValue(':city', '%' . strtolower($city) . '%', PDO::PARAM_STR);
     $query->execute();
     return $query->fetchAll();
+}
+
+function getMainActivityImage($activity_id) {
+    global $db;
+    $sql = "
+    SELECT img_URL 
+    FROM activity_image 
+    WHERE activity_id = :activity_id 
+    AND is_main = TRUE LIMIT 1";
+    $query = $db->prepare($sql);
+    $query->execute([':activity_id' => $activity_id]);
+    $result = $query->fetch(PDO::FETCH_ASSOC);
+    return $result ? $result['img_URL'] : null;
+}
+
+function getActivityImages($activity_id) {
+    global $db;
+    $sql = "
+    SELECT img_URL, is_main 
+    FROM activity_image 
+    WHERE activity_id = :activity_id";
+    $query = $db->prepare($sql);
+    $query->execute([':activity_id' => $activity_id]);
+    return $query->fetchAll(PDO::FETCH_ASSOC);
 }
