@@ -642,7 +642,7 @@ VALUES
 (471,'Harare',163),
 (472, 'Kyoto', 71);
 
-INSERT INTO airport (airport_id, airport_name, iata_code, city_id) -- timezone_id) 
+INSERT INTO airport (airport_id, airport_name, iata_code, city_id) 
 VALUES
 (1, 'Zayed International Airport','AUH', 1),
 (2, 'Dubai International Airport','DXB', 2),
@@ -1315,7 +1315,41 @@ INSERT INTO room (hotel_id, total_room, room_occupancy, room_name, room_descript
 (11, 6, 2, 'Chambre Sakura', 'Décor floral avec tatami', 260),
 (11, 3, 3, 'Suite Sakura Deluxe', 'Avec bain japonais privé', 340),
 (12, 8, 2, 'Chambre Urbaine', 'Style moderne en plein centre', 230),
-(12, 4, 1, 'Mini Chambre', 'Parfait pour courts séjours', 170);
+(12, 4, 1, 'Mini Chambre', 'Parfait pour courts séjours', 170),
+(13, 4, 1, 'Mini Chambre', 'Parfait pour courts séjours', 170);
+
+
+INSERT INTO room (hotel_id, total_room, room_occupancy, room_name, room_description, room_price) VALUES
+(1, 10, 2, 'Chambre Deluxe', 'Chambre avec vue sur la Tour Eiffel', 180),
+(1, 10, 2, 'Chambre Deluxe', 'Chambre avec vue sur la Tour Eiffel', 180),
+(1, 10, 2, 'Chambre Deluxe', 'Chambre avec vue sur la Tour Eiffel', 180),
+(1, 10, 2, 'Chambre Deluxe', 'Chambre avec vue sur la Tour Eiffel', 180);
+
+
+-- Vols daller retour pour les tests VOLS 
+-- AUH to TIA (10-06-2025 -> 17-06-2025)
+-- DXB to EVN (12-06-2025 -> 19-06-2025)
+-- SHJ to LAD (20-6-2025 -> 27-06-2025)
+-- INSERT INTO flight (flight_id, flight_number, flight_depart_time, flight_arrive_time, airport_depart_id, airport_arrive_id, flight_company_id, flight_availability, flight_capacity, flight_price)
+-- VALUES 
+-- (1, 'ZT1001', '2025-06-10 08:00:00', '2025-06-10 13:30:00', 1, 5, 12, TRUE, 180, 550),
+-- (2, 'ZT1002', '2025-06-17 14:00:00', '2025-06-17 21:30:00', 5, 1, 12, TRUE, 180, 550),
+-- (3, 'DE2023', '2025-06-12 05:30:00', '2025-06-12 09:10:00', 2, 6, 18, TRUE, 200, 470),
+-- (4, 'DE2024', '2025-06-19 11:00:00', '2025-06-19 14:45:00', 6, 2, 18, TRUE, 200, 470),
+-- (5, 'SL3021', '2025-06-20 22:00:00', '2025-06-21 04:30:00', 4, 7, 22, TRUE, 150, 720),
+-- (6, 'SL3022', '2025-06-27 10:00:00', '2025-06-27 18:00:00', 7, 4, 22, TRUE, 150, 720);
+
+-- INSERT INTO timezone (iata_code, timezone_name) VALUES 
+-- ('AUH', 'Asia/Dubai'),
+-- ('DXB', 'Asia/Dubai'),
+-- ('SHJ', 'Asia/Dubai'),
+-- ('DWC', 'Asia/Dubai'),
+-- ('TIA', 'Europe/Tirane'),
+-- ('EVN', 'Asia/Yerevan'),
+-- ('LAD', 'Africa/Luanda'),
+-- ('MAD', 'Europe/Madrid'),
+-- ('FCO', 'Europe/Rome'),
+-- ('CDG', 'Europe/Paris');
 
 
 INSERT INTO flight (
@@ -1333,38 +1367,18 @@ VALUES
 (7, 'AF1007', '2025-07-13 15:00:00', '2025-07-13 17:00:00', 136, 147, 1, TRUE, 150, 120, 138, 149), 
 (8, 'AF1008', '2025-07-13 08:00:00', '2025-07-13 10:00:00', 136, 147, 1, TRUE, 150, 135, 138, 149); -- Madrid Barajas -> Paris CDG
 
--- Paris CDG -> Madrid Barajas (2 flights per day from July 10 to July 13)
-INSERT INTO flight (
-  flight_id, flight_number, flight_depart_time, flight_arrive_time, 
-  city_depart_id, city_arrive_id, flight_company_id, flight_availability, 
-  flight_capacity, flight_price, airport_depart_id, airport_arrive_id
-)
-VALUES
-(9,  'AF1010', '2025-07-10 09:00:00', '2025-07-10 11:00:00', 147, 136, 1, TRUE, 150, 130, 149, 138),
-(10, 'AF1011', '2025-07-10 14:00:00', '2025-07-10 16:00:00', 147, 136, 1, TRUE, 150, 130, 149, 138),
-(11, 'AF1012', '2025-07-11 09:00:00', '2025-07-11 11:00:00', 147, 136, 1, TRUE, 150, 130, 149, 138),
-(12, 'AF1013', '2025-07-11 14:00:00', '2025-07-11 16:00:00', 147, 136, 1, TRUE, 150, 130, 149, 138),
-(13, 'AF1014', '2025-07-12 09:00:00', '2025-07-12 11:00:00', 147, 136, 1, TRUE, 150, 130, 149, 138),
-(14, 'AF1015', '2025-07-12 14:00:00', '2025-07-12 16:00:00', 147, 136, 1, TRUE, 150, 130, 149, 138),
-(15, 'AF1016', '2025-07-13 09:00:00', '2025-07-13 11:00:00', 147, 136, 1, TRUE, 150, 130, 149, 138),
-(16, 'AF1017', '2025-07-13 14:00:00', '2025-07-13 16:00:00', 147, 136, 1, TRUE, 150, 130, 149, 138);
 
--- Madrid Barajas -> Paris CDG (2 flights per day from July 10 to July 13)
-INSERT INTO flight (
-  flight_id, flight_number, flight_depart_time, flight_arrive_time, 
-  city_depart_id, city_arrive_id, flight_company_id, flight_availability, 
-  flight_capacity, flight_price, airport_depart_id, airport_arrive_id
-)
-VALUES
-(17, 'AF1018', '2025-07-10 10:00:00', '2025-07-10 12:00:00', 136, 147, 1, TRUE, 150, 130, 138, 149),
-(18, 'AF1019', '2025-07-10 17:00:00', '2025-07-10 19:00:00', 136, 147, 1, TRUE, 150, 130, 138, 149),
-(19, 'AF1020', '2025-07-11 10:00:00', '2025-07-11 12:00:00', 136, 147, 1, TRUE, 150, 130, 138, 149),
-(20, 'AF1021', '2025-07-11 17:00:00', '2025-07-11 19:00:00', 136, 147, 1, TRUE, 150, 130, 138, 149),
-(21, 'AF1022', '2025-07-12 10:00:00', '2025-07-12 12:00:00', 136, 147, 1, TRUE, 150, 130, 138, 149),
-(22, 'AF1023', '2025-07-12 17:00:00', '2025-07-12 19:00:00', 136, 147, 1, TRUE, 150, 130, 138, 149),
-(23, 'AF1024', '2025-07-13 10:00:00', '2025-07-13 12:00:00', 136, 147, 1, TRUE, 150, 130, 138, 149),
-(24, 'AF1025', '2025-07-13 17:00:00', '2025-07-13 19:00:00', 136, 147, 1, TRUE, 150, 130, 138, 149);
+INSERT INTO `flight` (`flight_id`, `flight_number`, `flight_depart_time`, `flight_arrive_time`, `airport_depart_id`, `airport_arrive_id`, `flight_company_id`, `flight_availability`, `flight_capacity`, `flight_price`, `city_depart_id`, `city_arrive_id`) VALUES (NULL, 'AF8001', '2025-08-16 15:50:49', '2025-08-16 17:50:49', '149', '138', '1', '1', '200', '200', '147', '136');
+INSERT INTO `flight` (`flight_id`, `flight_number`, `flight_depart_time`, `flight_arrive_time`, `airport_depart_id`, `airport_arrive_id`, `flight_company_id`, `flight_availability`, `flight_capacity`, `flight_price`, `city_depart_id`, `city_arrive_id`) VALUES (NULL, 'AF8002', '2025-08-19 15:55:37', '2025-08-19 17:55:37', '138', '218', '1', '1', '200', '200', '136', '213');
+INSERT INTO `flight` (`flight_id`, `flight_number`, `flight_depart_time`, `flight_arrive_time`, `airport_depart_id`, `airport_arrive_id`, `flight_company_id`, `flight_availability`, `flight_capacity`, `flight_price`, `city_depart_id`, `city_arrive_id`) VALUES (NULL, 'AF8003', '2025-08-21 15:57:39', '2025-08-21 17:57:39', '218', '135', '1', '1', '200', '200', '213', '133');
+INSERT INTO `flight` (`flight_id`, `flight_number`, `flight_depart_time`, `flight_arrive_time`, `airport_depart_id`, `airport_arrive_id`, `flight_company_id`, `flight_availability`, `flight_capacity`, `flight_price`, `city_depart_id`, `city_arrive_id`) VALUES (NULL, 'AF8004', '2025-08-23 16:01:56', '2025-08-23 18:01:56', '135', '150', '1', '1', '200', '200', '133', '147');
 
+INSERT INTO `hotel` (`hotel_id`, `hotel_name`, `hotel_availability`, `hotel_type`, `hotel_capacity`, `hotel_rating`, `hotel_description`, `hotel_price`, `city_id`) VALUES (NULL, 'Hotel Alicante', '1', 'Classique', '200', '3', 'Magnifique hotel au bord de la plage', '290', '133');
+INSERT INTO `theme` (`theme_id`, `theme_name`) VALUES (NULL, 'Sport');
+INSERT INTO `activity_theme` (`activity_id`, `theme_id`) VALUES ('22', '7');
+INSERT INTO `timeslot` (`timeslot_id`, `activity_id`, `day_of_week`, `start_time`, `end_time`, `duration_minutes`, `start_date`, `end_date`, `note`, `capacity`) VALUES (NULL, '22', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `hotel` (`hotel_id`, `hotel_name`, `hotel_availability`, `hotel_type`, `hotel_capacity`, `hotel_rating`, `hotel_description`, `hotel_price`, `city_id`) VALUES (NULL, 'Alicante HOTELS', '1', 'Hôtels', '25', '5', 'Très jolie hôtel', '99', '133');
+INSERT INTO `room` (`room_id`, `hotel_id`, `total_room`, `room_occupancy`, `room_name`, `room_description`, `room_price`) VALUES (NULL, '16', '10', '1', 'Chambre simple', 'Chambre pour 2 personne avec toilette et sale de bain. Incroyable vue sur la ville.', '200');
 INSERT INTO theme (theme_id, theme_name) VALUES
 (1, 'Culture locale'),
 (2, 'Musées et expositions'),
