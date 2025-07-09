@@ -259,3 +259,18 @@
         display:flex;
         justify-content:center;
     }
+
+
+    .flight-container{
+        border: 2px black solid;
+        border-radius: 2em;
+        padding : 1em;
+        display : flex;
+        
+    }
+
+    .flight-number{
+        
+    }
+
+

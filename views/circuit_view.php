@@ -796,8 +796,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             à <?= htmlspecialchars($_SESSION['current_destination']['ville_retour']) ?>
         </h2>
         <p style="text-align:center;">
-            <strong>Date de départ :</strong>
-            <?= date('d F Y', strtotime($_SESSION['current_destination']['date_depart'])) ?>
+            <p><strong>Date de départ :</strong>
+            <?= date('d F Y', strtotime($offre["depart"][0]["flight_depart_time"])) ?>
+            à <?= date('H:i', strtotime($offre["depart"][0]["flight_depart_time"])) ?>
+            <br>
+            <strong>Vol aller :</strong>
+            <?= htmlspecialchars($offre["depart"][0]["flight_number"]) ?> depuis
+            <?= htmlspecialchars($offre["depart"][0]["airport_depart"])?> (<?=htmlspecialchars($offre["depart"][0]['city_depart'])?>)
+            → <?= htmlspecialchars($offre["depart"][0]['airport_arrival'])?> (<?= htmlspecialchars($offre['depart'][0]['city_arrival'])?>)
         </p>
 
         <h3 style="margin-top:30px; color:#4b86b4;">Étapes :</h3>
@@ -815,7 +821,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <span style="color:#888;">(<?= $date_arrivee ?> au <?= $date_depart ?>)</span>
                     <?php endif; ?>
                     <br>
-                    <span style="font-size:1.1em;">🛏 
+                    <span style="font-size:1.1em;">🏨 
                         <?php if ($hotel): ?>
                             <?= htmlspecialchars($hotel['hotel_type']) ?>
                             <?= !empty($hotel['hotel_rating']) ? htmlspecialchars($hotel['hotel_rating']) . ' étoiles' : '' ?>
@@ -825,7 +831,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <?php endif; ?>
                     </span>
                     <br>
-                    <span style="font-size:1.1em;">🎯 Activités :</span>
+                    <span style="font-size:1.1em;">✈️ Vols :</span>
+                    <ul style="margin-left:20px;">
+                        <?php if (!empty($sejour['vols'])): ?>
+                            <?php foreach ($sejour['vols'] as $vol): ?>
+                                <li>
+                                    <?= htmlspecialchars($vol['flight_number']) ?> :
+                                    <?= date('d F Y', strtotime($vol['flight_depart_time'])) ?> à <?= date('H:i', strtotime($vol['flight_depart_time'])) ?>
+                                    de <?= htmlspecialchars($vol['airport_depart']) ?> (<?= htmlspecialchars($vol['city_depart']) ?>)
+                                    → <?= htmlspecialchars($vol['airport_arrival']) ?> (<?= htmlspecialchars($vol['city_arrival']) ?>)
+                                    arrivée à <?= date('H:i', strtotime($vol['flight_arrive_time'])) ?>
+                                </li>
+                            <?php endforeach; ?>
+                        <?php else: ?>
+                            <li>Aucun vol</li>
+                        <?php endif; ?>
+                    </ul>
+                    <span style="font-size:1.1em;">⚽ Activités :</span>
                     <ul style="margin-left:20px;">
                         <?php if (!empty($activities) && !empty($activities[0]['activity_name'])): ?>
                             <?php foreach ($activities as $activity): ?>
@@ -843,11 +865,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </li>
             <?php endforeach; ?>
         </ul>
-
+        <?php
+            // Dernier vol pour le retour
+            $last_sejour = end($offre['sejour']);
+            $last_vol = !empty($last_sejour['vols']) ? end($last_sejour['vols']) : null;
+        ?>
         <p style="text-align:center; margin-top:30px;">
             <strong>Retour à :</strong>
             <?= htmlspecialchars($_SESSION['current_destination']['ville_retour']) ?>
             le <?= date('d F Y', strtotime($_SESSION['current_destination']['date_retour'])) ?>
+            <?php if ($last_vol): ?>
+                à <?= date('H:i', strtotime($last_vol['flight_arrive_time'])) ?>
+                <br>
+                <strong>Vol retour :</strong> <?= htmlspecialchars($last_vol['flight_number']) ?>
+                depuis <?= htmlspecialchars($last_vol['airport_depart']) ?> (<?= htmlspecialchars($last_vol['city_depart']) ?>)
+                → <?= htmlspecialchars($last_vol['airport_arrival']) ?> (<?= htmlspecialchars($last_vol['city_arrival']) ?>)
+            <?php endif; ?>
         </p>
     </div>
             <?php else: ?>
@@ -860,7 +893,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </div>
             <button class="btn-propose" onclick="location.reload()">🎲 Proposez-moi un autre circuit</button>
         </div>
-    <?php endif; ?>
+    <?php endif;?>
+   
     </div>
     <?php require_once __DIR__ . '/footer.php'; ?>
 
