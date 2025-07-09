@@ -19,6 +19,14 @@ function getAllHotels() {
     return $query->fetchAll();
 }
 
+function getAllHotelTypes() {
+    global $db;
+    $sql = "SELECT DISTINCT hotel.hotel_type FROM hotel";
+    $query = $db->prepare($sql);
+    $query->execute();
+    return $query->fetchAll();
+}
+
 //get le nombre de chambres réservées (roombook) pour chaque room_id
 function getRoombookingSubquery(){
     return " 
@@ -33,7 +41,7 @@ function getRoombookingSubquery(){
     ";
 }
 
-function searchHotels($keyword, $place, $sort, $checkin, $checkout, $guests) {
+function searchHotels($type, $place, $sort, $checkin, $checkout, $guests) {
     global $db;
     $sql = "
     SELECT DISTINCT hotel.*
@@ -46,9 +54,9 @@ function searchHotels($keyword, $place, $sort, $checkin, $checkout, $guests) {
     // une liste vide pour stocker les queries en fonction de filtres
     $params = [];
 
-    if (!empty($keyword)) {
-        $sql .= " AND (hotel.hotel_name LIKE :keyword OR hotel.hotel_description LIKE :keyword)";
-        $params[':keyword'] = '%' . $keyword . '%';
+    if (!empty($type)) {
+        $sql .= " AND LOWER(hotel.hotel_type) LIKE :type";
+        $params[':type'] = strtolower($type) . '%';
     }
 
     //conversion du nom de ville en minuscules strtolower pour une comparaison case insensitive
@@ -85,25 +93,6 @@ function searchHotels($keyword, $place, $sort, $checkin, $checkout, $guests) {
         $sql .= " AND hotel.hotel_capacity >= :guests";
         $params[':guests'] = $guests;
     }
-    // if (!empty($checkin) && !empty($checkout)) {
-    //     $getbookingSubquery = getRoombookingSubquery();
-
-    //     $sql .= "
-    //         AND hotel.hotel_id IN (
-    //             SELECT room.hotel_id
-    //             FROM room
-    //             LEFT JOIN (
-    //                 $getbookingSubquery
-    //             ) AS booked ON booked.room_id = room.room_id
-    //             GROUP BY room.hotel_id
-    //             HAVING SUM((room.total_room - IFNULL(booked.count, 0)) * room.room_occupancy) >= :guests
-    //         )
-    //     ";
-        
-    //     $params[':checkinDate'] = $checkin;
-    //     $params[':checkoutDate'] = $checkout;
-    //     $params[':guests'] = $guests;
-    // }
 
     $sorts = [
         'prix_asc'  => 'hotel.hotel_price ASC',
@@ -136,31 +125,101 @@ function getHotelById($id){
 
 function getAvailableRooms($hotel_id, $checkin, $checkout) {
     global $db;
-    
-    $getbookingSubquery = getRoombookingSubquery();
 
-    //récupérer les données de chambres disponibles pour un hôtel selectionné
     $query = "
-        SELECT room.room_id, room.hotel_id, room.room_name, room.room_description, room.room_price, room.room_occupancy, room.total_room,
+        SELECT 
+            room.room_id, room.hotel_id, room.room_name,
+            room.room_description, room.room_price, room.room_occupancy, room.total_room, 
             (room.total_room - IFNULL(booked.count, 0)) AS available_rooms
-            # -> envoie book.count if exists, sinon treat count as 0
-
         FROM room 
         LEFT JOIN ( 
-            # sous-requête -> compte les bookings par chambre en gardant aussi les chambres sans booking
-            $getbookingSubquery
+            SELECT roombook.room_id, COUNT(*) AS count
+            FROM roombook
+            JOIN hotel_booking ON roombook.booking_id = hotel_booking.booking_id
+            WHERE NOT (
+                hotel_booking.checkout_date <= :checkinDate
+                OR hotel_booking.checkin_date >= :checkoutDate
+            )
+            GROUP BY roombook.room_id 
         ) AS booked ON room.room_id = booked.room_id
         WHERE room.hotel_id = :hotelId
         HAVING available_rooms > 0
+        ORDER BY room.room_occupancy DESC
     ";
 
-    $query = $db->prepare($query);
-    $query->bindParam(':hotelId', $hotel_id, PDO::PARAM_INT);
-    $query->bindParam(':checkinDate', $checkin);
-    $query->bindParam(':checkoutDate', $checkout);
-    $query->execute();
+    $stmt = $db->prepare($query);
+    $stmt->bindParam(':hotelId', $hotel_id, PDO::PARAM_INT);
+    $stmt->bindParam(':checkinDate', $checkin);
+    $stmt->bindParam(':checkoutDate', $checkout);
+    $stmt->execute();
 
-    return $query->fetchAll(PDO::FETCH_ASSOC);
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+//Fonction generateRoomCombinations génère toutes les combinaisons possibles de chambres disponibles dont 
+// -> la capacité couvre au moins le nombre de personnes à loger, 
+// -> retourne aussi celles qui ont le plus petit surplus de lits 
+// pour donner aux utilisateurs plus de choix
+
+function generateRoomCombinations($rooms, $guests) {
+    $results = [];      //stocke les combinaisons de chambres 
+    $roomOptions = [];  //liste de toutes les chambres valides/dispos
+
+    //STEP 1: Expander la liste des chambres selon le nombre disponible
+    foreach ($rooms as $room) {
+        for ($i = 0; $i < $room['available_rooms']; $i++) {
+            $roomOptions[] = $room;
+        }
+    }
+
+    $total = count($roomOptions);
+    $seen = [];
+    //surplus ->  la différence entre la capacité totale des chambres sélectionnées et le nombre réel de personnes à héberger
+    $minSurplus = null;
+
+    //ALGORITHEME DU BITMASKING -> à expliquer
+    //STEP 2: Parcourir toutes les combinaisons possibles avec du bitmasking
+    for ($i = 1; $i < (1 << $total); $i++) {
+        $combo = [];
+        $guestSum = 0;
+        for ($j = 0; $j < $total; $j++) {
+            if ($i & (1 << $j)) {
+                $combo[] = $roomOptions[$j];
+                $guestSum += $roomOptions[$j]['room_occupancy'];
+            }
+        }
+
+        //STEP 3: Vérifier si la capacité couvre le nombre de personnes demandé
+        if ($guestSum >= $guests) {
+            $surplus = $guestSum - $guests;
+        
+        //STEP 4: Garder les combinaisons avec le plus petit surplus
+            if ($minSurplus === null || $surplus < $minSurplus) {
+                $minSurplus = $surplus;
+                $results = []; 
+                $seen = [];
+            }
+
+        //STEP 5: Si le surplus = minimum -> stocker la combinaison
+            if ($surplus == $minSurplus) {
+                $grouped = [];
+                foreach ($combo as $r) {
+                    $id = $r['room_id'];
+                    if (!isset($grouped[$id])) $grouped[$id] = ['room' => $r, 'count' => 0];
+                    $grouped[$id]['count']++;
+                }
+
+                //générer une clé unique pour éviter les doublons
+                $key = json_encode(array_map(fn($g) => [$g['room']['room_id'], $g['count']], $grouped));
+                if (!isset($seen[$key])) {
+                    $results[] = $grouped;
+                    $seen[$key] = true;
+                }
+            }
+        }
+    }
+
+    return $results; //les combinaisons valides avec surplus minimal
 }
 
 function getAllRooms(){
@@ -183,7 +242,6 @@ function getAllRooms(){
     //     1 => [ 'room_id' => 1, 'room_name' => 'Family', ... ],
     //     2 => [ 'room_id' => 2, 'room_name' => 'Standard', ... ],
     // ]
-    
     return $roomMap;
 }
 

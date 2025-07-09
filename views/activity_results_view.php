@@ -42,7 +42,6 @@
             </div>
         </li>
     <?php } ?>
-    
 </ul>
     </div>
     <?php require_once __DIR__ . '/footer.php'; ?>

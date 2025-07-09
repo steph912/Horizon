@@ -1,13 +1,13 @@
 <?php
 require_once __DIR__ . '/connection_db.php';
 
-function getAllActivities() {
+function getRandomActivities() {
     global $db;
     $sql = "
     SELECT * 
     FROM activity 
     ORDER BY RAND() 
-    LIMIT 10";
+    LIMIT 8";
     $query = $db->prepare($sql);
     $query->execute();
     return $query->fetchAll();

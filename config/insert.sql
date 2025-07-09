@@ -642,7 +642,7 @@ VALUES
 (471,'Harare',163),
 (472, 'Kyoto', 71);
 
-INSERT INTO airport (airport_id, airport_name, iata_code, city_id) -- timezone_id) 
+INSERT INTO airport (airport_id, airport_name, iata_code, city_id) 
 VALUES
 (1, 'Zayed International Airport','AUH', 1),
 (2, 'Dubai International Airport','DXB', 2),
@@ -1243,7 +1243,9 @@ INSERT INTO hotel (hotel_id, hotel_name, hotel_availability, hotel_type, hotel_c
 (9, 'Tokyo Grand Séjour', TRUE, 'Luxe', 30, '4 étoiles', 'Confort et tradition au cœur de Tokyo', 280, 226), -- Tokyo
 (10, 'Retraite Zen Kyoto', TRUE, 'Boutique', 10, '3 étoiles', 'Séjour paisible dans le vieux Kyoto', 200, 226), -- Tokyo
 (11, 'Hôtel Sakura', TRUE, 'Ryokan moderne', 12, '5 étoiles', 'Expérience japonaise avec confort moderne', 330, 226), -- Tokyo
-(12, 'Shibuya City Hôtel', TRUE, 'Urbain', 20, '4 étoiles', 'Hôtel branché au centre de Shibuya', 270, 226); -- Tokyo
+(12, 'Madrid hotel', TRUE, 'Hôtels', 20, '4 étoiles', 'Hôtel branché au centre de Madrid', 270, 136), -- Madrid
+(13, 'Rome Hotel', TRUE, 'Hôtels', 20, '2 étoiles', 'Hôtel branché au centre de Rome', 270, 213), -- Rome
+(14, 'Alicante Hôtel', TRUE, 'Hôtels', 20, '3 étoiles', 'Hôtel branché au centre de Alicante', 270, 133); -- Alicante
 
 INSERT INTO hotel_image (hotel_id, image_url, is_main) VALUES
 (1, '/horizon/public/images/studio-with-eiffel-tower.jpg', TRUE),
@@ -1314,11 +1316,12 @@ INSERT INTO room (hotel_id, total_room, room_occupancy, room_name, room_descript
 (10, 2, 1, 'Chambre Simple', 'Parfaite pour un séjour méditatif', 140),
 (11, 6, 2, 'Chambre Sakura', 'Décor floral avec tatami', 260),
 (11, 3, 3, 'Suite Sakura Deluxe', 'Avec bain japonais privé', 340),
-(12, 8, 2, 'Chambre Urbaine', 'Style moderne en plein centre', 230),
-(12, 4, 1, 'Mini Chambre', 'Parfait pour courts séjours', 170);
+(12, 10, 5, 'Chambre simple', 'Chambre pour 2 personne avec toilette et sale de bain. Incroyable vue sur la ville.', 200),
+(13, 10, 5, 'Chambre simple', 'Chambre pour 2 personne avec toilette et sale de bain. Incroyable vue sur la ville.', 200),
+(14, 10, 5, 'Chambre simple', 'Chambre pour 2 personne avec toilette et sale de bain. Incroyable vue sur la ville.', 200);
 
 
--- Vols d'aller retour pour les tests VOLS 
+-- Vols daller retour pour les tests VOLS 
 -- AUH to TIA (10-06-2025 -> 17-06-2025)
 -- DXB to EVN (12-06-2025 -> 19-06-2025)
 -- SHJ to LAD (20-6-2025 -> 27-06-2025)
@@ -1357,70 +1360,8 @@ VALUES
 (5, 'AF1005', '2025-07-06 10:00:00', '2025-07-06 12:00:00', 147, 136, 1, TRUE, 150, 130, 149, 138), -- Paris CDG -> Madrid Barajas 
 (6, 'AF1006', '2025-07-09 10:30:00', '2025-07-09 12:30:00', 147, 136, 1, TRUE, 150, 120, 149, 138), -- Paris CDG -> Madrid Barajas 
 (7, 'AF1007', '2025-07-13 15:00:00', '2025-07-13 17:00:00', 136, 147, 1, TRUE, 150, 120, 138, 149), 
-(8, 'AF1008', '2025-07-13 08:00:00', '2025-07-13 10:00:00', 136, 147, 1, TRUE, 150, 135, 138, 149); -- Madrid Barajas -> Paris CDG
-
-INSERT INTO theme (theme_id, theme_name) VALUES
-(1, 'Culture locale'),
-(2, 'Musées et expositions'),
-(3, 'Galeries d’art'),
-(4, 'Histoire et patrimoine'),
-(5, 'Monuments et statues'),
-(6, 'Architecture'),
-(7, 'Temples'),
-(8, 'Quartiers historiques'),
-(9, 'Lieux emblématiques'),
-(10, 'Visites culturelles guidées'),
-(11, 'Restaurants et spécialités locales'),
-(12, 'Dégustations'),
-(13, 'Street food'),
-(14, 'Ateliers de cuisine'),
-(15, 'Cafés et bars typiques'),
-(16, 'Concerts'),
-(17, 'Fêtes locales'),
-(18, 'Culturels et artistiques'),
-(19, 'Spectacles de rue'),
-(20, 'Représentations théâtrales'),
-(21, 'Soirées à thème'),
-(22, 'Cinéma en plein air'),
-(23, 'Animations de quartier'),
-(24, 'Événements saisonniers'),
-(25, 'Parcs et jardins'),
-(26, 'Espaces verts'),
-(27, 'Points de vue naturels'),
-(28, 'Pique-nique'),
-(29, 'Randonnées douces'),
-(30, 'Bords de mer ou de lacs'),
-(31, 'Activités de plein air'),
-(32, 'Sites naturels accessibles'),
-(33, 'Balades urbaines'),
-(34, 'Circuits à pied'),
-(35, 'Patrimoine médiéval'),
-(36, 'Châteaux'),
-(37, 'Itinéraires thématiques'),
-(38, 'Marchés artisanaux'),
-(39, 'Boutiques de souvenirs'),
-(40, 'Créateurs locaux'),
-(41, 'Librairies'),
-(42, 'Antiquaires et brocantes'),
-(43, 'Spas et thermes'),
-(44, 'Activités relaxantes'),
-(45, 'Yoga et méditation'),
-(46, 'Jardins calmes'),
-(47, 'Espaces de contemplation'),
-(48, 'Activités pour enfants'),
-(49, 'Parcs'),
-(50, 'Espaces familiaux'),
-(51, 'Ateliers pour tous âges'),
-(52, 'Bars et rooftops'),
-(53, 'Ambiances festives'),
-(54, 'Lieux pour sortir le soir'),
-(55, 'Promenades nocturnes'),
-(56, 'Concerts en plein air'),
-(57, 'Expériences locales'),
-(58, 'Lieux méconnus'),
-(59, 'Activités insolites'),
-(60, 'Visites hors des sentiers battus'),
-(61, 'Festivals'), 
-(62, 'Musique live'),
-(63, 'Promenades')
-;
+(8, 'AF1008', '2025-07-13 08:00:00', '2025-07-13 10:00:00', 136, 147, 1, TRUE, 150, 135, 138, 149), -- Madrid Barajas -> Paris CDG
+(9, 'AF8001', '2025-08-16 15:50:49', '2025-08-16 17:50:49', 147, 136, 1, TRUE, 200, 200, 149, 138),
+(10, 'AF8002', '2025-08-19 15:55:37', '2025-08-19 17:55:37', 136, 213, 1, TRUE, 200, 200, 138, 218),
+(11, 'AF8003', '2025-08-21 15:57:39', '2025-08-21 17:57:39', 213, 133, 1, TRUE, 200, 200, 218, 135),
+(12, 'AF8004', '2025-08-23 16:01:56', '2025-08-23 18:01:56', 133, 147, 1, TRUE, 200, 200, 135, 149);
