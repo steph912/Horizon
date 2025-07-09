@@ -176,8 +176,10 @@ CREATE TABLE activity (
     city_id INT NOT NULL,
     description TEXT,
     is_reservable BOOLEAN NOT NULL,
+    activity_type ENUM('venue', 'scheduled_event', 'flexible'),
     price INT,
     availability BOOLEAN NOT NULL DEFAULT TRUE,
+    price INT,
     FOREIGN KEY (city_id) REFERENCES city(city_id)
 );
 

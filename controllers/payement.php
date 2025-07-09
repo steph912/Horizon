@@ -12,18 +12,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && !empty($_GET)) {
 <head>
   <meta charset="UTF-8">
   <title>Paiement</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../public/css/payement.css">
 </head>
 <body>
 
-  <h1>Resume</h1>
   <form action="" method="get" class="form">
 
-    <p>Montant de la commande : <?= $_POST['order_amount'] ?></p>
-    <input type="hidden" name="order_amount" value=<?= $_POST['order_amount'] ?>>
-    <input type="hidden" name="order_id" value="<?= $_POST['order_id'] ?>">
+    <!-- Image du panier -->
+    <div id="cart">
+      <img src="../public/images/avion_icon.png" alt="Panier">
+    </div>
+
+    <div class="cart-line"></div>
+    <a href="../controllers/booking_controller.php" class="btn-close" title="Retour">×</a>
+
+
+    <p>Montant de la commande : <?= htmlspecialchars($_POST['order_amount']) ?> €</p>
+    <input type="hidden" name="order_amount" value="<?= htmlspecialchars($_POST['order_amount'] ?? '') ?>">
+    <input type="hidden" name="order_id" value="<?= htmlspecialchars($_POST['order_id'] ?? '') ?>">
 
     <button type="submit">Valider le paiement</button>
+
   </form>
+  <script src="../public/js/payement.js"></script>
 </body>
 </html>

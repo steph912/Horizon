@@ -1315,7 +1315,8 @@ INSERT INTO room (hotel_id, total_room, room_occupancy, room_name, room_descript
 (11, 6, 2, 'Chambre Sakura', 'Décor floral avec tatami', 260),
 (11, 3, 3, 'Suite Sakura Deluxe', 'Avec bain japonais privé', 340),
 (12, 8, 2, 'Chambre Urbaine', 'Style moderne en plein centre', 230),
-(12, 4, 1, 'Mini Chambre', 'Parfait pour courts séjours', 170);
+(12, 4, 1, 'Mini Chambre', 'Parfait pour courts séjours', 170),
+(13, 4, 1, 'Mini Chambre', 'Parfait pour courts séjours', 170);
 
 
 INSERT INTO room (hotel_id, total_room, room_occupancy, room_name, room_description, room_price) VALUES
@@ -1366,6 +1367,18 @@ VALUES
 (7, 'AF1007', '2025-07-13 15:00:00', '2025-07-13 17:00:00', 136, 147, 1, TRUE, 150, 120, 138, 149), 
 (8, 'AF1008', '2025-07-13 08:00:00', '2025-07-13 10:00:00', 136, 147, 1, TRUE, 150, 135, 138, 149); -- Madrid Barajas -> Paris CDG
 
+
+INSERT INTO `flight` (`flight_id`, `flight_number`, `flight_depart_time`, `flight_arrive_time`, `airport_depart_id`, `airport_arrive_id`, `flight_company_id`, `flight_availability`, `flight_capacity`, `flight_price`, `city_depart_id`, `city_arrive_id`) VALUES (NULL, 'AF8001', '2025-08-16 15:50:49', '2025-08-16 17:50:49', '149', '138', '1', '1', '200', '200', '147', '136');
+INSERT INTO `flight` (`flight_id`, `flight_number`, `flight_depart_time`, `flight_arrive_time`, `airport_depart_id`, `airport_arrive_id`, `flight_company_id`, `flight_availability`, `flight_capacity`, `flight_price`, `city_depart_id`, `city_arrive_id`) VALUES (NULL, 'AF8002', '2025-08-19 15:55:37', '2025-08-19 17:55:37', '138', '218', '1', '1', '200', '200', '136', '213');
+INSERT INTO `flight` (`flight_id`, `flight_number`, `flight_depart_time`, `flight_arrive_time`, `airport_depart_id`, `airport_arrive_id`, `flight_company_id`, `flight_availability`, `flight_capacity`, `flight_price`, `city_depart_id`, `city_arrive_id`) VALUES (NULL, 'AF8003', '2025-08-21 15:57:39', '2025-08-21 17:57:39', '218', '135', '1', '1', '200', '200', '213', '133');
+INSERT INTO `flight` (`flight_id`, `flight_number`, `flight_depart_time`, `flight_arrive_time`, `airport_depart_id`, `airport_arrive_id`, `flight_company_id`, `flight_availability`, `flight_capacity`, `flight_price`, `city_depart_id`, `city_arrive_id`) VALUES (NULL, 'AF8004', '2025-08-23 16:01:56', '2025-08-23 18:01:56', '135', '150', '1', '1', '200', '200', '133', '147');
+
+INSERT INTO `hotel` (`hotel_id`, `hotel_name`, `hotel_availability`, `hotel_type`, `hotel_capacity`, `hotel_rating`, `hotel_description`, `hotel_price`, `city_id`) VALUES (NULL, 'Hotel Alicante', '1', 'Classique', '200', '3', 'Magnifique hotel au bord de la plage', '290', '133');
+INSERT INTO `theme` (`theme_id`, `theme_name`) VALUES (NULL, 'Sport');
+INSERT INTO `activity_theme` (`activity_id`, `theme_id`) VALUES ('22', '7');
+INSERT INTO `timeslot` (`timeslot_id`, `activity_id`, `day_of_week`, `start_time`, `end_time`, `duration_minutes`, `start_date`, `end_date`, `note`, `capacity`) VALUES (NULL, '22', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
+INSERT INTO `hotel` (`hotel_id`, `hotel_name`, `hotel_availability`, `hotel_type`, `hotel_capacity`, `hotel_rating`, `hotel_description`, `hotel_price`, `city_id`) VALUES (NULL, 'Alicante HOTELS', '1', 'Hôtels', '25', '5', 'Très jolie hôtel', '99', '133');
+INSERT INTO `room` (`room_id`, `hotel_id`, `total_room`, `room_occupancy`, `room_name`, `room_description`, `room_price`) VALUES (NULL, '16', '10', '1', 'Chambre simple', 'Chambre pour 2 personne avec toilette et sale de bain. Incroyable vue sur la ville.', '200');
 INSERT INTO theme (theme_id, theme_name) VALUES
 (1, 'Culture locale'),
 (2, 'Musées et expositions'),

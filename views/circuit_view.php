@@ -164,28 +164,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="stylesheet" href="../public/css/circuit.css">
     <link rel="stylesheet" href="../public/css/header.css">
     <link rel="stylesheet" href="../public/css/footer.css">
-    <style>
-        /* Ajoute dans circuit.css ou dans un <style> du <head> */
-        .btn-propose {
-            background: linear-gradient(90deg, #4b86b4 0%, #2a4d69 100%);
-            color: #fff;
-            border: none;
-            border-radius: 25px;
-            padding: 12px 32px;
-            font-size: 1.1em;
-            font-weight: bold;
-            cursor: pointer;
-            margin: 20px auto 0 auto;
-            display: block;
-            box-shadow: 0 2px 8px #b3c6e0;
-            transition: background 0.2s, transform 0.2s;
-        }
-
-        .btn-propose:hover {
-            background: linear-gradient(90deg, #2a4d69 0%, #4b86b4 100%);
-            transform: translateY(-2px) scale(1.04);
-        }
-    </style>
 </head>
 
 <script>
@@ -506,149 +484,151 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $currentIndex = array_search($step, $steps);
     ?>
 
-    <!-- Barre de progression -->
-    <div class="progress-bar">
-        <?php foreach ($steps as $index => $s): ?>
-            <div class="progress-step <?php
-            if ($index < $currentIndex)
-                echo 'completed';
-            elseif ($index == $currentIndex)
-                echo 'active';
-            ?>"></div>
-        <?php endforeach; ?>
-    </div>
-    <div class="circuit-container">
-        <div class="blur-overlay"></div>
-        <div class="coming-soon-banner">Fonctionnalité à venir pour le Techday</div>
+<!-- Barre de progression -->
+<div class="progress-bar">
+    <?php foreach ($steps as $index => $s): ?>
+        <div class="progress-step <?php
+            if ($index < $currentIndex) echo 'completed';
+            elseif ($index == $currentIndex) echo 'active';
+        ?>"></div>
+    <?php endforeach; ?>
+</div>
 
-        <!-- Timeline du circuit -->
-        <?php if ($step !== 'offers'): ?>
-            <div id="timeline-container">
-                <div id="timeline"></div>
-            </div>
+<!-- Hero -->
+<div class="hero">
+    <h1><strong>Construit un circuit!</strong> Allez, on vous emmène</h1>
+    <p>où vous le voulez, vraiment.</p>
+</div>
 
-            <datalist id="city-list">
-                <?php foreach ($cities as $city): ?>
-                    <option value="<?= ($city['city_name']) ?>">
-                    <?php endforeach; ?>
-            </datalist>
+<div class="circuit-container">
+    <?php if ($step !== 'offers'): ?>
+        <div id="timeline-container">
+            <div id="timeline"></div>
+        </div>
 
-        <?php endif; ?>
-        <!-- Formulaire du nom du circuit -->
-        <?php if ($step === 'name'): ?>
+        <datalist id="city-list">
+            <?php foreach ($cities as $city): ?>
+                <option value="<?= ($city['city_name']) ?>">
+            <?php endforeach; ?>
+        </datalist>
+    <?php endif; ?>
+
+    <!-- Formulaire du nom du circuit -->
+    <?php if ($step === 'name'): ?>
+        <div class="step step-name">
             <h1>Étape 1 : Donnez un nom à votre circuit</h1>
             <div class="circuit-name">
-                <form method="post">
-                    <div style="display:flex; gap:60px;">
+                <form method="post" class="centered-form">
+                    <div class="form-group">
                         <input type="text" name="circuit_name" placeholder="Entrez un nom pour votre circuit" required>
-                        <input type="number" name="circuit_participant" placeholder="Entrez le nombre de participants"
-                            required>
+                        <input type="number" name="circuit_participant" placeholder="Entrez le nombre de participants" required>
                     </div>
-                    <button type="submit">Valider</button>
+                    <div class="form-buttons">
+                        <button type="submit">Valider</button>
+                    </div>
                 </form>
             </div>
+        </div>
 
-        </div>
-        <!-- Formulaire des villes + dates -->
+    <!-- Formulaire des villes + dates -->
     <?php elseif ($step === 'city'): ?>
-        <h1>Étape 2 : Destinations et dates</h1>
-        <?php if (!empty($error)): ?>
-            <div style="color:red">
-                <?= ($error) ?>
-            </div>
-        <?php endif; ?>
-        <div class="form-container">
-            <form style="display:flex;" method="post">
-                <?php
-                $today = date('Y-m-d');
-                $date_depart = $_POST['date_depart'] ?? '';
-                $date_retour = $_POST['date_retour'] ?? '';
-                $destinations_intermediaires = $_POST['destinations_intermediaires'] ?? [];
-                ?>
-                <?php
-                // Récupère toutes les dates déjà utilisées
-                $used_dates = [];
-                foreach ($destinations_intermediaires as $d) {
-                    if (!empty($d['date']))
-                        $used_dates[] = $d['date'];
-                }
-                // Génère la liste des dates possibles
-                $date_start = !empty($date_depart) ? new DateTime($date_depart) : null;
-                $date_end = !empty($date_retour) ? new DateTime($date_retour) : null;
-                ?>
-                <div class="depart-container">
-                    <label>Ville de départ :
-                        <input type="text" name="ville_depart" list="city-list" required
-                            value="<?= ($_POST['ville_depart'] ?? '') ?>">
-                    </label><br>
-                    <label>Date de départ : <input type="date" name="date_depart" min="<?= $today ?>" required
-                            value="<?= ($date_depart) ?>"></label><br>
+        <div class="step step-city">
+            <h1>Étape 2 : Destinations et dates</h1>
+            <?php if (!empty($error)): ?>
+                <div class="error-message">
+                    <?= ($error) ?>
                 </div>
-                <div class="firstdestination-container">
-                    <label>Première destination :
-                        <input type="text" name="destination_principale" list="city-list" required
-                            value="<?= ($_POST['destination_principale'] ?? '') ?>">
-                    </label><br>
-                </div>
-                <div class="retour-container">
-                    <label>Ville de retour :
-                        <input type="text" name="ville_retour" list="city-list" required
-                            value="<?= ($_POST['ville_retour'] ?? '') ?>">
-                    </label><br>
+            <?php endif; ?>
+            <div class="form-container">
+                <form class="city-form" method="post">
                     <?php
-                    // Calcule le min pour la date de retour : au moins un jour après la date de départ
-                    $min_retour = $today;
-                    if (!empty($date_depart)) {
-                        $min_retour = (new DateTime($date_depart))->modify('+1 day')->format('Y-m-d');
-                    }
+                    $today = date('Y-m-d');
+                    $date_depart = $_POST['date_depart'] ?? '';
+                    $date_retour = $_POST['date_retour'] ?? '';
+                    $destinations_intermediaires = $_POST['destinations_intermediaires'] ?? [];
                     ?>
-                    <label>Date de retour :
-                        <input type="date" name="date_retour" min="<?= $min_retour ?>" required
-                            value="<?= ($date_retour) ?>">
-                    </label><br><br>
-                </div>
-        </div>
-        <div class="desti-inter-container2">
-            <h4>Destinations intermédiaires :</h4>
-            <div id="destinations_intermediaires">
-                <?php
-                $destinations_intermediaires = $_POST['destinations_intermediaires'] ?? [];
-                ?>
-                <?php foreach ($destinations_intermediaires as $i => $d): ?>
-                    <div>
-                        <label>Destination
-                            <?= $i + 1 ?> :
-                            <input type="text" name="destinations_intermediaires[<?= $i ?>][ville]" list="city-list" required
-                                value="<?= ($d['ville']) ?>">
+
+                    <?php
+                    // Récupère toutes les dates déjà utilisées
+                    $used_dates = [];
+                    foreach ($destinations_intermediaires as $d) {
+                        if (!empty($d['date'])) $used_dates[] = $d['date'];
+                    }
+                    // Génère la liste des dates possibles
+                    $date_start = !empty($date_depart) ? new DateTime($date_depart) : null;
+                    $date_end = !empty($date_retour) ? new DateTime($date_retour) : null;
+                    ?>
+
+                    <div class="depart-container form-double">
+                        <label>Ville de départ :
+                            <input type="text" name="ville_depart" list="city-list" required
+                                   value="<?= ($_POST['ville_depart'] ?? '') ?>">
                         </label>
-                        <label>Date :
-                            <select name="destinations_intermediaires[<?= $i ?>][date]" required>
-                                <option value="">Choisir une date</option>
-                                <?php
-                                if ($date_start && $date_end) {
-                                    $period = new DatePeriod($date_start, new DateInterval('P1D'), (clone $date_end)->modify('+1 day'));
-                                    foreach ($period as $dt) {
-                                        $date_str = $dt->format('Y-m-d');
-                                        // Bloque la date de départ et la date de retour
-                                        if ($date_str === $date_depart || $date_str === $date_retour)
-                                            continue;
-                                        // On autorise la date si elle n'est pas déjà utilisée ou si c'est la valeur actuelle de ce champ
-                                        $disabled = (in_array($date_str, $used_dates) && $d['date'] !== $date_str) ? 'disabled' : '';
-                                        $selected = ($d['date'] === $date_str) ? 'selected' : '';
-                                        echo "<option value=\"$date_str\" $disabled $selected>$date_str</option>";
-                                    }
-                                }
-                                ?>
-                            </select>
+                        <label>Ville de retour :
+                            <input type="text" name="ville_retour" list="city-list" required
+                                   value="<?= ($_POST['ville_retour'] ?? '') ?>">
                         </label>
-                        <button type="submit" name="remove_intermediaire" value="<?= $i ?>">Supprimer</button>
-                    <?php endforeach; ?>
-                </div>
-                <button type="submit" name="add_intermediaire" value="1">Ajouter une destination intermédiaire</button>
-            </div>
-            <div class="form-btn-row">
-                <button type="submit">Suivant</button>
-                <a href="?step=name" class="btn-retour">Retour</a>
+                    </div>
+
+                    <div class="dates-container form-double">
+                        <label>Date de départ :
+                            <input type="date" name="date_depart" min="<?= $today ?>" required value="<?= ($date_depart) ?>">
+                        </label>
+                        <?php
+                        $min_retour = $today;
+                        if (!empty($date_depart)) {
+                            $min_retour = (new DateTime($date_depart))->modify('+1 day')->format('Y-m-d');
+                        }
+                        ?>
+                        <label>Date de retour :
+                            <input type="date" name="date_retour" min="<?= $min_retour ?>" required value="<?= ($date_retour) ?>">
+                        </label>
+                    </div>
+
+                    <div class="firstdestination-container">
+                        <label>Première destination :
+                            <input type="text" name="destination_principale" list="city-list" required
+                                   value="<?= ($_POST['destination_principale'] ?? '') ?>">
+                        </label>
+                    </div>
+
+                    <div class="desti-inter-container2">
+                        <h4>Destinations intermédiaires :</h4>
+                        <div id="destinations_intermediaires">
+                            <?php foreach ($destinations_intermediaires as $i => $d): ?>
+                                <div class="intermediaire-block">
+                                    <label>Destination <?= $i+1 ?> :
+                                        <input type="text" name="destinations_intermediaires[<?= $i ?>][ville]" list="city-list" required
+                                               value="<?= ($d['ville']) ?>">
+                                    </label>
+                                    <label>Date :
+                                        <select name="destinations_intermediaires[<?= $i ?>][date]" required>
+                                            <option value="">Choisir une date</option>
+                                            <?php
+                                            if ($date_start && $date_end) {
+                                                $period = new DatePeriod($date_start, new DateInterval('P1D'), (clone $date_end)->modify('+1 day'));
+                                                foreach ($period as $dt) {
+                                                    $date_str = $dt->format('Y-m-d');
+                                                    if ($date_str === $date_depart || $date_str === $date_retour) continue;
+                                                    $disabled = (in_array($date_str, $used_dates) && $d['date'] !== $date_str) ? 'disabled' : '';
+                                                    $selected = ($d['date'] === $date_str) ? 'selected' : '';
+                                                    echo "<option value=\"$date_str\" $disabled $selected>$date_str</option>";
+                                                }
+                                            }
+                                            ?>
+                                        </select>
+                                    </label>
+                                    <button type="submit" name="remove_intermediaire" value="<?= $i ?>">Supprimer</button>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                        <button type="submit" name="add_intermediaire" value="1">Ajouter une destination intermédiaire</button>
+                    </div>
+
+                    <div class="form-btn-row">
+                        <button type="submit">Suivant</button>
+                        <a href="?step=name" class="btn-retour">Retour</a>
+                    </div>
                 </form>
             </div>
         </div>
@@ -727,7 +707,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <!-- Affiche le résumé du circuit -->
     <?php elseif ($step === 'summary'): ?>
         <h1>Voici le résumé de votre circuit</h1>
-        <div class="summary-container">
+        <div class="form-border-box">
             <form method="post">
                 <h2>Informations générales</h2>
                 <div class="summary-block">
@@ -737,15 +717,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <h2>Itinéraire</h2>
                 <div class="summary-block">
                     <p><strong>Départ :</strong> <?= htmlspecialchars($_SESSION['current_destination']['ville_depart']) ?> le <?= htmlspecialchars($_SESSION['current_destination']['date_depart']) ?></p>
-                    <p><strong>Première destination :</strong> <?= htmlspecialchars($_SESSION['current_destination']['destination_principale']) ?></p>
+                    <p><strong>Première destination :</strong> <?= htmlspecialchars($_SESSION['current_destination']['destination_principale']) ?></p>               
                     <?php if (!empty($_SESSION['current_destination']['destinations_intermediaires'])): ?>
-                        <p><strong>Destinations intermédiaires :</strong>
-                            <ul>
+                        <p><strong>Destinations intermédiaires :</strong></p>
+                        <ul>
                             <?php foreach ($_SESSION['current_destination']['destinations_intermediaires'] as $inter): ?>
                                 <li><?= htmlspecialchars($inter['ville']) ?> (<?= htmlspecialchars($inter['date']) ?>)</li>
                             <?php endforeach; ?>
-                            </ul>
-                        </p>
+                        </ul>
                     <?php endif; ?>
                     <p><strong>Retour :</strong> <?= htmlspecialchars($_SESSION['current_destination']['ville_retour']) ?> le <?= htmlspecialchars($_SESSION['current_destination']['date_retour']) ?></p>
                 </div>
@@ -758,12 +737,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $hotel = !empty($sejour['hotels'][0]) ? $sejour['hotels'][0] : [];
                         $activities = !empty($sejour['activities']) ? $sejour['activities'] : '';
                     ?>
-                        <fieldset style="margin-bottom: 20px;">
-                            <legend>Valider
+                        <fieldset>
+                            <legend>
                                 <?= htmlspecialchars($sejour['ville']) ?> (du <?= htmlspecialchars($sejour['date_arrivee']) ?> au <?= htmlspecialchars($sejour['date_depart']) ?>)
                             </legend>
-                            <p>
-                                <strong>Hébergement :</strong>
+                            <p><strong>Hébergement :</strong>
                                 <?php if (!empty($hotel['aucun'])): ?>
                                     Aucun hôtel réservé
                                 <?php else: ?>
@@ -773,19 +751,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     <?php endif; ?>
                                 <?php endif; ?>
                             </p>
-                            <p>
-                                <strong>Activité :</strong>
+                            <p><strong>Activité :</strong>
                                 <?= $activities ? htmlspecialchars($activities) : 'Aucune activité sélectionnée' ?>
                             </p>
                         </fieldset>
                     <?php endfor; ?>
                 </div>
                 <div class="form-btn-row">
-                    <a href="?step=offers" type="submit" name="validate_circuit" >Valider</a>
-                    <a href="?step=activity" class="btn-retour">Retour</a>
+                    <a href="?step=offers" class="btn btn-primary">Valider</a>
+                    <a href="?step=activity" class="btn">Retour</a>
                 </div>
             </form>
-            <a href="?step=name">Créer un nouveau circuit</a>
+            <a href="?step=name" class="new-circuit-btn">Créer un nouveau circuit</a>
         </div>
     <?php elseif ($step === 'offers'): ?>
         <h1>Voici vos offres de circuit</h1>
@@ -808,8 +785,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             → <?= htmlspecialchars($offre["depart"][0]['airport_arrival'])?> (<?= htmlspecialchars($offre['depart'][0]['city_arrival'])?>)
         </p>
 
-        <h3 style="margin-top:30px; color:#4b86b4;">Étapes :</h3>
-        <ul style="list-style:none; padding:0;">
+        <h3>Étapes :</h3>
+        <ul class="offre-cards">
             <?php foreach ($offre['sejour'] as $sejour): ?>
                 <?php
                     $hotel = !empty($sejour['hotel'][0]['hotel_name']) ? $sejour['hotel'][0] : null;
@@ -885,18 +862,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <?php endif; ?>
         </p>
     </div>
-            <?php else: ?>
-                <p>Aucune offre trouvée pour votre circuit.</p>
-            <?php endif; ?>
+    <?php else: ?>
+        <p>Aucune offre trouvée pour votre circuit.</p>
+    <?php endif; ?>
+
+    <div class="action-container">
+        <div class="form-btn-row">
+            <a href="?step=summary" class="btn-retour">Retour au résumé</a>
         </div>
-        <div class="action-container">
-            <div class="form-btn-row">
-                <a href="?step=summary" class="btn-retour">Retour au résumé</a>
-            </div>
-            <button class="btn-propose" onclick="location.reload()">🎲 Proposez-moi un autre circuit</button>
-        </div>
-    <?php endif;?>
-   
+        <button class="btn-propose" onclick="location.reload()">🎲 Proposez-moi un autre circuit</button>
+    </div>
+</div>
+    <?php endif; ?>
     </div>
     <?php require_once __DIR__ . '/footer.php'; ?>
 
