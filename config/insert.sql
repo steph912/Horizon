@@ -642,7 +642,7 @@ VALUES
 (471,'Harare',163),
 (472, 'Kyoto', 71);
 
-INSERT INTO airport (airport_id, airport_name, iata_code, city_id) -- timezone_id) 
+INSERT INTO airport (airport_id, airport_name, iata_code, city_id) 
 VALUES
 (1, 'Zayed International Airport','AUH', 1),
 (2, 'Dubai International Airport','DXB', 2),
@@ -1318,7 +1318,14 @@ INSERT INTO room (hotel_id, total_room, room_occupancy, room_name, room_descript
 (12, 4, 1, 'Mini Chambre', 'Parfait pour courts séjours', 170);
 
 
--- Vols d'aller retour pour les tests VOLS 
+INSERT INTO room (hotel_id, total_room, room_occupancy, room_name, room_description, room_price) VALUES
+(1, 10, 2, 'Chambre Deluxe', 'Chambre avec vue sur la Tour Eiffel', 180),
+(1, 10, 2, 'Chambre Deluxe', 'Chambre avec vue sur la Tour Eiffel', 180),
+(1, 10, 2, 'Chambre Deluxe', 'Chambre avec vue sur la Tour Eiffel', 180),
+(1, 10, 2, 'Chambre Deluxe', 'Chambre avec vue sur la Tour Eiffel', 180);
+
+
+-- Vols daller retour pour les tests VOLS 
 -- AUH to TIA (10-06-2025 -> 17-06-2025)
 -- DXB to EVN (12-06-2025 -> 19-06-2025)
 -- SHJ to LAD (20-6-2025 -> 27-06-2025)
