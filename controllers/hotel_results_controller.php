@@ -2,7 +2,7 @@
 session_start();
 require_once __DIR__ . '/../models/hotel_model.php';
 
-$keyword = $_GET['keyword'] ?? '';
+$type = $_GET['type'] ?? '';
 $place   = $_GET['place'] ?? '';
 $sort    = $_GET['sort'] ?? '';
 
@@ -23,7 +23,7 @@ $checkout = $_SESSION['checkout_db'] ?? date('Y-m-d');
 $guests = $_SESSION['guests'];
 
 //prendre toutes les infos et les passer dans la fonction searchHotels
-$results = searchHotels($keyword, $place, $sort, $checkin, $checkout, $guests);
+$results = searchHotels($type, $place, $sort, $checkin, $checkout, $guests);
 
 // Ajoute l'image principale à chaque hôtel
 foreach ($results as &$hotel) {
