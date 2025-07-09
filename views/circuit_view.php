@@ -793,10 +793,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ?>
                 <div class="offre-card">
                     <div class="offer-banner-grid">
-                        <img src="https://via.placeholder.com/300x150?text=Ville+1" alt="Ville 1">
-                        <img src="https://via.placeholder.com/300x150?text=Ville+2" alt="Ville 2">
-                        <img src="https://via.placeholder.com/300x150?text=Ville+3" alt="Ville 3">
-                        <img src="https://via.placeholder.com/300x150?text=Ville+4" alt="Ville 4">
+                        <img src="<?= !empty($hotel['hotel_image']) ? $hotel['hotel_image'] : '../public/images/hotel.png' ?>">
+                        <img src="<?= !empty($activity['main_image']) ? htmlspecialchars($activity['main_image']) : '../public/images/activities/default.jpg' ?>" alt="Activity Image">
                     </div>
                     <div class="offre-card-body">
                         <span><strong><?= htmlspecialchars($sejour['ville']) ?></strong></span>
