@@ -19,5 +19,6 @@ $_SESSION['total_night'] = $date1->diff($date2)->days;
 $total_night = $_SESSION['total_night'];
 
 $rooms = getAvailableRooms($hotel_id, $checkin, $checkout);
+$combinations = generateRoomCombinations($rooms, $guests);
 
 require_once __DIR__ . '/../views/room_check_view.php';
