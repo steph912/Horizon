@@ -30,6 +30,21 @@
     <button type="submit">Rechercher 🔍</button>
 </form>
 
+<ul class="activity-grid">
+    <?php foreach ($activities as $activity) { ?>
+        <li class="activity-card">
+            <div class="activity-img">
+                <img src="<?= !empty($activity['main_image']) ? htmlspecialchars($activity['main_image']) : '../public/images/activities/default.jpg' ?>" alt="Activity Image">
+            </div>
+            <div class="activity-info">
+                <h3><?= htmlspecialchars($activity['activity_name']) ?></h3>
+                <p><?= htmlspecialchars($activity['description']) ?></p>
+                <a href="activity_detail_controller.php?id=<?= $activity['activity_id'] ?>" class="details-link">Détails</a>
+            </div>
+        </li>
+    <?php } ?>
+    </ul>
+    
 <script>
 document.getElementById('activityForm').addEventListener('submit', function (e) {
     const input = document.getElementById('cityInput').value;
