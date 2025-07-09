@@ -768,19 +768,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <h1>Voici vos offres de circuit</h1>
 
         <!-- Affichage des offres de circuit -->
-<div class="circuit-offer-container">
-    <?php if (!empty($offre)): ?>
-    <div class="offre-summary-container">
-        <div class="offre-header">
-            <h2>
-                🚗 Voyage de <?= htmlspecialchars($_SESSION['current_destination']['ville_depart']) ?>
-                à <?= htmlspecialchars($_SESSION['current_destination']['ville_retour']) ?>
-            </h2>
-            <p>
-                <strong>Date de départ :</strong>
-                <?= date('d F Y', strtotime($_SESSION['current_destination']['date_depart'])) ?>
-            </p>
-        </div>
+        <?php if (!empty($offre)): ?>
+    <div class="offre-summary" style="background:#f9f9f9; border-radius:10px; padding:30px; max-width:700px; margin:30px auto;">
+        <h2 style="text-align:center; color:#2a4d69;">
+            🚗 Voyage de <?= htmlspecialchars($_SESSION['current_destination']['ville_depart']) ?>
+            à <?= htmlspecialchars($_SESSION['current_destination']['ville_retour']) ?>
+        </h2>
+        <p style="text-align:center;">
+            <p><strong>Date de départ :</strong>
+            <?= date('d F Y', strtotime($offre["depart"][0]["flight_depart_time"])) ?>
+            à <?= date('H:i', strtotime($offre["depart"][0]["flight_depart_time"])) ?>
+            <br>
+            <strong>Vol aller :</strong>
+            <?= htmlspecialchars($offre["depart"][0]["flight_number"]) ?> depuis
+            <?= htmlspecialchars($offre["depart"][0]["airport_depart"])?> (<?=htmlspecialchars($offre["depart"][0]['city_depart'])?>)
+            → <?= htmlspecialchars($offre["depart"][0]['airport_arrival'])?> (<?= htmlspecialchars($offre['depart'][0]['city_arrival'])?>)
+        </p>
 
         <h3>Étapes :</h3>
         <ul class="offre-cards">
@@ -791,49 +794,72 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $date_arrivee = !empty($sejour['date_arrivee']) ? date('d F', strtotime($sejour['date_arrivee'])) : '';
                     $date_depart = !empty($sejour['date_depart']) ? date('d F', strtotime($sejour['date_depart'])) : '';
                 ?>
-                <div class="offre-card">
-                    <div class="offer-banner-grid">
-                        <img src="<?= !empty($hotel['hotel_image']) ? $hotel['hotel_image'] : '../public/images/hotel.png' ?>">
-                        <img src="<?= !empty($activity['main_image']) ? htmlspecialchars($activity['main_image']) : '../public/images/activities/default.jpg' ?>" alt="Activity Image">
-                    </div>
-                    <div class="offre-card-body">
-                        <span><strong><?= htmlspecialchars($sejour['ville']) ?></strong></span>
-                        <?php if ($date_arrivee && $date_depart): ?>
-                            <span class="card-date">(<?= $date_arrivee ?> au <?= $date_depart ?>)</span>
+                <li style="margin-bottom:30px; background:#fff; border-radius:8px; box-shadow:0 2px 8px #eee; padding:18px;">
+                    <span style="font-size:1.2em;"><strong><?= htmlspecialchars($sejour['ville']) ?></strong></span>
+                    <?php if ($date_arrivee && $date_depart): ?>
+                        <span style="color:#888;">(<?= $date_arrivee ?> au <?= $date_depart ?>)</span>
+                    <?php endif; ?>
+                    <br>
+                    <span style="font-size:1.1em;">🏨 
+                        <?php if ($hotel): ?>
+                            <?= htmlspecialchars($hotel['hotel_type']) ?>
+                            <?= !empty($hotel['hotel_rating']) ? htmlspecialchars($hotel['hotel_rating']) . ' étoiles' : '' ?>
+                            <?= !empty($hotel['room_name']) ? '- ' . htmlspecialchars($hotel['room_name']) : '' ?>
+                        <?php else: ?>
+                            Aucun hôtel
                         <?php endif; ?>
-                        <p>🛏 
-                            <?php if ($hotel): ?>
-                                <?= htmlspecialchars($hotel['hotel_type']) ?>
-                                <?= !empty($hotel['hotel_rating']) ? htmlspecialchars($hotel['hotel_rating']) . ' étoiles' : '' ?>
-                                <?= !empty($hotel['room_name']) ? '- ' . htmlspecialchars($hotel['room_name']) : '' ?>
-                            <?php else: ?>
-                                Aucun hôtel
-                            <?php endif; ?>
-                        </p>
-                        <p class="activity-title">🎯 Activités :</p>
-                        <ul class="activity-list">
-                            <?php if (!empty($activities) && !empty($activities[0]['activity_name'])): ?>
-                                <?php foreach ($activities as $activity): ?>
-                                    <li>
-                                        <?= htmlspecialchars($activity['activity_name']) ?>
-                                        <?php if (!empty($activity['start_time']) && !empty($activity['end_time'])): ?>
-                                            (<?= htmlspecialchars($activity['start_time']) ?>-<?= htmlspecialchars($activity['end_time']) ?>)
-                                        <?php endif; ?>
-                                    </li>
-                                <?php endforeach; ?>
-                            <?php else: ?>
-                                <li>Aucune activité</li>
-                            <?php endif; ?>
-                        </ul>
-                    </div>
-                </div>
+                    </span>
+                    <br>
+                    <span style="font-size:1.1em;">✈️ Vols :</span>
+                    <ul style="margin-left:20px;">
+                        <?php if (!empty($sejour['vols'])): ?>
+                            <?php foreach ($sejour['vols'] as $vol): ?>
+                                <li>
+                                    <?= htmlspecialchars($vol['flight_number']) ?> :
+                                    <?= date('d F Y', strtotime($vol['flight_depart_time'])) ?> à <?= date('H:i', strtotime($vol['flight_depart_time'])) ?>
+                                    de <?= htmlspecialchars($vol['airport_depart']) ?> (<?= htmlspecialchars($vol['city_depart']) ?>)
+                                    → <?= htmlspecialchars($vol['airport_arrival']) ?> (<?= htmlspecialchars($vol['city_arrival']) ?>)
+                                    arrivée à <?= date('H:i', strtotime($vol['flight_arrive_time'])) ?>
+                                </li>
+                            <?php endforeach; ?>
+                        <?php else: ?>
+                            <li>Aucun vol</li>
+                        <?php endif; ?>
+                    </ul>
+                    <span style="font-size:1.1em;">⚽ Activités :</span>
+                    <ul style="margin-left:20px;">
+                        <?php if (!empty($activities) && !empty($activities[0]['activity_name'])): ?>
+                            <?php foreach ($activities as $activity): ?>
+                                <li>
+                                    <?= htmlspecialchars($activity['activity_name']) ?>
+                                    <?php if (!empty($activity['start_time']) && !empty($activity['end_time'])): ?>
+                                        (<?= htmlspecialchars($activity['start_time']) ?>-<?= htmlspecialchars($activity['end_time']) ?>)
+                                    <?php endif; ?>
+                                </li>
+                            <?php endforeach; ?>
+                        <?php else: ?>
+                            <li>Aucune activité</li>
+                        <?php endif; ?>
+                    </ul>
+                </li>
             <?php endforeach; ?>
         </ul>
-
-        <p>
+        <?php
+            // Dernier vol pour le retour
+            $last_sejour = end($offre['sejour']);
+            $last_vol = !empty($last_sejour['vols']) ? end($last_sejour['vols']) : null;
+        ?>
+        <p style="text-align:center; margin-top:30px;">
             <strong>Retour à :</strong>
             <?= htmlspecialchars($_SESSION['current_destination']['ville_retour']) ?>
             le <?= date('d F Y', strtotime($_SESSION['current_destination']['date_retour'])) ?>
+            <?php if ($last_vol): ?>
+                à <?= date('H:i', strtotime($last_vol['flight_arrive_time'])) ?>
+                <br>
+                <strong>Vol retour :</strong> <?= htmlspecialchars($last_vol['flight_number']) ?>
+                depuis <?= htmlspecialchars($last_vol['airport_depart']) ?> (<?= htmlspecialchars($last_vol['city_depart']) ?>)
+                → <?= htmlspecialchars($last_vol['airport_arrival']) ?> (<?= htmlspecialchars($last_vol['city_arrival']) ?>)
+            <?php endif; ?>
         </p>
     </div>
     <?php else: ?>
