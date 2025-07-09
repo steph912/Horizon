@@ -3,6 +3,10 @@
 session_start();
 
 require_once __DIR__.'/../models/circuit_model.php';
+$allActivities = getAllActivities();
+if (!in_array('Aucune activité', $allActivities)) {
+    $allActivities[] = 'Aucune activité';
+}
 
 // Traitement du formulaire de validation du circuit (étape résumé)
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['validate_circuit'])) {
@@ -34,6 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['validate_circuit'])) 
 
 $cities = getAllCities();
 $airports = getAllAirports();
+$allHotelTypes = getAllHotelTypes();
 
 // Regroupe les aéroports par city_id
 $airports_by_city = [];
@@ -48,18 +53,13 @@ foreach ($airports as $airport) {
 if (isset($_GET['step']) && $_GET['step'] === 'offers') {
     $sejours = $_SESSION['current_destination']['sejours'];
     $current_destination = $_SESSION['current_destination'];
-    echo json_encode($current_destination);
+    // var_dump($current_destination);
     //  echo json_encode($current_destination['ville_depart']);
     //  echo json_encode($current_destination['destination_principale']);
     //  echo json_encode($current_destination['date_depart']);
-    for ($i = 0; $i <=3; $i++){
-        echo "<h1>$i</h1>";
-        $offre[$i] = [
-            'depart' => [] ,
-            'sejour' => [] ,
-            'activite' =>[] 
-        ];
-
+        $offre['depart'] = [];
+        $offre['sejour'] = [];
+        
         $vol_depart = findFlight(
                 $current_destination['ville_depart'],
                 $current_destination['destination_principale'],
@@ -72,37 +72,44 @@ if (isset($_GET['step']) && $_GET['step'] === 'offers') {
             $ville_depart = $sejours[$j]["ville"]; 
             $ville_arrivee = $sejours[$j+1]["ville"];
             $date_depart = $sejours[$j+1]["date_arrivee"]; 
-            $ckeck_in = $sejours[$j]["date_arrivee"];
-            $check_out = $sejours[$j]["date_depart"]; 
             $city_activity = $sejours[$j]["ville"];
-            
             $theme = $sejours[$j]['activities'];
-            
+            $hotel = $sejours[$j]['hotels'][0];
+            $hotel_type = $hotel['hebergement_type'];
+            $guest = $hotel['nb_chambres'];
+            $check_in = $hotel['date_arrivee'];         
+            $check_out = $hotel['date_depart']; 
+
+         
             $vols = findFlight($ville_depart,$ville_arrivee,$date_depart); 
             
-            // $hotel = $sejours[$j][''];
             $activities = findActivities($city_activity,$theme);
-            // echo json_encode($activite);
+            
+            $hotels = findHotel($city_activity, $hotel_type, $guest, $check_in, $check_out);
+            
+            $offre['depart'] = $vol_depart;
+            
+            $offre['sejour'][] = [
+            "ville" => $ville_depart,
+            "vols" => $vols,
+            "hotel" => $hotels,
+            "activities" => $activities           
+            ];
+
+            echo json_encode($offre);
         };
 
-        $offre[$i]['depart'] = $vol_depart;
         
-        $offre[$i]['sejour'] = [
-         "ville" => $ville_depart,
-         "vols" => $vols,
-         "activities" => $activities
-        ];
 
 
 
-    echo json_encode($offre[$i]);
+    // echo json_encode($offre);
 
-
+    
     };
 
 
 
-};
 
     // Conversion des noms de ville en city_id
     // $ville_depart_id = getCityIdByName($_SESSION['current_destination']['ville_depart'], $cities) ?? [];
