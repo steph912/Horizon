@@ -30,6 +30,7 @@
     <button type="submit">Rechercher 🔍</button>
 </form>
 
+<h2>À découvrir</h2>
 <ul class="activity-grid">
     <?php foreach ($activities as $activity) { ?>
         <li class="activity-card">
@@ -44,7 +45,7 @@
         </li>
     <?php } ?>
     </ul>
-    
+
 <script>
 document.getElementById('activityForm').addEventListener('submit', function (e) {
     const input = document.getElementById('cityInput').value;
