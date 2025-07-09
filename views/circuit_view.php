@@ -729,7 +729,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <!-- Affiche le résumé du circuit -->
     <?php elseif ($step === 'summary'): ?>
         <h1>Voici le résumé de votre circuit</h1>
-        <div class="summary-container">
+        <div class="form-border-box">
             <form method="post">
                 <h2>Informations générales</h2>
                 <div class="summary-block">
@@ -739,15 +739,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <h2>Itinéraire</h2>
                 <div class="summary-block">
                     <p><strong>Départ :</strong> <?= htmlspecialchars($_SESSION['current_destination']['ville_depart']) ?> le <?= htmlspecialchars($_SESSION['current_destination']['date_depart']) ?></p>
-                    <p><strong>Première destination :</strong> <?= htmlspecialchars($_SESSION['current_destination']['destination_principale']) ?></p>
+                    <p><strong>Première destination :</strong> <?= htmlspecialchars($_SESSION['current_destination']['destination_principale']) ?></p>               
                     <?php if (!empty($_SESSION['current_destination']['destinations_intermediaires'])): ?>
-                        <p><strong>Destinations intermédiaires :</strong>
-                            <ul>
+                        <p><strong>Destinations intermédiaires :</strong></p>
+                        <ul>
                             <?php foreach ($_SESSION['current_destination']['destinations_intermediaires'] as $inter): ?>
                                 <li><?= htmlspecialchars($inter['ville']) ?> (<?= htmlspecialchars($inter['date']) ?>)</li>
                             <?php endforeach; ?>
-                            </ul>
-                        </p>
+                        </ul>
                     <?php endif; ?>
                     <p><strong>Retour :</strong> <?= htmlspecialchars($_SESSION['current_destination']['ville_retour']) ?> le <?= htmlspecialchars($_SESSION['current_destination']['date_retour']) ?></p>
                 </div>
@@ -760,12 +759,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $hotel = !empty($sejour['hotels'][0]) ? $sejour['hotels'][0] : [];
                         $activities = !empty($sejour['activities']) ? $sejour['activities'] : '';
                     ?>
-                        <fieldset style="margin-bottom: 20px;">
-                            <legend>Valider
+                        <fieldset>
+                            <legend>
                                 <?= htmlspecialchars($sejour['ville']) ?> (du <?= htmlspecialchars($sejour['date_arrivee']) ?> au <?= htmlspecialchars($sejour['date_depart']) ?>)
                             </legend>
-                            <p>
-                                <strong>Hébergement :</strong>
+                            <p><strong>Hébergement :</strong>
                                 <?php if (!empty($hotel['aucun'])): ?>
                                     Aucun hôtel réservé
                                 <?php else: ?>
@@ -775,19 +773,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     <?php endif; ?>
                                 <?php endif; ?>
                             </p>
-                            <p>
-                                <strong>Activité :</strong>
+                            <p><strong>Activité :</strong>
                                 <?= $activities ? htmlspecialchars($activities) : 'Aucune activité sélectionnée' ?>
                             </p>
                         </fieldset>
                     <?php endfor; ?>
                 </div>
                 <div class="form-btn-row">
-                    <a href="?step=offers" type="submit" name="validate_circuit" >Valider</a>
-                    <a href="?step=activity" class="btn-retour">Retour</a>
+                    <a href="?step=offers" class="btn btn-primary">Valider</a>
+                    <a href="?step=activity" class="btn">Retour</a>
                 </div>
             </form>
-            <a href="?step=name">Créer un nouveau circuit</a>
+            <a href="?step=name" class="new-circuit-btn">Créer un nouveau circuit</a>
         </div>
     <?php elseif ($step === 'offers'): ?>
         <h1>Voici vos offres de circuit</h1>
