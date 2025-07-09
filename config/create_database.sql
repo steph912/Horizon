@@ -184,7 +184,6 @@ CREATE TABLE activity (
 CREATE TABLE activity_theme (
     activity_id INT NOT NULL,
     theme_id INT NOT NULL,
-    PRIMARY KEY (activity_id, theme_id),
     FOREIGN KEY (activity_id) REFERENCES activity(activity_id) ON DELETE CASCADE,
     FOREIGN KEY (theme_id) REFERENCES theme(theme_id) ON DELETE CASCADE
 );

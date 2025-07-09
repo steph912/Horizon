@@ -1243,7 +1243,9 @@ INSERT INTO hotel (hotel_id, hotel_name, hotel_availability, hotel_type, hotel_c
 (9, 'Tokyo Grand Séjour', TRUE, 'Luxe', 30, '4 étoiles', 'Confort et tradition au cœur de Tokyo', 280, 226), -- Tokyo
 (10, 'Retraite Zen Kyoto', TRUE, 'Boutique', 10, '3 étoiles', 'Séjour paisible dans le vieux Kyoto', 200, 226), -- Tokyo
 (11, 'Hôtel Sakura', TRUE, 'Ryokan moderne', 12, '5 étoiles', 'Expérience japonaise avec confort moderne', 330, 226), -- Tokyo
-(12, 'Shibuya City Hôtel', TRUE, 'Urbain', 20, '4 étoiles', 'Hôtel branché au centre de Shibuya', 270, 226); -- Tokyo
+(12, 'Madrid hotel', TRUE, 'Hôtels', 20, '4 étoiles', 'Hôtel branché au centre de Madrid', 270, 136), -- Madrid
+(13, 'Rome Hotel', TRUE, 'Hôtels', 20, '2 étoiles', 'Hôtel branché au centre de Rome', 270, 213), -- Rome
+(14, 'Alicante Hôtel', TRUE, 'Hôtels', 20, '3 étoiles', 'Hôtel branché au centre de Alicante', 270, 133); -- Alicante
 
 INSERT INTO hotel_image (hotel_id, image_url, is_main) VALUES
 (1, '/horizon/public/images/studio-with-eiffel-tower.jpg', TRUE),
@@ -1314,16 +1316,9 @@ INSERT INTO room (hotel_id, total_room, room_occupancy, room_name, room_descript
 (10, 2, 1, 'Chambre Simple', 'Parfaite pour un séjour méditatif', 140),
 (11, 6, 2, 'Chambre Sakura', 'Décor floral avec tatami', 260),
 (11, 3, 3, 'Suite Sakura Deluxe', 'Avec bain japonais privé', 340),
-(12, 8, 2, 'Chambre Urbaine', 'Style moderne en plein centre', 230),
-(12, 4, 1, 'Mini Chambre', 'Parfait pour courts séjours', 170),
-(13, 4, 1, 'Mini Chambre', 'Parfait pour courts séjours', 170);
-
-
-INSERT INTO room (hotel_id, total_room, room_occupancy, room_name, room_description, room_price) VALUES
-(1, 10, 2, 'Chambre Deluxe', 'Chambre avec vue sur la Tour Eiffel', 180),
-(1, 10, 2, 'Chambre Deluxe', 'Chambre avec vue sur la Tour Eiffel', 180),
-(1, 10, 2, 'Chambre Deluxe', 'Chambre avec vue sur la Tour Eiffel', 180),
-(1, 10, 2, 'Chambre Deluxe', 'Chambre avec vue sur la Tour Eiffel', 180);
+(12, 10, 5, 'Chambre simple', 'Chambre pour 2 personne avec toilette et sale de bain. Incroyable vue sur la ville.', 200),
+(13, 10, 5, 'Chambre simple', 'Chambre pour 2 personne avec toilette et sale de bain. Incroyable vue sur la ville.', 200),
+(14, 10, 5, 'Chambre simple', 'Chambre pour 2 personne avec toilette et sale de bain. Incroyable vue sur la ville.', 200);
 
 
 -- Vols daller retour pour les tests VOLS 
@@ -1365,82 +1360,8 @@ VALUES
 (5, 'AF1005', '2025-07-06 10:00:00', '2025-07-06 12:00:00', 147, 136, 1, TRUE, 150, 130, 149, 138), -- Paris CDG -> Madrid Barajas 
 (6, 'AF1006', '2025-07-09 10:30:00', '2025-07-09 12:30:00', 147, 136, 1, TRUE, 150, 120, 149, 138), -- Paris CDG -> Madrid Barajas 
 (7, 'AF1007', '2025-07-13 15:00:00', '2025-07-13 17:00:00', 136, 147, 1, TRUE, 150, 120, 138, 149), 
-(8, 'AF1008', '2025-07-13 08:00:00', '2025-07-13 10:00:00', 136, 147, 1, TRUE, 150, 135, 138, 149); -- Madrid Barajas -> Paris CDG
-
-
-INSERT INTO `flight` (`flight_id`, `flight_number`, `flight_depart_time`, `flight_arrive_time`, `airport_depart_id`, `airport_arrive_id`, `flight_company_id`, `flight_availability`, `flight_capacity`, `flight_price`, `city_depart_id`, `city_arrive_id`) VALUES (NULL, 'AF8001', '2025-08-16 15:50:49', '2025-08-16 17:50:49', '149', '138', '1', '1', '200', '200', '147', '136');
-INSERT INTO `flight` (`flight_id`, `flight_number`, `flight_depart_time`, `flight_arrive_time`, `airport_depart_id`, `airport_arrive_id`, `flight_company_id`, `flight_availability`, `flight_capacity`, `flight_price`, `city_depart_id`, `city_arrive_id`) VALUES (NULL, 'AF8002', '2025-08-19 15:55:37', '2025-08-19 17:55:37', '138', '218', '1', '1', '200', '200', '136', '213');
-INSERT INTO `flight` (`flight_id`, `flight_number`, `flight_depart_time`, `flight_arrive_time`, `airport_depart_id`, `airport_arrive_id`, `flight_company_id`, `flight_availability`, `flight_capacity`, `flight_price`, `city_depart_id`, `city_arrive_id`) VALUES (NULL, 'AF8003', '2025-08-21 15:57:39', '2025-08-21 17:57:39', '218', '135', '1', '1', '200', '200', '213', '133');
-INSERT INTO `flight` (`flight_id`, `flight_number`, `flight_depart_time`, `flight_arrive_time`, `airport_depart_id`, `airport_arrive_id`, `flight_company_id`, `flight_availability`, `flight_capacity`, `flight_price`, `city_depart_id`, `city_arrive_id`) VALUES (NULL, 'AF8004', '2025-08-23 16:01:56', '2025-08-23 18:01:56', '135', '150', '1', '1', '200', '200', '133', '147');
-
-INSERT INTO `hotel` (`hotel_id`, `hotel_name`, `hotel_availability`, `hotel_type`, `hotel_capacity`, `hotel_rating`, `hotel_description`, `hotel_price`, `city_id`) VALUES (NULL, 'Hotel Alicante', '1', 'Classique', '200', '3', 'Magnifique hotel au bord de la plage', '290', '133');
-INSERT INTO `theme` (`theme_id`, `theme_name`) VALUES (NULL, 'Sport');
-INSERT INTO `activity_theme` (`activity_id`, `theme_id`) VALUES ('22', '7');
-INSERT INTO `timeslot` (`timeslot_id`, `activity_id`, `day_of_week`, `start_time`, `end_time`, `duration_minutes`, `start_date`, `end_date`, `note`, `capacity`) VALUES (NULL, '22', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
-INSERT INTO `hotel` (`hotel_id`, `hotel_name`, `hotel_availability`, `hotel_type`, `hotel_capacity`, `hotel_rating`, `hotel_description`, `hotel_price`, `city_id`) VALUES (NULL, 'Alicante HOTELS', '1', 'Hôtels', '25', '5', 'Très jolie hôtel', '99', '133');
-INSERT INTO `room` (`room_id`, `hotel_id`, `total_room`, `room_occupancy`, `room_name`, `room_description`, `room_price`) VALUES (NULL, '16', '10', '1', 'Chambre simple', 'Chambre pour 2 personne avec toilette et sale de bain. Incroyable vue sur la ville.', '200');
-INSERT INTO theme (theme_id, theme_name) VALUES
-(1, 'Culture locale'),
-(2, 'Musées et expositions'),
-(3, 'Galeries d’art'),
-(4, 'Histoire et patrimoine'),
-(5, 'Monuments et statues'),
-(6, 'Architecture'),
-(7, 'Temples'),
-(8, 'Quartiers historiques'),
-(9, 'Lieux emblématiques'),
-(10, 'Visites culturelles guidées'),
-(11, 'Restaurants et spécialités locales'),
-(12, 'Dégustations'),
-(13, 'Street food'),
-(14, 'Ateliers de cuisine'),
-(15, 'Cafés et bars typiques'),
-(16, 'Concerts'),
-(17, 'Fêtes locales'),
-(18, 'Culturels et artistiques'),
-(19, 'Spectacles de rue'),
-(20, 'Représentations théâtrales'),
-(21, 'Soirées à thème'),
-(22, 'Cinéma en plein air'),
-(23, 'Animations de quartier'),
-(24, 'Événements saisonniers'),
-(25, 'Parcs et jardins'),
-(26, 'Espaces verts'),
-(27, 'Points de vue naturels'),
-(28, 'Pique-nique'),
-(29, 'Randonnées douces'),
-(30, 'Bords de mer ou de lacs'),
-(31, 'Activités de plein air'),
-(32, 'Sites naturels accessibles'),
-(33, 'Balades urbaines'),
-(34, 'Circuits à pied'),
-(35, 'Patrimoine médiéval'),
-(36, 'Châteaux'),
-(37, 'Itinéraires thématiques'),
-(38, 'Marchés artisanaux'),
-(39, 'Boutiques de souvenirs'),
-(40, 'Créateurs locaux'),
-(41, 'Librairies'),
-(42, 'Antiquaires et brocantes'),
-(43, 'Spas et thermes'),
-(44, 'Activités relaxantes'),
-(45, 'Yoga et méditation'),
-(46, 'Jardins calmes'),
-(47, 'Espaces de contemplation'),
-(48, 'Activités pour enfants'),
-(49, 'Parcs'),
-(50, 'Espaces familiaux'),
-(51, 'Ateliers pour tous âges'),
-(52, 'Bars et rooftops'),
-(53, 'Ambiances festives'),
-(54, 'Lieux pour sortir le soir'),
-(55, 'Promenades nocturnes'),
-(56, 'Concerts en plein air'),
-(57, 'Expériences locales'),
-(58, 'Lieux méconnus'),
-(59, 'Activités insolites'),
-(60, 'Visites hors des sentiers battus'),
-(61, 'Festivals'), 
-(62, 'Musique live'),
-(63, 'Promenades')
-;
+(8, 'AF1008', '2025-07-13 08:00:00', '2025-07-13 10:00:00', 136, 147, 1, TRUE, 150, 135, 138, 149), -- Madrid Barajas -> Paris CDG
+(9, 'AF8001', '2025-08-16 15:50:49', '2025-08-16 17:50:49', 147, 136, 1, TRUE, 200, 200, 149, 138),
+(10, 'AF8002', '2025-08-19 15:55:37', '2025-08-19 17:55:37', 136, 213, 1, TRUE, 200, 200, 138, 218),
+(11, 'AF8003', '2025-08-21 15:57:39', '2025-08-21 17:57:39', 213, 133, 1, TRUE, 200, 200, 218, 135),
+(12, 'AF8004', '2025-08-23 16:01:56', '2025-08-23 18:01:56', 133, 147, 1, TRUE, 200, 200, 135, 149);

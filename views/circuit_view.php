@@ -803,7 +803,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <span style="font-size:1.1em;">🏨 
                         <?php if ($hotel): ?>
                             <?= htmlspecialchars($hotel['hotel_type']) ?>
-                            <?= !empty($hotel['hotel_rating']) ? htmlspecialchars($hotel['hotel_rating']) . ' étoiles' : '' ?>
+                            <?= !empty($hotel['hotel_rating']) ? htmlspecialchars($hotel['hotel_rating']) : ''?>
                             <?= !empty($hotel['room_name']) ? '- ' . htmlspecialchars($hotel['room_name']) : '' ?>
                         <?php else: ?>
                             Aucun hôtel
