@@ -1335,17 +1335,8 @@ INSERT INTO room (hotel_id, total_room, room_occupancy, room_name, room_descript
 -- (6, 'SL3022', '2025-06-27 10:00:00', '2025-06-27 18:00:00', 7, 4, 22, TRUE, 150, 720);
 
 -- INSERT INTO timezone (iata_code, timezone_name) VALUES 
--- ('AUH', 'Asia/Dubai'),
--- ('DXB', 'Asia/Dubai'),
--- ('SHJ', 'Asia/Dubai'),
--- ('DWC', 'Asia/Dubai'),
--- ('TIA', 'Europe/Tirane'),
--- ('EVN', 'Asia/Yerevan'),
--- ('LAD', 'Africa/Luanda'),
 -- ('MAD', 'Europe/Madrid'),
--- ('FCO', 'Europe/Rome'),
 -- ('CDG', 'Europe/Paris');
-
 
 INSERT INTO flight (
   flight_id, flight_number, flight_depart_time, flight_arrive_time, 
