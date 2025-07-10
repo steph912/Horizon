@@ -1,9 +1,9 @@
 <?php
 
-$h1 = '$2y$10$E/tCRRbO9zPcnfuqe50d6OXUf3U1k25PlLPl1QOPsdHOqHF.0TP4W';
-$k2 = '$2y$10$1O4nct0nMohONhRZTZLoV.FNdfpe/oRmsYf0nQuUlF58nHAsB1lfC';//a changer avec fundelia
+$h1 = '$2y$10$Ax2J.xtOW/sohFO.wL4Mm./zzp0l6QzH15KolEnD/qQbSwhLTigSC';
+$k2 = '$2y$10$XD3bFVpSdJ/Hhn7eo9E28OjkSjEY33DBfH.bZNMLb1Eso44BZobwq';//a changer avec fundelia
 
-$error_url = 'http://10.13.0.45/fruit_corporation/controller/error.php?';
+$error_url = 'https://10.13.0.45/fruit_corporation/controller/error.php?';
 //$redirect_url_business_confirm = "http://10.13.0.45/fruit_corporation/controller/business_confirm_controller.php?";
 
 
