@@ -103,7 +103,7 @@ if (isset($_GET['step']) && $_GET['step'] === 'offers') {
 
 
 
-    echo json_encode($offre);
+    // echo json_encode($offre);
 
     
     };
