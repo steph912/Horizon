@@ -140,21 +140,21 @@ INSERT INTO activity_theme (activity_id, theme_id) VALUES
 (15, 61), (16, 61), (17, 61);
 
 INSERT INTO activity_image (activity_id, img_URL, is_main) VALUES
-(1, '/horizon/public/images/activités/147_1.jpg', TRUE),
-(2, '/horizon/public/images/activités/147_2.jpg', TRUE),
-(3, '/horizon/public/images/activités/147_3.jpg', TRUE),
-(4, '/horizon/public/images/activités/147_4.jpeg', TRUE),
-(5, '/horizon/public/images/activités/147_5.jpg', TRUE),
-(6, '/horizon/public/images/activités/147_6.jpg', TRUE),
-(7, '/horizon/public/images/activités/147_7.jpg', TRUE),
-(8, '/horizon/public/images/activités/147_8.jpg', TRUE),
-(9, '/horizon/public/images/activités/147_9.jpg', TRUE),
-(10, '/horizon/public/images/activités/147_10.jpg', TRUE),
-(11, '/horizon/public/images/activités/147_11.jpg', TRUE),
-(12, '/horizon/public/images/activités/147_12.jpg', TRUE),
-(13, '/horizon/public/images/activités/147_13.jpg', TRUE),
-(14, '/horizon/public/images/activités/147_14.png', TRUE),
-(15, '/horizon/public/images/activités/147_15.jpg', TRUE);
+(1, '/public/images/activités/147_1.jpg', TRUE),
+(2, '/public/images/activités/147_2.jpg', TRUE),
+(3, '/public/images/activités/147_3.jpg', TRUE),
+(4, '/public/images/activités/147_4.jpeg', TRUE),
+(5, '/public/images/activités/147_5.jpg', TRUE),
+(6, '/public/images/activités/147_6.jpg', TRUE),
+(7, '/public/images/activités/147_7.jpg', TRUE),
+(8, '/public/images/activités/147_8.jpg', TRUE),
+(9, '/public/images/activités/147_9.jpg', TRUE),
+(10, '/public/images/activités/147_10.jpg', TRUE),
+(11, '/public/images/activités/147_11.jpg', TRUE),
+(12, '/public/images/activités/147_12.jpg', TRUE),
+(13, '/public/images/activités/147_13.jpg', TRUE),
+(14, '/public/images/activités/147_14.png', TRUE),
+(15, '/public/images/activités/147_15.jpg', TRUE);
 
 -- Musée du Louvre
 INSERT INTO timeslot (activity_id, day_of_week, start_time, end_time, duration_minutes)
