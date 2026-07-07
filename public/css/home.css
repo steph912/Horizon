@@ -279,5 +279,16 @@ html {
   color: #777;
 }
 
+@media (max-width: 768px) {
+  .info-trip-cards {
+    flex-direction: column;
+  }
+
+  .accueil-logo {
+    width: 50vw;
+  }
+}
+
+
 
 
