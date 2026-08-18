@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <title>Résumé de réservation</title>
-    <link rel="stylesheet" href="../public/css/flight_book.css">
-    <link rel="stylesheet" href="../public/css/header.css">
-    <link rel="stylesheet" href="../public/css/footer.css">
+    <link rel="stylesheet" href="/horizon/public/css/flight_book.css">
+    <link rel="stylesheet" href="/horizon/public/css/header.css">
+    <link rel="stylesheet" href="/horizon/public/css/footer.css">
 </head>
 <body>
     <?php require_once __DIR__ . '/header.php'; ?>
@@ -13,7 +13,7 @@
     <div class="skybg">
     <h1>Résumé de votre vol (<?= $type ?>)</h1>
 
-<form name="flightbook-info" action="booking_controller.php" method="POST">
+<form name="flightbook-info" action="/horizon/controllers/booking_controller.php" method="POST">
     <ul>
         <?php foreach ($flights as $flight) { ?>
             <li class="flight">

@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <title>Poster une offre</title>
-  <link rel="stylesheet" href="../public/css/company_style.css">
-  <link rel="stylesheet" href="../public/css/footer.css">
-  <link rel="stylesheet" href="../public/css/header.css">
+  <link rel="stylesheet" href="/horizon/public/css/company_style.css">
+  <link rel="stylesheet" href="/horizon/public/css/footer.css">
+  <link rel="stylesheet" href="/horizon/public/css/header.css">
 
 </head>
 
@@ -18,7 +18,7 @@
 </script>
 
 <?php require_once __DIR__ . '/company_header.php'; ?>
-<script src="../public//js/script.js"></script>
+<script src="/horizon/public//js/script.js"></script>
 <div class = "main-container">
 <div id="popup-message"></div>
 
@@ -34,7 +34,7 @@
 <div class="form-section" id="hotel">
   <h2>Hôtel</h2>
   <!-- Formulaire d'ajout d'hôtel -->
-  <form method="POST" action="../controllers/company_add_offer_controller.php">
+  <form method="POST" action="/horizon/controllers/company_add_offer_controller.php">
     <input type="hidden" name="type" value="hotel_with_rooms">
     <label>Nom : <input type="text" name="hotel_name" required></label><br>
     <label>Disponible :
@@ -76,7 +76,7 @@
 <!-- VOL -->
 <div class="form-section" id="vol">
   <h2>Vol</h2>
-  <form method="POST" action="../controllers/company_add_offer_controller.php">
+  <form method="POST" action="/horizon/controllers/company_add_offer_controller.php">
     <input type="hidden" name="type" value="flight">
     <label>Numéro de vol : <input type="text" name="flight_number" required></label><br>
     <label>Départ : <input type="datetime-local" name="flight_depart_time" required></label><br>
@@ -127,7 +127,7 @@
 <!-- ACTIVITÉ -->
 <div class="form-section" id="activity">
   <h2>Activité</h2>
-  <form method="POST" action="../controllers/company_add_offer_controller.php" enctype="multipart/form-data">
+  <form method="POST" action="/horizon/controllers/company_add_offer_controller.php" enctype="multipart/form-data">
     <input type="hidden" name="type" value="activity">
 
     <label>Ville :

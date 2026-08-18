@@ -4,17 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <link rel="stylesheet" href="../public/css/home.css">
-  <link rel="stylesheet" href="../public/css/header.css">
-  <link rel="stylesheet" href="../public/css/footer.css">
-  <link rel="stylesheet" href="../public/css/hotel_detail.css">
+    <link rel="stylesheet" href="/horizon/public/css/home.css">
+  <link rel="stylesheet" href="/horizon/public/css/header.css">
+  <link rel="stylesheet" href="/horizon/public/css/footer.css">
+  <link rel="stylesheet" href="/horizon/public/css/hotel_detail.css">
 </head>
 <body>
 <?php require_once __DIR__ . '/header.php'; ?>
 <?php include __DIR__ . '/infoUser_section.php' ?>
 
 <section class="hero">
-    <a href="hotel_results_controller.php" class="btn-retour">Retour</a>
+    <a href="/horizon/controllers/hotel_results_controller.php" class="btn-retour">Retour</a>
     <section class="hotel-detail-container">
     <div class="left-column">
         <h1 class="hotel-name"><?= $hotel['hotel_name'] ?></h1>
@@ -53,7 +53,7 @@
     </div>
 
     <div class="button-container">
-    <a class="button-reserve" href="room_check_controller.php?id=<?= $hotel['hotel_id'] ?>">Choisir cet hôtel</a>
+    <a class="button-reserve" href="/horizon/controllers/room_check_controller.php?id=<?= $hotel['hotel_id'] ?>">Choisir cet hôtel</a>
     </div>
     </section>
 </section>

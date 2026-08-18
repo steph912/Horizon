@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <title>Recherche d'Activités</title>
-    <link rel="stylesheet" href="../public/css/home.css">
-    <link rel="stylesheet" href="../public/css/activity_find.css">
-    <link rel="stylesheet" href="../public/css/header.css">
-    <link rel="stylesheet" href="../public/css/footer.css">
+    <link rel="stylesheet" href="/horizon/public/css/home.css">
+    <link rel="stylesheet" href="/horizon/public/css/activity_find.css">
+    <link rel="stylesheet" href="/horizon/public/css/header.css">
+    <link rel="stylesheet" href="/horizon/public/css/footer.css">
   
 </head>
 <body>
@@ -16,7 +16,7 @@
     <h1><strong>En manque d’idées ? </strong> On en a plein pour vous</h1>
     <p>où que vous alliez.</p>
 
-<form id="activityForm" class="search-bar" action="activity_results_controller.php" method="GET">
+<form id="activityForm" class="search-bar" action="/horizon/controllers/activity_results_controller.php" method="GET">
     <input list="city-list" name="city" id="cityInput" placeholder="Donne-moi le nom d'une ville" required>
     
     <datalist id="city-list">
@@ -35,12 +35,12 @@
     <?php foreach ($activities as $activity) { ?>
         <li class="activity-card">
             <div class="activity-img">
-                <img src="<?= !empty($activity['main_image']) ? htmlspecialchars($activity['main_image']) : '../public/images/activities/default.jpg' ?>" alt="Activity Image">
+                <img src="<?= htmlspecialchars($activity['main_image'] ?? '/horizon/public/images/hotel.png') ?>" alt="<?= htmlspecialchars($activity['activity_name']) ?>">
             </div>
             <div class="activity-info">
                 <h3><?= htmlspecialchars($activity['activity_name']) ?></h3>
                 <p><?= htmlspecialchars($activity['description']) ?></p>
-                <a href="activity_detail_controller.php?id=<?= $activity['activity_id'] ?>" class="details-link">Détails</a>
+                <a href="/horizon/controllers/activity_detail_controller.php?id=<?= $activity['activity_id'] ?>" class="details-link">Détails</a>
             </div>
         </li>
     <?php } ?>
@@ -68,7 +68,7 @@ document.getElementById('activityForm').addEventListener('submit', function (e) 
     }
 });
 </script>
-    <a href="../controllers/home_controller.php">Retour</a>
+    <a href="/horizon/controllers/home_controller.php">Retour</a>
 </div>
     
     <?php require_once __DIR__ . '/footer.php'; ?>

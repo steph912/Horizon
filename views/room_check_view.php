@@ -5,10 +5,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Choisir une chambre</title>
-  <link rel="stylesheet" href="../public/css/home.css" />
-  <link rel="stylesheet" href="../public/css/header.css" />
-  <link rel="stylesheet" href="../public/css/footer.css" />
-  <link rel="stylesheet" href="../public/css/room_check.css"/>
+  <link rel="stylesheet" href="/horizon/public/css/home.css" />
+  <link rel="stylesheet" href="/horizon/public/css/header.css" />
+  <link rel="stylesheet" href="/horizon/public/css/footer.css" />
+  <link rel="stylesheet" href="/horizon/public/css/room_check.css"/>
 
 </head>
 
@@ -20,7 +20,7 @@
       <h3>Your Reservation</h3>
       <hr />
       <div class="form">
-        <form action="hotel_find_controller.php" method="post">
+        <form action="/horizon/controllers/hotel_find_controller.php" method="post">
           <p>Check In: <?= $_SESSION['checkin_date'] ?? '' ?></p>
           <p>Check Out: <?= $_SESSION['checkout_date'] ?? '' ?></p>
           <p>Voyageurs : <?= $guests ?></p>
@@ -53,7 +53,7 @@
               <?php } ?>
             </div>
 
-            <form action="room_book_controller.php" method="POST" class="booking-form">
+            <form action="/horizon/controllers/room_book_controller.php" method="POST" class="booking-form">
               <?php foreach ($combo as $group) { ?>
                 <input type="hidden" name="room<?= $group['room']['room_id'] ?>" value="<?= $group['count'] ?>">
               <?php } ?>

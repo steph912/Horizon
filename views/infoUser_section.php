@@ -43,6 +43,6 @@ $guests = $_SESSION['guests'];
         <strong>Voyageurs:</strong> <?= $guests ?>
     </div>
     <div>
-        <a href="../controllers/hotel_find_controller.php" class="btn-edit">Modifier</a>
+        <a href="/horizon/controllers/hotel_find_controller.php" class="btn-edit">Modifier</a>
     </div>
 </div>

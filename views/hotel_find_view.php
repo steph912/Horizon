@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <title>Recherche d'hôtels</title>
-    <link rel="stylesheet" href="../public/css/home.css">
-  <link rel="stylesheet" href="../public/css/header.css">
-  <link rel="stylesheet" href="../public/css/footer.css">
-  <link rel="stylesheet" href="../public/css/hotel_find.css">
+    <link rel="stylesheet" href="/horizon/public/css/home.css">
+  <link rel="stylesheet" href="/horizon/public/css/header.css">
+  <link rel="stylesheet" href="/horizon/public/css/footer.css">
+  <link rel="stylesheet" href="/horizon/public/css/hotel_find.css">
 </head>
 <body>
     <?php require_once __DIR__ . '/header.php'; ?>
@@ -15,7 +15,7 @@
     <h1><strong>Besoin de confort?</strong> Où et quand vous le voulez?</h1>
     <p>On vous emmène avec nous.</p>
 
-    <form class="hotel-search-form" action="hotel_results_controller.php" method="GET" onSubmit="return validateForm(this);">
+    <form class="hotel-search-form" action="/horizon/controllers/hotel_results_controller.php" method="GET" onSubmit="return validateForm(this);">
 
         <div class="inputs-row">
             <input list="city-list" name="place" placeholder="Ville">
@@ -66,7 +66,7 @@
         <button type="submit">Rechercher</button>
     </form>
 
-    <a href="../controllers/home_controller.php">Retour</a>
+    <a href="/horizon/controllers/home_controller.php">Retour</a>
 </div>
 
 <?php require_once __DIR__ . '/footer.php'; ?>

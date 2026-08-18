@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <title>Horizon accueil</title>
-  <link rel="stylesheet" href="../public/css/home.css">
-  <link rel="stylesheet" href="../public/css/header.css">
-  <link rel="stylesheet" href="../public/css/footer.css">
+  <link rel="stylesheet" href="/horizon/public/css/home.css">
+  <link rel="stylesheet" href="/horizon/public/css/header.css">
+  <link rel="stylesheet" href="/horizon/public/css/footer.css">
 </head>
 
 <body>
@@ -14,14 +14,14 @@
 
   <section class="accueil-section">
     <div class="bg-container">
-      <img src="../public/images/Horizon_accueil_part1_img.png" alt="fond gauche" class="bg-part">
-      <img src="../public/images/Horizon_accueil_part2_img.png" alt="fond centre" class="bg-part">
-      <img src="../public/images/Horizon_accueil_part3_img.png" alt="fond droite" class="bg-part">
+      <img src="/horizon/public/images/Horizon_accueil_part1_img.png" alt="fond gauche" class="bg-part">
+      <img src="/horizon/public/images/Horizon_accueil_part2_img.png" alt="fond centre" class="bg-part">
+      <img src="/horizon/public/images/Horizon_accueil_part3_img.png" alt="fond droite" class="bg-part">
     </div>
 
     <div class="accueil-wrapper">
       <div class="accueil-logo-container">
-        <img src="../public/images/Horizon_logo_blanc.png" alt="Logo Horizon" class="accueil-logo">
+        <img src="/horizon/public/images/Horizon_logo_blanc.png" alt="Logo Horizon" class="accueil-logo">
       </div>
 
       <div class="accueil-content">
@@ -43,7 +43,7 @@
           est personnalisable. Et si tu préfères tout avoir sans te prendre la tête, Horizon te propose aussi des
           circuits tout inclus, organisés par nos experts</p>
         <div class="image-wrapper">
-          <img src="../public/images/trip1.jpg" alt="Communauté">
+          <img src="/horizon/public/images/trip1.jpg" alt="Communauté">
         </div>
       </div>
       <div class="info-card">
@@ -51,7 +51,7 @@
         <p>Ou explore nos circuits clé en main, pensés pour différents profils de voyageurs. Tu réserves en quelques
           clics et tu n’as plus qu’à faire ta valise. Dans tous les cas, tu restes maître de ton voyage.</p>
         <div class="image-wrapper">
-          <img src="../public/images/trip2.jpg" alt="Voyages infinis">
+          <img src="/horizon/public/images/trip2.jpg" alt="Voyages infinis">
         </div>
       </div>
       <div class="info-card">
@@ -59,7 +59,7 @@
         <p>Tu mérites plus qu’un simple billet d’avion. Avec Horizon, tu choisis un voyage qui correspond à tes envies,
           ton rythme et ton style.</p>
         <div class="image-wrapper">
-          <img src="../public/images/trip3.jpg" alt="Flexibilité">
+          <img src="/horizon/public/images/trip3.jpg" alt="Flexibilité">
         </div>
       </div>
     </div>
@@ -165,7 +165,7 @@
       <div class="commentary-box">
         <p class="testimonial-text">“Yoopieeeeee”</p>
         <div class="testimonial-author">
-          <img src="../public/images/user1.jpg" alt="user1">
+          <img src="/horizon/public/images/user1.jpg" alt="user1">
           <div>
             <strong>Angeline Nguyen</strong>
             <p>Description</p>
@@ -176,7 +176,7 @@
       <div class="commentary-box">
         <p class="testimonial-text">“MORDEKAISERRRRRRRRRRRRRR!!!!!!”</p>
         <div class="testimonial-author">
-          <img src="../public/images/user2.jpg" alt="user2">
+          <img src="/horizon/public/images/user2.jpg" alt="user2">
           <div>
             <strong>Dung Bui</strong>
             <p>Description</p>
@@ -187,7 +187,7 @@
       <div class="commentary-box">
         <p class="testimonial-text">“Rurawwwrrrr”</p>
         <div class="testimonial-author">
-          <img src="../public/images/user3.jpg" alt="user3">
+          <img src="/horizon/public/images/user3.jpg" alt="user3">
           <div>
             <strong>Stéphane An</strong>
             <p>Description</p>
@@ -198,7 +198,7 @@
       <div class="commentary-box">
         <p class="testimonial-text">“C'est réel ça”</p>
         <div class="testimonial-author">
-          <img src="../public/images/user4.jpg" alt="user4">
+          <img src="/horizon/public/images/user4.jpg" alt="user4">
           <div>
             <strong>Eriquee</strong>
             <p>Description</p>
@@ -209,7 +209,7 @@
       <div class="commentary-box">
         <p class="testimonial-text">“Que la Force soit avec vous!”</p>
         <div class="testimonial-author">
-          <img src="../public/images/user5.jpg" alt="user5">
+          <img src="/horizon/public/images/user5.jpg" alt="user5">
           <div>
             <strong>Quentilien</strong>
             <p>Description</p>
@@ -220,7 +220,7 @@
       <div class="commentary-box">
         <p class="testimonial-text">“Well Well Well”</p>
         <div class="testimonial-author">
-          <img src="../public/images/user6.jpg" alt="user6">
+          <img src="/horizon/public/images/user6.jpg" alt="user6">
           <div>
             <strong>Jennifer Lawrence</strong>
             <p>Description</p>
@@ -231,7 +231,7 @@
       <div class="commentary-box">
         <p class="testimonial-text">“Quoiquoube”</p>
         <div class="testimonial-author">
-          <img src="../public/images/user6.jpg" alt="user6">
+          <img src="/horizon/public/images/user6.jpg" alt="user6">
           <div>
             <strong>Eric</strong>
             <p>Description</p>
@@ -242,7 +242,7 @@
       <div class="commentary-box">
         <p class="testimonial-text">“La best team”</p>
         <div class="testimonial-author">
-          <img src="../public/images/user6.jpg" alt="user6">
+          <img src="/horizon/public/images/user6.jpg" alt="user6">
           <div>
             <strong>Bertrandezzzz</strong>
             <p>Description</p>
@@ -271,6 +271,6 @@
 
   <?php require_once __DIR__ . '/footer.php'; ?>
 
-<script src="../public/js/home.js"></script>
+<script src="/horizon/public/js/home.js"></script>
 </body>
 </html>

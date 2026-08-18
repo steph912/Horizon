@@ -1,4 +1,4 @@
-<form action="booking_controller.php" method="POST">
+<form action="/horizon/controllers/booking_controller.php" method="POST">
     <ul class="timeslot-list">
         <?php foreach ($availableTimeslots as $index => $slot): 
             $start = strtotime($slot['start_time']);

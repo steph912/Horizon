@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <link rel="stylesheet" href="./public/css/user_status.css">
+    <link rel="stylesheet" href="/horizon/public/css/user_status.css">
     <meta charset="UTF-8">
     <title>status de l'utilisateur</title>
 </head>
 <body>
     <div class="container">
    
-    <img src="./public/images/Horizon_logo_noir.png"/>
+    <img src="/horizon/public/images/Horizon_logo_noir.png"/>
   
     
     <h1>Vous êtes :</h1>

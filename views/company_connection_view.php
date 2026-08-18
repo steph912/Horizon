@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="../public/css/company_form.css">
-    <link rel="stylesheet" href="../public/css/header_form.css">
+    <link rel="stylesheet" href="/horizon/public/css/company_form.css">
+    <link rel="stylesheet" href="/horizon/public/css/header_form.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Connection to Company Space</title>
@@ -19,7 +19,7 @@
         echo "<p style ='color:red'>L'email ou le mot de passe est incorrect</p>";
     }
     ?>
-    <form action="../controllers/company_connection_controllers.php" method="POST">
+    <form action="/horizon/controllers/company_connection_controllers.php" method="POST">
         <label for="company_name">Company name:</label>
         <input type="text" name="company_name" placeholder="Veuillez saisir votre nom d'entreprise" required>
         <br/>

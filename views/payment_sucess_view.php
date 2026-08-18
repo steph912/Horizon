@@ -19,7 +19,7 @@
         echo "<h1>Erreur de paiement.</h1>";
     }
     ?>
-    <a href="../controllers/user_connection_controller.php" class="return-btn">Return</a>
+    <a href="/horizon/controllers/user_connection_controller.php" class="return-btn">Return</a>
     
 </body>
 </html>

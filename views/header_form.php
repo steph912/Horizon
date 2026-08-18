@@ -1,8 +1,8 @@
 <header style="position: relative;">
   <div class="logo">
-    <img src="../public/images/Horizon_logo_noir.png" />
+    <img src="/horizon/public/images/Horizon_logo_noir.png" />
   </div>
-  <a href="../index.php" class="close-button">×</a>
+  <a href="/horizon/controllers/index.php" class="close-button">×</a>
 </header>
 
 <style>

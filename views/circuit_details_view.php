@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <title>Détail de l'offre</title>
-  <link rel="stylesheet" href="../public/css/detail_circuit.css">
-  <link rel="stylesheet" href="../public/css/header.css">
-  <link rel="stylesheet" href="../public/css/footer.css">
+  <link rel="stylesheet" href="/horizon/public/css/detail_circuit.css">
+  <link rel="stylesheet" href="/horizon/public/css/header.css">
+  <link rel="stylesheet" href="/horizon/public/css/footer.css">
 </head>
 <body>
 <?php require_once __DIR__ . '/header.php'; ?>
@@ -72,7 +72,7 @@
         <?php else: ?><div>Aucune activité trouvée.</div><?php endif; ?>
     
     <div class ="form-btn-row">
-    <a href="./circuit_controller.php?step=offers" class="btn-retour">Retour aux offres</a>
+    <a href="/horizon/controllers/circuit_controller.php?step=offers" class="btn-retour">Retour aux offres</a>
         </div>  
         </div>
 <?php require_once __DIR__ . '/footer.php'; ?>

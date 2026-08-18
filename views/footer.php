@@ -1,5 +1,5 @@
 <footer>
-    <link rel="stylesheet" href="../public/css/footer.css?v=1 ">
+    <link rel="stylesheet" href="/horizon/public/css/footer.css?v=1 ">
 
     <section>
         <h2>Contact</h2>

@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <title>Espace Entreprise - Horizon</title>
-  <link rel="stylesheet" href="../public/css/company_home.css">
-  <link rel="stylesheet" href="../public/css/header.css">
-  <link rel="stylesheet" href="../public/css/footer.css">
+  <link rel="stylesheet" href="/horizon/public/css/company_home.css">
+  <link rel="stylesheet" href="/horizon/public/css/header.css">
+  <link rel="stylesheet" href="/horizon/public/css/footer.css">
 </head>
 <body>
   <?php require_once __DIR__ . '/company_header.php'; ?>
   <section class="accueil-section">
     <div class="bg-container">
-      <img src="../public/images/Horizon_company_accueil_part1_img.jpeg" alt="fond gauche" class="bg-part">
-      <img src="../public/images/Horizon_company_accueil_part2_img.jpeg" alt="fond centre" class="bg-part">
-      <img src="../public/images/Horizon_company_accueil_part3_img.jpeg" alt="fond droite" class="bg-part">
+      <img src="/horizon/public/images/Horizon_company_accueil_part1_img.jpeg" alt="fond gauche" class="bg-part">
+      <img src="/horizon/public/images/Horizon_company_accueil_part2_img.jpeg" alt="fond centre" class="bg-part">
+      <img src="/horizon/public/images/Horizon_company_accueil_part3_img.jpeg" alt="fond droite" class="bg-part">
     </div>
 
     <div class="accueil-content">
       <div class="accueil-logo-container">
-        <img src="../public/images/Horizon_logo_noir.png" alt="Logo Horizon" class="accueil-logo">
+        <img src="/horizon/public/images/Horizon_logo_noir.png" alt="Logo Horizon" class="accueil-logo">
       </div>
       <h1 class="accueil-title">Bienvenue dans votre espace entreprise</h1>
       <p class="accueil-subtitle">Proposez des offres uniques pour séduire les voyageurs en quête de nouvelles aventures.</p>

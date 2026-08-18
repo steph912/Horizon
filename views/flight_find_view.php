@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <title>Recherche d'hôtels</title>
-    <link rel="stylesheet" href="../public/css/flight_find.css">
-    <link rel="stylesheet" href="../public/css/header.css">
-    <link rel="stylesheet" href="../public/css/flight_find.css">
-    <link rel="stylesheet" href="../public/css/footer.css">
+    <link rel="stylesheet" href="/horizon/public/css/flight_find.css">
+    <link rel="stylesheet" href="/horizon/public/css/header.css">
+    <link rel="stylesheet" href="/horizon/public/css/flight_find.css">
+    <link rel="stylesheet" href="/horizon/public/css/footer.css">
 </head>
 <body >
     <?php require_once __DIR__ . '/header.php'; ?>
@@ -15,7 +15,7 @@
     <h1><strong>Envie de vous envoler ?</strong> Allez, on vous emmène</h1>
     <p>où vous le voulez, vraiment.</p>
 
-    <form class="flight-search-form" action="flight_results_controller.php" method="GET" onSubmit="return validateForm(this);">
+    <form class="flight-search-form" action="/horizon/controllers/flight_results_controller.php" method="GET" onSubmit="return validateForm(this);">
 
     <div class="inputs-row">
 
@@ -78,7 +78,7 @@
 
     <button type="submit">Rechercher</button>
 </form>
-<a href="../controllers/home_controller.php">Retour</a>
+<a href="/horizon/controllers/home_controller.php">Retour</a>
 
 
 </div>

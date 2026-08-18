@@ -3,10 +3,10 @@
 <head>
     <meta charset="utf-8">
     <title>Résumé de réservation</title>
-    <link rel="stylesheet" href="../public/css/home.css">
-    <link rel="stylesheet" href="../public/css/header.css">
-    <link rel="stylesheet" href="../public/css/footer.css">
-    <link rel="stylesheet" href="../public/css/room_book.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/horizon/public/css/home.css">
+    <link rel="stylesheet" href="/horizon/public/css/header.css">
+    <link rel="stylesheet" href="/horizon/public/css/footer.css">
+    <link rel="stylesheet" href="/horizon/public/css/room_book.css?v=<?= time() ?>">
 </head>
 <body>
 <?php require_once __DIR__ . '/header.php'; ?>
@@ -14,7 +14,7 @@
     <h1 class="hero-title">Votre Réservation</h1>
 
     <div class="main-container reservation-summary">
-        <form name="roombook-info" action="../controllers/booking_controller.php" method="post">
+        <form name="roombook-info" action="/horizon/controllers/booking_controller.php" method="post">
 
             <section class="booking-details">
                 <h2>Détails de votre séjour</h2>
@@ -66,7 +66,7 @@
         </form>
 
         <div class="back-button">
-            <a href="../controllers/home_controller.php" class="btn btn-secondary">Retour</a>
+            <a href="/horizon/controllers/home_controller.php" class="btn btn-secondary">Retour</a>
         </div>
     </div>
 </div>

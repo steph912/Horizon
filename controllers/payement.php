@@ -13,7 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && !empty($_GET)) {
   <meta charset="UTF-8">
   <title>Paiement</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="../public/css/payement.css">
+  <link rel="stylesheet" href="/horizon/public/css/payement.css">
 </head>
 <body>
 
@@ -21,11 +21,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && !empty($_GET)) {
 
     <!-- Image du panier -->
     <div id="cart">
-      <img src="../public/images/avion_icon.png" alt="Panier">
+      <img src="/horizon/public/images/avion_icon.png" alt="Panier">
     </div>
 
     <div class="cart-line"></div>
-    <a href="../controllers/booking_controller.php" class="btn-close" title="Retour">×</a>
+    <a href="/horizon/controllers/booking_controller.php" class="btn-close" title="Retour">×</a>
 
 
     <p>Montant de la commande : <?= htmlspecialchars($_POST['order_amount']) ?> €</p>
@@ -35,6 +35,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && !empty($_GET)) {
     <button type="submit">Valider le paiement</button>
 
   </form>
-  <script src="../public/js/payement.js"></script>
+  <script src="/horizon/public/js/payement.js"></script>
 </body>
 </html>

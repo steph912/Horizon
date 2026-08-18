@@ -45,13 +45,13 @@ if (
     <?php if ($_GET['order_status'] != 0) { ?>
       <h1>Merci pour votre achat !</h1>
       <p>Votre commande a bien été prise en compte.</p>
-      <a class="button" href="./index.php">Retour à l'accueil</a>
+      <a class="button" href="/horizon/index.php">Retour à l'accueil</a>
     <?php } else { ?>
 
       <h1>Une erreur s'est produite lors de la transction !</h1>
       <p>Votre commande n'a pas été prise en compte , et vous n'avez pas ete debité.</p>
       <p><?php echo $error ?></p>
-      <a class="button" href="index.php">Retour à l'accueil</a>
+      <a class="button" href="/horizon/index.php">Retour à l'accueil</a>
     <?php
     } ?>
 

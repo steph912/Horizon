@@ -161,9 +161,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Circuit</title>
-    <link rel="stylesheet" href="../public/css/circuit.css">
-    <link rel="stylesheet" href="../public/css/header.css">
-    <link rel="stylesheet" href="../public/css/footer.css">
+    <link rel="stylesheet" href="/horizon/public/css/circuit.css">
+    <link rel="stylesheet" href="/horizon/public/css/header.css">
+    <link rel="stylesheet" href="/horizon/public/css/footer.css">
 </head>
 
 <script>

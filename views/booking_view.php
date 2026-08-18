@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <title>Mes Réservations</title>
-    <link rel="stylesheet" href="../public/css/home.css">
-    <link rel="stylesheet" href="../public/css/header.css">
-    <link rel="stylesheet" href="../public/css/footer.css">
-    <link rel="stylesheet" href="../public/css/booking.css?v=<?= time() ?>">
+    <link rel="stylesheet" href="/horizon/public/css/home.css">
+    <link rel="stylesheet" href="/horizon/public/css/header.css">
+    <link rel="stylesheet" href="/horizon/public/css/footer.css">
+    <link rel="stylesheet" href="/horizon/public/css/booking.css?v=<?= time() ?>">
 </head>
 <body>
   <?php require_once __DIR__ . '/header.php'; ?>
@@ -80,9 +80,9 @@
 
 <div class="total">
     <p><strong>Total : </strong><?= htmlspecialchars($order_summary['total_amount']) ?> €</p>
-    <!-- <a class="btn-payer" href="../controllers/bookingconfirm_controller.php?user_id=<?= $userId ?>">Payer</a> -->
-    <!-- <a class="btn-payer" href="../controllers/payement.php?<?= $userId ?>">Payer</a> -->
-    <form action="../controllers/payement.php" method="POST" class="form">
+    <!-- <a class="btn-payer" href="/horizon/controllers/bookingconfirm_controller.php?user_id=<?= $userId ?>">Payer</a> -->
+    <!-- <a class="btn-payer" href="/horizon/controllers/payement.php?<?= $userId ?>">Payer</a> -->
+    <form action="/horizon/controllers/payement.php" method="POST" class="form">
 
     <input type="hidden" name="order_amount" value=<?= htmlspecialchars($order_summary['total_amount']) ?>>
     <input type="hidden" name="order_id" value="<?= $userId ?>">

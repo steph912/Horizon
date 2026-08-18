@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>results d'Activités</title>
-    <link rel="stylesheet" href="../public/css/home.css">
-    <link rel="stylesheet" href="../public/css/activity_results.css">
-    <link rel="stylesheet" href="../public/css/header.css">
-    <link rel="stylesheet" href="../public/css/footer.css">
+    <link rel="stylesheet" href="/horizon/public/css/home.css">
+    <link rel="stylesheet" href="/horizon/public/css/activity_results.css">
+    <link rel="stylesheet" href="/horizon/public/css/header.css">
+    <link rel="stylesheet" href="/horizon/public/css/footer.css">
 
 </head>
 <body>
@@ -33,12 +33,12 @@
     <?php foreach ($activities as $activity) { ?>
         <li class="activity-card">
             <div class="activity-img">
-                <img src="<?= !empty($activity['main_image']) ? htmlspecialchars($activity['main_image']) : '../public/images/activities/default.jpg' ?>" alt="Activity Image">
+                <img src="<?= htmlspecialchars($activity['main_image'] ?? '/horizon/public/images/hotel.png') ?>" alt="<?= htmlspecialchars($activity['activity_name']) ?>">
             </div>
             <div class="activity-info">
                 <h3><?= htmlspecialchars($activity['activity_name']) ?></h3>
                 <p><?= htmlspecialchars($activity['description']) ?></p>
-                <a href="activity_detail_controller.php?id=<?= $activity['activity_id'] ?>" class="details-link">Détails</a>
+                <a href="/horizon/controllers/activity_detail_controller.php?id=<?= $activity['activity_id'] ?>" class="details-link">Détails</a>
             </div>
         </li>
     <?php } ?>

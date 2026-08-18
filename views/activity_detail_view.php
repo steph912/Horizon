@@ -2,11 +2,11 @@
 <html>
 <head>
     <title><?= htmlspecialchars($activity['activity_name']) ?></title>
-    <link rel="stylesheet" href="../public/css/activity_detail.css">
-    <link rel="stylesheet" href="../public/css/home.css">
-    <link rel="stylesheet" href="../public/css/header.css">
-    <link rel="stylesheet" href="../public/css/footer.css">
-    <link rel="stylesheet" href="../public/css/calendar.css">
+    <link rel="stylesheet" href="/horizon/public/css/activity_detail.css">
+    <link rel="stylesheet" href="/horizon/public/css/home.css">
+    <link rel="stylesheet" href="/horizon/public/css/header.css">
+    <link rel="stylesheet" href="/horizon/public/css/footer.css">
+    <link rel="stylesheet" href="/horizon/public/css/calendar.css">
 </head>
 <body>
 <?php require_once __DIR__ . '/header.php'; ?>
@@ -65,7 +65,7 @@
                 <div class="availability-card">
                     <div class="availability-title">Sélectionnez une date</div>
 
-                    <form id="availabilityForm" class="availability-form" action="activity_checkAvailability_controller.php" method="GET">
+                    <form id="availabilityForm" class="availability-form" action="/horizon/controllers/activity_checkAvailability_controller.php" method="GET">
                         <input type="hidden" name="date" id="selectedDateInput">
 
                         <div class="input-wrapper" id="date-picker-toggle">

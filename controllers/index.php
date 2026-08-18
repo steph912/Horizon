@@ -33,6 +33,6 @@
       <p>Prix : 1.80t</p>
     </div>
   </div>
-  <a class="button" href="payement.php">Passer au paiement</a>
+  <a class="button" href="/horizon/controllers/payement.php">Passer au paiement</a>
 </body>
 </html>

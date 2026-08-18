@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hotel Results</title>
-    <link rel="stylesheet" href="../public/css/home.css">
-  <link rel="stylesheet" href="../public/css/header.css">
-  <link rel="stylesheet" href="../public/css/footer.css">
-  <link rel="stylesheet" href="../public/css/hotel_result.css">
+    <link rel="stylesheet" href="/horizon/public/css/home.css">
+  <link rel="stylesheet" href="/horizon/public/css/header.css">
+  <link rel="stylesheet" href="/horizon/public/css/footer.css">
+  <link rel="stylesheet" href="/horizon/public/css/hotel_result.css">
 </head>
 <body>
 <?php require_once __DIR__ . '/header.php'; ?>
@@ -15,14 +15,14 @@
 
 <section class= "hero">
     <h1><strong>Résultats de recherche d'hôtels (<?php echo (count($results)) ?>)</strong></h1>
-    <a href="hotel_find_controller.php" class="btn-retour">Retour</a>
+    <a href="/horizon/controllers/hotel_find_controller.php" class="btn-retour">Retour</a>
 <div class="main-container">
 
     <?php if (count($results) > 0){ ?>
         <?php foreach ($results as $hotel): ?>
             <div class="hotel-offer-card">
                 <div class="hotel-offer-img">
-                    <img src="<?= !empty($hotel['hotel_image']) ? $hotel['hotel_image'] : '../public/images/hotel.png' ?>">
+                    <img src="<?= htmlspecialchars($hotel['hotel_image'] ?? '/horizon/public/images/hotel.png') ?>" alt="<?= htmlspecialchars($hotel['hotel_name']) ?>">
                 </div>
                 <div class="hotel-offer-content">
                     <div class="hotel-offer-header">
@@ -38,7 +38,7 @@
                         <?= htmlspecialchars($hotel['hotel_description']) ?>
                     </div>
                     <div class="hotel-offer-actions">
-                        <a href="hotel_detail_controller.php?id=<?= $hotel['hotel_id'] ?>" class="btn-view-hotel">Voir l'hôtel</a>
+                        <a href="/horizon/controllers/hotel_detail_controller.php?id=<?= $hotel['hotel_id'] ?>" class="btn-view-hotel">Voir l'hôtel</a>
                     </div>
                 </div>
             </div>

@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Résultats des vols</title>
 
-<link rel="stylesheet" href="../public/css/header.css">
-<link rel="stylesheet" href="../public/css/footer.css">
-    <link rel="stylesheet" href="../public/css/flight_results.css">
+<link rel="stylesheet" href="/horizon/public/css/header.css">
+<link rel="stylesheet" href="/horizon/public/css/footer.css">
+    <link rel="stylesheet" href="/horizon/public/css/flight_results.css">
 
 
 </head>
@@ -55,14 +55,14 @@
         <?php if (!$isRetour) { ?>
           <?php if ($_GET['type_flight'] === '1') { ?>
             <!-- Aller-Retour: Choisir aller -->
-            <form action="flight_results_controller.php" method="GET">
+            <form action="/horizon/controllers/flight_results_controller.php" method="GET">
               <input type="hidden" name="aller_flight_id" value="<?= $flight['flight_id'] ?>">
               <input type="hidden" name="type_flight" value="1">
               <button class="details-btn1" type="submit">Choisir ce vol</button>
             </form>
           <?php } else { ?>
             <!-- Aller-simple : rédiger directement vers booking-->
-            <form action="flight_book_controller.php" method="POST">
+            <form action="/horizon/controllers/flight_book_controller.php" method="POST">
               <input type="hidden" name="flight_id" value="<?= $flight['flight_id'] ?>">
               <input type="hidden" name="guests" value="<?= $_GET['guests'] ?>">
               <button class="details-btn1" type="submit">Réserver ce vol</button>
@@ -70,7 +70,7 @@
           <?php } ?>
         <?php } else { ?>
           <!-- Aller-Retour: Choisir retour -> puis aller vers booking -->
-          <form action="flight_book_controller.php" method="POST">
+          <form action="/horizon/controllers/flight_book_controller.php" method="POST">
             <input type="hidden" name="aller_flight_id" value="<?= $_GET['aller_flight_id'] ?>">
             <input type="hidden" name="retour_flight_id" value="<?= $flight['flight_id'] ?>">
             <input type="hidden" name="guests" value="<?= $guests ?>">
